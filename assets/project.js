@@ -8,8 +8,17 @@ const projects = {
     technologies: ['React', 'TypeScript', 'Vite', 'JsBarcode', 'qrcode', 'SheetJS', 'Mammoth', 'jsPDF', 'JSZip', 'Vitest'],
     repo: 'https://github.com/AndrewDul/Warehouse-Barcode-Studio', live: 'https://andrewdul.github.io/Warehouse-Barcode-Studio/'
   },
+  kernel: {
+    number: '08 / Isometric browser game', accent: '#35d8e0', title: 'KERNEL: Restore',
+    summary: 'A story-driven 2D isometric adventure game in which Pix explores a neon digital world, solves logic puzzles and recovers a forgotten identity.',
+    context: 'KERNEL: Restore begins in The Bin, a digital recycle-world where a deleted program wakes with no memory. The project brings exploration, conversations, logic puzzles and enemy encounters together in a chapter-based browser game.',
+    status: 'Chapter 1: The Bin is playable on GitHub Pages. It supports keyboard, mouse and touch controls on desktop and mobile browsers, with progress saved locally in the browser.',
+    focus: ['Isometric navigation with keyboard, pointer and mobile controls', 'Quest, dialogue, inventory and puzzle systems', 'Scanner drone encounters and dash movement', 'English and Polish localisation with browser-based save progress'],
+    technologies: ['TypeScript', 'Phaser 4', 'Vite', 'Canvas 2D', 'GitHub Pages', 'localStorage'],
+    repo: 'https://github.com/AndrewDul/KERNEL', live: 'https://andrewdul.github.io/KERNEL/'
+  },
   koffeecraft: {
-    number: '02 / Android application', accent: '#df8c82', title: 'KoffeeCraft',
+    number: '03 / Android application', accent: '#df8c82', title: 'KoffeeCraft',
     summary: 'A local-first Android coffee shop application with customer and admin experiences.',
     context: 'The app brings mobile ordering and internal management together in one role-based Android project.',
     status: 'The project includes customer flows for browsing, customising and ordering products, as well as an admin area for menu, account, order, campaign and feedback tools.',
@@ -18,7 +27,7 @@ const projects = {
     repo: 'https://github.com/AndrewDul/koffeecraft-ctec3703'
   },
   'beyond-earth': {
-    number: '03 / Team engineering', accent: '#5c9bd0', title: 'BeyondEarth',
+    number: '04 / Team engineering', accent: '#5c9bd0', title: 'BeyondEarth',
     summary: 'Order management for a futuristic travel-booking team project at De Montfort University.',
     context: 'BeyondEarth simulates Mars, Moon and deep-sea experiences. Andrzej’s component was the order-management system in a four-student team project.',
     status: 'Educational project. The order component includes order business logic, SQL integration, Web Forms for listing, entry, statistics and delete confirmation, filtering and unit tests.',
@@ -27,7 +36,7 @@ const projects = {
     repo: 'https://github.com/AndrewDul/BeyondEarth-TeamProject'
   },
   taskify: {
-    number: '04 / Web interface', accent: '#d78db3', title: 'Taskify',
+    number: '05 / Web interface', accent: '#d78db3', title: 'Taskify',
     summary: 'A responsive React to-do list for categories, tasks, search and completion.',
     context: 'Taskify focuses on giving people a clear way to organise tasks by category in a responsive interface.',
     status: 'The app supports creating, renaming and deleting categories, adding and completing tasks, category search and carousel navigation. Its roadmap identifies persistent storage and collaboration as future enhancements.',
@@ -36,7 +45,7 @@ const projects = {
     repo: 'https://github.com/AndrewDul/Taskify', live: 'https://andrewdul.github.io/Taskify/'
   },
   'color-clash': {
-    number: '05 / Browser game', accent: '#ea8b6e', title: 'Color Clash',
+    number: '06 / Browser game', accent: '#ea8b6e', title: 'Color Clash',
     summary: 'A fast-paced tile-matching browser game built around colour, combos and progression.',
     context: 'Players swap matching tiles to earn points and coins, then unlock power-ups and abilities as their experience grows.',
     status: 'A live demo is available. The published game includes dynamic tile generation, controlled scoring, combo multipliers, achievements, power-ups and high-score tracking.',
@@ -45,7 +54,7 @@ const projects = {
     repo: 'https://github.com/AndrewDul/Color-Clash', live: 'https://andrewdul.github.io/Color-Clash/'
   },
   'save-the-man': {
-    number: '06 / Browser game', accent: '#8e7ce8', title: 'Save The Man',
+    number: '07 / Browser game', accent: '#8e7ce8', title: 'Save The Man',
     summary: 'A modern, responsive take on Hangman with categories, scoring and alternating turns.',
     context: 'Players guess a hidden word by letter or as a whole word before the gallows reaches its final state.',
     status: 'A live demo is available. The game has category selection, real-time scoring, sound effects, responsive layouts, random word selection and two-player turn handling.',
