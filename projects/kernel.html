@@ -2,14 +2,17 @@
 <html lang="en">
 <head>
   <base href="../">
+  <script>(function(){let d=0;try{d=+(localStorage.getItem("rove.theme")==="day")}catch{}const u="assets/worlds/7-"+d+".webp",link=document.createElement("link");link.rel="preload";link.as="image";link.fetchPriority="high";link.href=u;document.head.append(link);document.documentElement.style.setProperty("--plate","url("+new URL(u,document.baseURI).href+")")})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>KERNEL: Restore · Andrzej Dul</title>
-  <link rel="stylesheet" href="style.css?v=3.2">
-  <link rel="stylesheet" href="journey.css?v=3.2">
-  <link rel="stylesheet" href="languages.css?v=3.2">
-  <link rel="stylesheet" href="worlds.css?v=3.2">
-  <link rel="stylesheet" href="glass.css?v=3.2">
+  <meta name="description" content="Pix wakes up in a digital scrapyard with no memory of how he got there. Explore The Bin, solve puzzles and help him piece together what happened.">
+  <link rel="stylesheet" href="style.css?v=4.0">
+  <link rel="stylesheet" href="journey.css?v=4.0">
+  <link rel="stylesheet" href="languages.css?v=4.0">
+  <link rel="stylesheet" href="worlds.css?v=4.0">
+  <link rel="stylesheet" href="glass.css?v=4.0">
+  <link rel="stylesheet" href="studio.css?v=4.0">
   <link rel="icon" href="data:,">
 </head>
 <body class="exploring">
@@ -32,10 +35,15 @@
     <section id="home"><article>
       <p class="eyebrow"><span class="spark">✧</span> Andrzej Dul</p>
       <h1>Software engineering,<br><em>AI &amp; robotics.</em></h1>
-      <p>I’m Andrzej, a software engineer who enjoys building practical web, mobile and AI projects. I like taking a messy problem, understanding how it works, and turning it into something clear, useful and easy to use.</p>
-      <div class="actions"><a class="primary" href="#projects">Explore projects</a><button class="studio-open secondary"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Model studio</button></div>
+      <p>I’m Andrzej, a software engineer based in the UK. I build web and mobile apps and study AI at De Montfort University. In my spare time, I work on AI tools for everyday tasks. My main project, NeXa, started as a voice assistant on my PC. Now I’m building it into a robot.</p>
+      <div class="actions"><a class="primary" href="#projects"><span>Explore projects</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a id="profile" class="secondary" href="https://www.linkedin.com/in/andrzej-dul-05b53b1b9/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M11 17v-7m0 3c0-4 6-4 6 0v4"/><circle cx="7" cy="7" r=".55"/></svg>LinkedIn</a></div>
     </article></section>
     <section id="projects" aria-label="Projects"><article>
+      <div class="switcher" role="group" aria-label="Projects">
+        <button aria-pressed="true" aria-controls="slides" id="showSlides"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="3"/><path d="M2 7v10M22 7v10"/></svg><span>Carousel</span></button>
+        <button aria-pressed="false" aria-controls="collection" id="showGrid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>All projects</span></button>
+      </div>
+      <div id="slides" class="fold"><div>
       <div class="pager">
         <button id="prev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
         <div class="position"><span id="count"></span><div id="dots"></div></div>
@@ -46,30 +54,37 @@
         <a id="visit" class="primary"><span>View project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         <button id="auto" role="switch" aria-checked="true"><i aria-hidden="true"></i><span>Slideshow</span></button>
       </div>
+      </div></div>
+      <div id="collection" class="fold" inert><div><div id="parking"></div><div id="cards"></div></div></div>
     </article></section>
     <section id="skills"><article>
       <p class="eyebrow">Skills &amp; tools</p><h2>My <em>toolbox.</em></h2>
+      <p class="summaryLine"></p>
       <div class="tools">
         <details open><summary>Often used</summary><p>Python · Java</p></details>
         <details><summary>Languages &amp; markup</summary><p>Kotlin · C · C++ · C# · Scala · SQL · PHP · JavaScript · TypeScript · HTML · CSS · XML</p></details>
         <details><summary>Frameworks, platforms &amp; data</summary><p>React · PyTorch · NumPy · OpenCV · Android · .NET Framework · ASP.NET Web Forms · Bootstrap 5 · Material Components · Room · SQLite · MongoDB · Gradle · Godot</p></details>
         <details><summary>Development environments</summary><p>Visual Studio · IntelliJ IDEA · Eclipse · Arduino IDE · Google Colab · Jupyter Notebook · Android Studio</p></details>
+        <details><summary>Tools &amp; testing</summary><p>Git · GitHub · Linux · Vitest · Espresso · JUnit · CoppeliaSim · OpenSCAD · QIDI Studio</p></details>
         <details><summary>Ways of working</summary><p>Agile · DevOps</p></details>
       </div>
     </article></section>
     <section id="about"><article>
-      <p class="eyebrow">About me</p><h2>How does it <em>work?</em></h2>
-      <p>When something breaks, I like to follow the clues. I’ll isolate one small part, change one thing and watch what happens. Once I understand why it works, I can explain it to someone else.</p>
-      <p>That same curiosity keeps me looking at the night sky and exploring nature, maths and physics. Robotics lets me turn those questions into something I can put on a desk and test.</p>
+      <p class="eyebrow">About me</p><h2>A little <em>about me.</em></h2>
+      <p id="bio"></p>
+      <div id="personal"></div>
+      <a class="nextLine" href="#experience"><span>Work &amp; education</span> ↓</a>
+    </article></section>
+    <section id="experience"><article>
+      <p class="eyebrow"></p><h2></h2><div id="timeline"></div>
     </article></section>
     <section id="blog"><article>
-      <p class="eyebrow">Blog · In the works</p><h2>Notes from the <em>workbench.</em></h2>
-      <p>I’m collecting notes on what it takes to build a local voice assistant, how to make Android data changes safer and how to keep project documentation useful.</p>
-      <a class="secondary" href="https://github.com/AndrewDul" target="_blank" rel="noopener">Browse GitHub</a>
+      <p class="eyebrow">Blog</p><h2>Notes from the <em>workbench.</em></h2>
+      <div id="notes"></div>
     </article></section>
     <section id="contact"><article>
       <p class="eyebrow">Contact</p><h2>Let’s <em>talk.</em></h2>
-      <p>Have a project in mind, a question about NeXa or an idea for a collaboration?</p>
+      <p>Have a question about a project? Looking for someone to join your team? Or maybe you just want to talk about robots. Feel free to get in touch.</p>
       <div class="actions"><button class="primary" id="write" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Send a message</button></div>
       <a href="#home" class="back">Back to the top</a>
     </article></section>
@@ -79,7 +94,7 @@
       <a href="mailto:dulandrew.dev@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
     </footer>
   </main>
-  <canvas id="world" hidden aria-hidden="true"></canvas>
+  <canvas id="world" aria-hidden="true"></canvas>
   <div id="expedition" role="main" hidden></div>
   <div id="passage" aria-hidden="true"></div>
   <dialog id="viewer" aria-label="Gallery"></dialog>
@@ -122,11 +137,11 @@
       <a href="#projects"><svg viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2zM2 11h20"/></svg>Projects</a>
       <a href="#skills"><svg viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Skills</a>
       <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-9 16-9 16 0"/></svg>About</a>
-      <button id="ringlinks"><svg viewBox="0 0 24 24"><path d="M10 7l3-3a5 5 0 017 7l-3 3M7 10l-3 3a5 5 0 007 7l3-3M8 16l8-8"/></svg>Links</button>
-      <button id="chat" aria-haspopup="dialog" aria-controls="panel"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 12h5"/></svg>Chat</button>
+      <button id="ringlinks"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12q9 4 18 0M12 12v4"/></svg>Journey</button>
+      <button id="chat" aria-haspopup="dialog" aria-controls="panel"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 12h5"/></svg>Guide</button>
       <a href="#contact"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg>Contact</a>
       <label id="ringLocale" class="locale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg><span>EN</span><select aria-label="Language"></select></label>
-      <button id="projectChat" aria-haspopup="dialog" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 12h5"/></svg>Chat</button>
+      <button id="projectChat" aria-haspopup="dialog" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 12h5"/></svg>Guide</button>
     </div>
   </div>
   <div id="studio" hidden>
@@ -147,9 +162,9 @@
     <div id="guide">
       <div class="chat-heading">
         <svg viewBox="0 0 48 48" class="rove-face" aria-hidden="true"><path d="M7 12Q24 8 41 12L45 18 39 34Q24 38 9 34L3 18Z"/><path d="M16 19v5M32 19v5M21 28q3 3 6 0"/></svg>
-        <h2 id="chatHeading">Chat with RoVe</h2>
+        <h2 id="chatHeading">Ask RoVe</h2>
       </div>
-      <p id="chatStatus">Local prototype · preset answers only</p>
+      <p id="chatStatus">Interactive guide · preset answers</p>
       <div id="answer" aria-live="polite">What would you like to explore?</div>
       <div class="actions">
         <button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3zM3 11h18"/></svg>Projects</button>
@@ -158,7 +173,7 @@
       </div>
     </div>
   </dialog>
-  <script src="library.js?v=3.2"></script>
-  <script src="assets/rove.js?v=3.2"></script>
+  <script src="library.js?v=4.0"></script>
+  <script src="assets/rove.js?v=4.0"></script>
 </body>
 </html>

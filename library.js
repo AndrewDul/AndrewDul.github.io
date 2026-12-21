@@ -2,22 +2,22 @@
 window.RoveLibrary = {
   whatsapp: '447943137470', // Numer docelowy w formacie międzynarodowym, bez znaku +.
   projects: [
-    {id:'nexa', name:'NeXa', hologram:'neural', animation:'Listen',
-      tags:'Python · Raspberry Pi · Robotics', description:'I’m connecting a local voice assistant to a physical rover so it can listen, see and respond to the world around it.'},
-    {id:'warehouse-barcode-studio', name:'Warehouse Barcode Studio', hologram:'barcode', animation:'Project',
-      tags:'React · TypeScript', description:'Create, check and print a batch of warehouse labels in your browser, or scan the codes one at a time from the screen.'},
-    {id:'koffeecraft', name:'KoffeeCraft', hologram:'coffee', animation:'Smile',
-      tags:'Kotlin · Android · Room', description:'An Android app that brings the two sides of a coffee shop together. Customers can order a drink while the team manages the menu.'},
-    {id:'beyond-earth', name:'BeyondEarth', hologram:'orbit', animation:'LookAround',
-      tags:'C# · ASP.NET · SQL Server', description:'A travel agency for the space age. I built the order management part of our team’s booking system.'},
-    {id:'taskify', name:'Taskify', hologram:'tasks', animation:'Nod',
-      tags:'React · CSS', description:'A small task manager for organising work into categories, finding the next job and ticking it off.'},
-    {id:'color-clash', name:'Color Clash', hologram:'candy', animation:'Wink',
-      tags:'JavaScript · CSS', description:'A tile-matching game where one well-placed move can start a chain of combos and unlock power-ups.'},
-    {id:'save-the-man', name:'Save The Man', hologram:'letters', animation:'Touch',
-      tags:'Word game · Multiplayer', description:'Pick a category and guess the hidden word one letter at a time. Play solo or take turns with a friend.'},
-    {id:'kernel', name:'KERNEL: Restore', hologram:'pix', animation:'Talk',
-      tags:'TypeScript · Babylon.js', description:'Explore The Bin with Pix, meet its mechanical cats and find a way past the patrolling MEDUS drones.'}
+    {id:'nexa', name:'NeXa', world:0, featured:true, cover:'nexa-rover-side-view', hologram:'neural', animation:'Listen',
+      tags:'Python · Raspberry Pi · Robotics', description:'NeXa started as a voice assistant on my PC. I designed the rover’s case in OpenSCAD, prepared it in QIDI Studio and 3D printed it myself. I’m still working on it between MSc assignments.'},
+    {id:'warehouse-barcode-studio', name:'Warehouse Barcode Studio', world:1, featured:true, cover:'barcode-scan-and-queue', hologram:'barcode', animation:'Project',
+      tags:'React · TypeScript', description:'Sometimes you need to print a hundred labels. Sometimes you just need to scan them one at a time. I built a browser tool that lets you do both.'},
+    {id:'kernel', name:'KERNEL: Restore', world:7, featured:true, cover:'kernel-restore', hologram:'pix', animation:'Talk',
+      tags:'TypeScript · Babylon.js', description:'Pix wakes up in a digital scrapyard with no memory of how he got there. Explore The Bin, solve puzzles and help him piece together what happened.'},
+    {id:'koffeecraft', name:'KoffeeCraft', world:2, featured:true, cover:'customer-dashboard', hologram:'coffee', animation:'Smile',
+      tags:'Kotlin · Android · Room', description:'Order a coffee and collect rewards, then switch to the other side of the counter to manage the menu and see incoming orders.'},
+    {id:'beyond-earth', name:'BeyondEarth', world:3, cover:'beyond-earth-order-list', hologram:'orbit', animation:'LookAround',
+      tags:'C# · ASP.NET · SQL Server', description:'Four of us built a booking site for trips into space at university. I worked on the part that lets the team check and update orders.'},
+    {id:'taskify', name:'Taskify', world:4, cover:'', hologram:'tasks', animation:'Nod',
+      tags:'React · CSS', description:'A small task manager I built with React. Group tasks by category, find the one you’re after and tick it off. I’m working on a new version.'},
+    {id:'color-clash', name:'Color Clash', world:5, cover:'color-clash-level', hologram:'candy', animation:'Wink',
+      tags:'JavaScript · CSS', description:'Swap tiles and line up matching colours. A single move can set off a whole chain of matches.'},
+    {id:'save-the-man', name:'Save The Man', world:6, cover:'save-the-man-home', hologram:'letters', animation:'Touch',
+      tags:'Word game · Multiplayer', description:'Choose a category and guess the word one letter at a time. Play on your own or take turns with a friend.'}
   ],
   // Ikony SVG mają pole 100 × 100. Można też podać obraz z dysku w polu image.
   holograms: {
