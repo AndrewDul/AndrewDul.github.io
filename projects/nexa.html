@@ -5,11 +5,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>NeXa · Andrzej Dul</title>
-  <link rel="stylesheet" href="style.css?v=3.1">
-  <link rel="stylesheet" href="journey.css?v=3.1">
-  <link rel="stylesheet" href="languages.css?v=3.1">
-  <link rel="stylesheet" href="worlds.css?v=3.1">
-  <link rel="stylesheet" href="glass.css?v=3.1">
+  <link rel="stylesheet" href="style.css?v=3.2">
+  <link rel="stylesheet" href="journey.css?v=3.2">
+  <link rel="stylesheet" href="languages.css?v=3.2">
+  <link rel="stylesheet" href="worlds.css?v=3.2">
+  <link rel="stylesheet" href="glass.css?v=3.2">
   <link rel="icon" href="data:,">
 </head>
 <body class="exploring">
@@ -17,10 +17,16 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <header>
     <a href="#home" id="brand"><i></i><span id="name" aria-label="Andrzej Dul"><span id="reel" aria-hidden="true">Andrzej</span> Dul</span></a>
-    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav>
+    <nav id="siteNav" aria-label="Main">
+      <a href="#projects"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Projects</a>
+      <a href="#skills"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Skills</a>
+      <a href="#about"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>About</a>
+      <a href="#blog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Blog</a>
+      <a href="#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Contact</a>
+    </nav>
     <label id="topLocale" class="locale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg><span>EN</span><select aria-label="Language"></select></label>
     <button id="theme" aria-label="Switch to Cosmic Dawn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
-    <button id="hamb" aria-label="Navigation" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <button id="hamb" aria-controls="siteNav" aria-label="Navigation" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   </header>
   <main>
     <section id="home"><article>
@@ -29,11 +35,17 @@
       <p>I’m Andrzej, a software engineer who enjoys building practical web, mobile and AI projects. I like taking a messy problem, understanding how it works, and turning it into something clear, useful and easy to use.</p>
       <div class="actions"><a class="primary" href="#projects">Explore projects</a><button class="studio-open secondary"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Model studio</button></div>
     </article></section>
-    <section id="projects"><article>
-      <p class="eyebrow">Selected projects <span id="count"></span></p>
-      <h2 id="title"></h2><p id="desc"></p><p id="tags"></p>
-      <div class="actions"><a id="visit" class="primary">View project</a><button id="auto" class="secondary">Pause</button></div>
-      <div class="pager"><button id="prev" aria-label="Previous project">‹</button><div id="dots"></div><button id="next" aria-label="Next project">›</button></div>
+    <section id="projects" aria-label="Projects"><article>
+      <div class="pager">
+        <button id="prev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+        <div class="position"><span id="count"></span><div id="dots"></div></div>
+        <button id="next" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+      </div>
+      <h2 id="title" aria-live="polite" aria-atomic="true"></h2><p id="desc"></p><p id="tags"></p>
+      <div class="actions">
+        <a id="visit" class="primary"><span>View project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <button id="auto" role="switch" aria-checked="true"><i aria-hidden="true"></i><span>Slideshow</span></button>
+      </div>
     </article></section>
     <section id="skills"><article>
       <p class="eyebrow">Skills &amp; tools</p><h2>My <em>toolbox.</em></h2>
@@ -98,6 +110,7 @@
     </form>
   </dialog>
   <div id="veilMenu"></div>
+  <div id="menuMist" aria-hidden="true"></div>
   <div id="unit">
     <div id="shadow"></div>
     <div id="view"></div>
@@ -145,7 +158,7 @@
       </div>
     </div>
   </dialog>
-  <script src="library.js?v=3.1"></script>
-  <script src="assets/rove.js?v=3.1"></script>
+  <script src="library.js?v=3.2"></script>
+  <script src="assets/rove.js?v=3.2"></script>
 </body>
 </html>

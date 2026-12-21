@@ -168,7 +168,7 @@ dialog::backdrop{background:#120814a8;backdrop-filter:blur(9px)}
 @media(max-width:760px),(max-aspect-ratio:4/5){
  #name{width:112px}
  #ring>*{width:27%}
- #sky{mask-image:linear-gradient(to bottom,#000 4%,#000a 15%,transparent 21%)}
+ #sky{height:22%;mask-image:linear-gradient(to bottom,#000 18%,#000a 68%,transparent 96%)}
  #home article p:not(.eyebrow),#projects #desc{max-width:42ch}
 }
 @media(max-width:359px){

@@ -105,8 +105,8 @@ body.crossing{overflow-x:clip}
  #expedition *,#holo *{transition:none!important;animation:none!important}
 }
 #expedition .out :is(button,a){pointer-events:none}
-.exploring.menu .dispatch{filter:brightness(.75)}
-.exploring.menu #expedition .waypoints{opacity:.16}
+.exploring.menu #expedition .waypoints{opacity:0;pointer-events:none}
+.exploring.menu #expedition .waypoints button{pointer-events:none}
 @media (max-height:670px) and (orientation:portrait){
  .station{padding:115px 5vw 250px}
  #expedition .return{top:67px;font-size:12px}
