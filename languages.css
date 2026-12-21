@@ -1,0 +1,165 @@
+/* One native picker in each location. The visible code always shows the active language. */
+.locale{display:inline-flex;position:relative;align-items:center;justify-content:center;gap:6px;font-weight:650;font-size:14px;cursor:pointer}
+.locale select{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0;border:0;width:100%;height:100%;font-size:16px}
+.locale option{color:var(--ink);background:var(--deep)}
+.locale:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+#topLocale{min-width:70px;height:44px;border-radius:24px;border:1px solid var(--edge);background:var(--wash);margin-right:calc(12px - clamp(20px,3vw,60px))}
+#topLocale svg{width:18px;height:18px}
+#topLocale:hover{color:var(--gold)}
+header,nav{white-space:nowrap}
+#topLocale{flex-shrink:0}
+#unit #ring> :is(a,button):nth-child(2){word-break:normal}
+body.menu #ringLocale:has(select:focus-visible){outline-offset:4px}
+#letterBox .blurb{overflow-wrap:break-word}
+#unit #ring>#ringLocale{
+ --a:50%;--b:96.4%;--j:6;--shine:#d0baff;
+ min-width:48px;width:28%;max-width:100px;gap:5px;flex-direction:row;font-size:14px
+}
+#unit #ring>#ringLocale svg{width:18px;height:18px;flex:none}
+#unit #ring>*{text-align:center;line-height:1.08;padding:3px 5px;font-size:clamp(13px,1.1vw,18px)}
+#unit #ring>* svg{flex-shrink:0}
+#unit #ring>*:before{pointer-events:none}
+#unit #ring>*:after{pointer-events:none}
+#unit #ring>*:is(a,button){width:max(36%,100px)}
+#unit #ring> :is(a,button){letter-spacing:-.02em}
+#unit #ring>#ringLocale{pointer-events:auto}
+#hint{max-width:min(92vw,135%);width:max-content;white-space:normal;text-align:center;line-height:1.25}
+#letterBox .pair label{min-width:0}
+@media(min-width:761px) and (max-width:1210px),(max-height:730px){
+ #unit #ring>*:is(a,button){flex-direction:column;gap:2px;min-height:51px}
+ #unit #ring>*:is(a,button) svg{height:18px}
+}
+@media(min-width:761px) and (max-height:940px){
+ #letterBox{padding-block:20px}
+ #letterBox .eyebrow{margin-bottom:5px}
+ #letterBox .blurb{margin:6px 0 9px;font-size:15px}
+ #sendForm label{margin-top:8px}
+ #sendForm textarea{height:clamp(90px,12vh,114px)}
+ #sendForm :is(input:not([type=checkbox]),textarea,select){margin-top:4px;padding-block:8px}
+ #sendForm small{margin-top:5px;font-size:13.5px}
+ #deliver{margin-top:12px;min-height:44px}
+}
+@media(min-width:761px) and (max-height:810px){
+ #letterBox .eyebrow{display:none}
+ #letterBox h2{font-size:34px}
+ #letterBox .blurb{font-size:14px;line-height:1.4}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .actions .primary,.actions .secondary{padding:10px 14px;font-size:15px}
+}
+@media(min-width:1211px) and (min-height:731px){
+ #unit #ring> :is(a,button){min-width:125px}
+ #unit #ring> :is(a,button):nth-child(2){flex-direction:column;gap:2px;height:max(16%,56px)}
+ #unit #ring> :is(a,button):nth-child(2) svg{height:20px}
+ #unit #ring> :is(a,button):nth-child(1){flex-direction:column;gap:2px;height:max(16%,56px)}
+ #unit #ring> :is(a,button):nth-child(1) svg{height:20px}
+}
+#unit #ring:has(#ringLocale:focus-within) #ringLocale{outline:2px solid currentColor}
+#unit #ring :is(a,button){overflow-wrap:anywhere}
+#unit #ring>#ringLocale select{pointer-events:auto}
+#home h1{white-space:normal;text-wrap:balance}
+:lang(pl) #home h1,:lang(bg) #home h1{font-size:clamp(29px,3.34vw,66px)}
+:lang(es) #home h1{font-size:clamp(30px,3.94vw,80px)}
+html:is(:lang(zh),:lang(ko),:lang(ja)) :is(h1,h2,em){letter-spacing:-.02em;line-height:1.18}
+html:is(:lang(zh),:lang(ko),:lang(ja)) em{font-size:1.07em}
+h1,h2,.actions,.tools summary,#guide,.blurb{overflow-wrap:anywhere}
+.actions{flex-wrap:wrap}
+#guide .actions{gap:8px}
+#guide button{min-width:0;padding-inline:10px}
+#letterBox .pair{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:end}
+#sendForm input{min-width:0}
+#letterBox .blurb{margin:10px 0 12px}
+#channels{
+ display:flex;gap:4px;align-items:stretch;padding:4px;border-radius:24px;background:var(--field);
+ border:1px solid var(--rim);box-shadow:inset 0 1px 5px #13051c20
+}
+#channels button{flex:1 1 0;min-height:36px;min-width:0;font-size:14px;line-height:1.2;font-weight:600;border-radius:22px;gap:6px;padding:4px;color:var(--sub);border:1px solid transparent;overflow-wrap:anywhere}
+#channels svg{width:18px;height:18px;flex:none}
+#channels [aria-pressed="true"]{
+ background:linear-gradient(150deg,var(--glint),transparent),var(--button);
+ color:var(--ink);border-color:var(--rim);box-shadow:0 2px 8px #1f0a2826,inset 0 1px 0 #ffffff38
+}
+#letterBox[data-channel="wa"]{--focus:#86ffc3;--button:#1d9a7454}
+.dawn #letterBox[data-channel="wa"]{--focus:#164f3f;--button:#4bc89855}
+#letterBox[data-channel="wa"] #viaWa svg{color:var(--focus);filter:drop-shadow(0 0 5px #55ffa279)}
+#letterBox[data-channel="wa"] textarea{min-height:124px}
+#letterBox h2{padding-right:38px}
+#sendStatus:not(:empty){padding-bottom:8px}
+#letterBox{transition-property:transform,opacity}
+@media(max-width:1140px){
+ header{padding-inline:4vw;gap:17px}
+ nav{gap:1.8vw;font-size:15px}
+ #topLocale{margin-right:-7px}
+}
+@media(max-width:960px) and (min-width:761px){
+ header{padding-inline:2.7vw;gap:11px}
+ nav{gap:1.3vw;font-size:14px}
+ #topLocale{min-width:58px;margin-right:-4px}
+ #unit #ring>*{font-size:13px;gap:3px;flex-direction:column}
+ #unit #ring>* svg{height:17px}
+}
+@media(max-width:895px),(max-aspect-ratio:4/5){
+ header,header.scrolled{height:64px;gap:8px;padding-inline:5vw}
+ #brand{margin-right:0;gap:10px}
+ #hamb{display:flex;order:1}
+ #theme{order:3;margin-left:0}
+ #topLocale{order:2;margin-left:auto;margin-right:0}
+ nav{display:none;position:absolute;left:var(--pad);right:var(--pad);top:64px;padding:12px 22px;background:var(--deep);border-radius:16px;box-shadow:0 15px 55px #17061a55}
+ header.open nav{display:grid;gap:0}
+ nav a{padding:10px}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #unit #ring>#ringLocale{--b:108%;width:24%;min-width:46px;flex-direction:column;gap:2px;font-size:13px}
+ #unit #ring>*:is(a,button){max-width:clamp(78px,24vw,114px);min-width:0;width:42%;padding-inline:2px}
+ #unit #ring>*:nth-child(1),#unit #ring>*:nth-child(2){width:max(47%,86px);max-width:36vw}
+ #unit #ring>*:nth-child(1){--a:12%}
+ #unit #ring>*:nth-child(2){--a:88%}
+ #unit #ring>#ringLocale{min-width:44px}
+ #unit #ring>*:nth-child(3),#unit #ring>*:nth-child(4){width:max(40%,72px)}
+ #unit #ring>*:nth-child(5),#unit #ring>*:nth-child(6){width:clamp(64px,40%,106px)}
+ #unit #ring>*:nth-child(5){--a:10%}
+ #unit #ring>*:nth-child(6){--a:90%}
+ #unit #ring>*{font-size:clamp(12px,3.2vw,15px)}
+ #home h1{font-size:clamp(27px,8.3vw,55px)}
+ :lang(pl) #home h1,:lang(bg) #home h1{font-size:clamp(23px,6.75vw,54px)}
+ :lang(es) #home h1{font-size:clamp(25px,7.8vw,55px)}
+ .actions{row-gap:8px}
+ #letterBox .eyebrow{display:none}
+ #letterBox .blurb{font-size:14px;line-height:1.35;margin:5px 0 9px}
+ #channels button{min-height:34px}
+}
+@media(max-width:460px){
+ #brand{font-size:18px}
+ #name{width:104px}
+ #topLocale{min-width:59px;gap:4px}
+ header,header.scrolled{padding-inline:4vw;gap:6px}
+ #studio .actions button{font-size:13px;padding:6px 9px}
+ #channels button{font-size:13px;gap:4px}
+ #letterBox h2{font-size:28px}
+}
+@media(max-width:367px){
+ #brand{font-size:16px;gap:7px}
+ #brand i{width:20px;height:20px}
+ #name{width:93px}
+ #topLocale{min-width:45px;height:40px}
+ #topLocale svg{display:none}
+ #letterBox .pair{grid-template-columns:1fr}
+}
+@media(max-height:480px) and (orientation:landscape){
+ body.menu main article{opacity:.12!important}
+}
+@media(max-width:365px){
+ #unit #ring>*:nth-child(1),#unit #ring>*:nth-child(2){font-size:11.5px;width:89px}
+ #unit #ring>*:nth-child(3),#unit #ring>*:nth-child(4){font-size:11.5px;width:76px}
+}
+@media(max-height:570px) and (orientation:landscape){
+ #letterBox .pair{grid-template-columns:1fr}
+ #unit #ring>#ringLocale{--b:90%;--a:50%;height:42px;min-height:42px;max-width:53px;flex-direction:row}
+ #unit #ring>*:nth-child(1),#unit #ring>*:nth-child(5){--a:-24%}
+ #unit #ring>*:nth-child(2),#unit #ring>*:nth-child(6){--a:124%}
+ #unit #ring>*:nth-child(3){--a:-39%}
+ #unit #ring>*:nth-child(4){--a:139%}
+ #unit #ring>*:is(a,button){max-width:94px;min-width:82px;gap:1px;font-size:12px}
+ #unit #ring>*:is(a,button) svg{width:15px}
+}
+@media(prefers-reduced-motion:reduce){#letterBox.in{transition:none}}

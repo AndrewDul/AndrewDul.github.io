@@ -3,3 +3,10 @@ Thumbs.db
 node_modules/
 .env
 .env.*
+
+/raports/
+/source/
+/README.md
+/package.json
+/model/*
+!/model/NeXa-RoVe.png

@@ -1,32 +1,151 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Save The Man project case study by Andrzej Dul.">
-  <title>Save The Man — Andrzej Dul</title>
-  <link rel="stylesheet" href="../assets/project.css">
-  <link rel="stylesheet" href="../assets/gallery.css">
-  <script src="../assets/project.js" defer></script>
-  <script src="../assets/gallery.js" defer></script>
+  <base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Save The Man · Andrzej Dul</title>
+  <link rel="stylesheet" href="style.css?v=3.1">
+  <link rel="stylesheet" href="journey.css?v=3.1">
+  <link rel="stylesheet" href="languages.css?v=3.1">
+  <link rel="stylesheet" href="worlds.css?v=3.1">
+  <link rel="stylesheet" href="glass.css?v=3.1">
+  <link rel="icon" href="data:,">
 </head>
-<body class="project-page" data-project="save-the-man">
-  <a class="skip-link" href="#project-content">Skip to content</a>
-  <header class="project-header"><nav class="project-nav" aria-label="Project navigation"><a class="brand" href="../index.html"><span class="brand-orbit" aria-hidden="true"></span><span>Andrzej Dul</span></a><a class="back-link" href="../index.html#projects">← All projects</a><button class="theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="false" data-theme-toggle><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></nav></header>
-  <main class="project-main" id="project-content">
-    <section class="project-hero"><div><p class="project-number" data-number></p><h1 data-title></h1><p class="project-summary" data-summary></p></div><div class="project-orb" aria-hidden="true"></div></section>
-    <section class="project-details"><article class="project-detail"><h2>Context</h2><p data-context></p></article><article class="project-detail wide"><h2>Current status</h2><p data-status></p></article><article class="project-detail"><h2>Focus</h2><ul data-focus></ul></article><article class="project-detail wide"><h2>Technologies and tools</h2><ul class="technology-list" data-technologies></ul></article></section>
-    <div class="project-links"><a class="button button-primary" data-repository target="_blank" rel="noreferrer">View GitHub repository <span aria-hidden="true">↗</span></a><a class="button button-quiet" data-live hidden target="_blank" rel="noreferrer">Open live demo <span aria-hidden="true">↗</span></a></div>
-    <section class="case-section" aria-labelledby="save-the-man-gallery-title">
-      <p class="project-number">Project screens</p>
-      <h2 id="save-the-man-gallery-title">Save The Man gallery</h2>
-      <p class="case-muted">Screens from the bilingual detective word game, showing the case hub and an in-game word challenge. Select an image to view it in full size.</p>
-      <div class="case-gallery case-gallery--landscape" data-gallery>
-        <figure><button type="button" data-gallery-open data-gallery-src="../assets/images/save-the-man/save-the-man-home.jpeg" data-gallery-alt="Save The Man detective game home screen" data-gallery-caption="Detective case hub — language switch, level map and learning tools."><img src="../assets/images/save-the-man/save-the-man-home.jpeg" alt="Save The Man detective game home screen" loading="lazy" width="1497" height="842"></button><figcaption>Detective case hub</figcaption></figure>
-        <figure><button type="button" data-gallery-open data-gallery-src="../assets/images/save-the-man/save-the-man-level.jpeg" data-gallery-alt="Save The Man word challenge screen" data-gallery-caption="Word challenge — hints, evidence panel, keyboard and answer check."><img src="../assets/images/save-the-man/save-the-man-level.jpeg" alt="Save The Man word challenge screen" loading="lazy" width="1377" height="850"></button><figcaption>Word challenge</figcaption></figure>
+<body class="exploring">
+  <div id="land" aria-hidden="true"><div id="night"></div><div id="day"></div><div id="route"><canvas id="terrain"></canvas></div><div id="veil"></div></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header>
+    <a href="#home" id="brand"><i></i><span id="name" aria-label="Andrzej Dul"><span id="reel" aria-hidden="true">Andrzej</span> Dul</span></a>
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav>
+    <label id="topLocale" class="locale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg><span>EN</span><select aria-label="Language"></select></label>
+    <button id="theme" aria-label="Switch to Cosmic Dawn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    <button id="hamb" aria-label="Navigation" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </header>
+  <main>
+    <section id="home"><article>
+      <p class="eyebrow"><span class="spark">✧</span> Andrzej Dul</p>
+      <h1>Software engineering,<br><em>AI &amp; robotics.</em></h1>
+      <p>I’m Andrzej, a software engineer who enjoys building practical web, mobile and AI projects. I like taking a messy problem, understanding how it works, and turning it into something clear, useful and easy to use.</p>
+      <div class="actions"><a class="primary" href="#projects">Explore projects</a><button class="studio-open secondary"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Model studio</button></div>
+    </article></section>
+    <section id="projects"><article>
+      <p class="eyebrow">Selected projects <span id="count"></span></p>
+      <h2 id="title"></h2><p id="desc"></p><p id="tags"></p>
+      <div class="actions"><a id="visit" class="primary">View project</a><button id="auto" class="secondary">Pause</button></div>
+      <div class="pager"><button id="prev" aria-label="Previous project">‹</button><div id="dots"></div><button id="next" aria-label="Next project">›</button></div>
+    </article></section>
+    <section id="skills"><article>
+      <p class="eyebrow">Skills &amp; tools</p><h2>My <em>toolbox.</em></h2>
+      <div class="tools">
+        <details open><summary>Often used</summary><p>Python · Java</p></details>
+        <details><summary>Languages &amp; markup</summary><p>Kotlin · C · C++ · C# · Scala · SQL · PHP · JavaScript · TypeScript · HTML · CSS · XML</p></details>
+        <details><summary>Frameworks, platforms &amp; data</summary><p>React · PyTorch · NumPy · OpenCV · Android · .NET Framework · ASP.NET Web Forms · Bootstrap 5 · Material Components · Room · SQLite · MongoDB · Gradle · Godot</p></details>
+        <details><summary>Development environments</summary><p>Visual Studio · IntelliJ IDEA · Eclipse · Arduino IDE · Google Colab · Jupyter Notebook · Android Studio</p></details>
+        <details><summary>Ways of working</summary><p>Agile · DevOps</p></details>
       </div>
-    </section>
+    </article></section>
+    <section id="about"><article>
+      <p class="eyebrow">About me</p><h2>How does it <em>work?</em></h2>
+      <p>When something breaks, I like to follow the clues. I’ll isolate one small part, change one thing and watch what happens. Once I understand why it works, I can explain it to someone else.</p>
+      <p>That same curiosity keeps me looking at the night sky and exploring nature, maths and physics. Robotics lets me turn those questions into something I can put on a desk and test.</p>
+    </article></section>
+    <section id="blog"><article>
+      <p class="eyebrow">Blog · In the works</p><h2>Notes from the <em>workbench.</em></h2>
+      <p>I’m collecting notes on what it takes to build a local voice assistant, how to make Android data changes safer and how to keep project documentation useful.</p>
+      <a class="secondary" href="https://github.com/AndrewDul" target="_blank" rel="noopener">Browse GitHub</a>
+    </article></section>
+    <section id="contact"><article>
+      <p class="eyebrow">Contact</p><h2>Let’s <em>talk.</em></h2>
+      <p>Have a project in mind, a question about NeXa or an idea for a collaboration?</p>
+      <div class="actions"><button class="primary" id="write" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Send a message</button></div>
+      <a href="#home" class="back">Back to the top</a>
+    </article></section>
+    <footer id="social" aria-label="Find me online">
+      <a href="https://github.com/AndrewDul" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 22v-3c-4 1-4-2-6-2m12 5v-4c0-1-.2-1.7-.8-2.1 4-.5 6.8-2.4 6.8-7.1 0-1.3-.5-2.5-1.4-3.4.2-1 0-2.3-.4-3.3-1.4 0-2.8.6-4 1.4a14 14 0 0 0-6.4 0C7.6 2.7 6.2 2.1 4.8 2.1c-.4 1-.6 2.3-.4 3.3A4.9 4.9 0 0 0 3 8.8c0 4.7 2.8 6.6 6.8 7.1A3 3 0 0 0 9 18v1"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/andrzej-dul-05b53b1b9/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M11 17v-7m0 3c0-4 6-4 6 0v4"/><circle cx="7" cy="7" r=".6"/></svg>LinkedIn</a>
+      <a href="mailto:dulandrew.dev@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+    </footer>
   </main>
-  <footer class="project-footer">This page is a working portfolio case study. <a href="../index.html#contact">Get in touch</a> to start a conversation.</footer>
+  <canvas id="world" hidden aria-hidden="true"></canvas>
+  <div id="expedition" role="main" hidden></div>
+  <div id="passage" aria-hidden="true"></div>
+  <dialog id="viewer" aria-label="Gallery"></dialog>
+  <dialog id="letterBox" aria-labelledby="letterTitle">
+    <button id="cancel" class="glass-close" aria-label="Close contact form"></button>
+    <p class="eyebrow">Contact Andrzej</p><h2 id="letterTitle">Let’s <em>talk.</em></h2>
+    <p class="blurb">Write in your own language. I read messages in English and Polish.</p>
+    <form id="sendForm" method="dialog">
+      <div id="channels" role="group" aria-label="Contact method">
+        <button type="button" id="viaEmail" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M3 6l9 7 9-7"/></svg>Email</button>
+        <button type="button" id="viaWa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 21l1.5-5A9.5 9.5 0 1 1 8 19.5Z"/><path d="M9 7c-2 1-2 4 1 7s6 3 7 1l-3-2-1 1-3-3 1-1Z" stroke-linejoin="round"/></svg>WhatsApp</button>
+      </div>
+      <fieldset>
+        <div class="pair">
+          <label>Your name<input name="name" required autofocus autocomplete="name" maxlength="80"></label>
+          <label id="mailField">Your email<input name="email" type="email" required autocomplete="email" maxlength="254"></label>
+          <label id="phoneField" hidden>Phone (optional)<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="28" disabled></label>
+        </div>
+        <label id="messageLanguage">Message language<select id="language" name="language"></select></label>
+        <small id="languageNote"></small>
+        <label>Your message<textarea name="body" rows="5" required dir="auto" maxlength="1800"></textarea></label>
+        <input hidden tabindex="-1" name="company_url" autocomplete="off">
+        <label id="notice" hidden><input id="consent" type="checkbox"><span>I agree to automatic translation. If local translation is unavailable, MyMemory will receive my message text. Please omit sensitive information.</span></label>
+      </fieldset>
+      <small id="privacy">FormSubmit handles your name, reply address and final message.</small>
+      <button id="deliver" class="primary" type="submit">Send message</button>
+      <output id="sendStatus" role="status" aria-live="polite"></output>
+    </form>
+  </dialog>
+  <div id="veilMenu"></div>
+  <div id="unit">
+    <div id="shadow"></div>
+    <div id="view"></div>
+    <canvas id="air" aria-hidden="true"></canvas>
+    <div id="holo" aria-hidden="true"></div>
+    <button id="touch" aria-label="Open NeXa RoVe menu" aria-expanded="false"></button>
+    <span id="hint"><i></i> NeXa RoVe <b>·</b> Tap to interact</span>
+    <div id="ring" hidden aria-label="NeXa RoVe menu">
+      <a href="#projects"><svg viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2zM2 11h20"/></svg>Projects</a>
+      <a href="#skills"><svg viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Skills</a>
+      <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-9 16-9 16 0"/></svg>About</a>
+      <button id="ringlinks"><svg viewBox="0 0 24 24"><path d="M10 7l3-3a5 5 0 017 7l-3 3M7 10l-3 3a5 5 0 007 7l3-3M8 16l8-8"/></svg>Links</button>
+      <button id="chat" aria-haspopup="dialog" aria-controls="panel"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 12h5"/></svg>Chat</button>
+      <a href="#contact"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg>Contact</a>
+      <label id="ringLocale" class="locale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg><span>EN</span><select aria-label="Language"></select></label>
+      <button id="projectChat" aria-haspopup="dialog" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 12h5"/></svg>Chat</button>
+    </div>
+  </div>
+  <div id="studio" hidden>
+    <button id="exit" class="secondary">Close studio</button>
+    <aside>
+      <p class="eyebrow">Model studio</p><h2>NeXa <em>RoVe</em></h2>
+      <label>Animation<select id="motions"></select></label>
+      <div class="actions"><button class="primary" id="play">Play</button><button class="secondary" id="reset">Reset view</button></div>
+      <label>Projection<select id="symbols"><option value="">Off</option></select></label>
+      <label>Rotation<input type="range" id="spin" min="-180" max="180" value="-37"></label>
+      <label>Elevation<input type="range" id="lift" min="-78" max="85" value="13"></label>
+      <p class="tip">Drag the rover to look around it.</p>
+    </aside>
+  </div>
+  <button id="dock" aria-label="Open model studio" class="studio-open"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg></button>
+  <dialog id="panel" aria-labelledby="chatHeading" aria-describedby="chatStatus">
+    <button id="close" class="glass-close" aria-label="Close"></button>
+    <div id="guide">
+      <div class="chat-heading">
+        <svg viewBox="0 0 48 48" class="rove-face" aria-hidden="true"><path d="M7 12Q24 8 41 12L45 18 39 34Q24 38 9 34L3 18Z"/><path d="M16 19v5M32 19v5M21 28q3 3 6 0"/></svg>
+        <h2 id="chatHeading">Chat with RoVe</h2>
+      </div>
+      <p id="chatStatus">Local prototype · preset answers only</p>
+      <div id="answer" aria-live="polite">What would you like to explore?</div>
+      <div class="actions">
+        <button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3zM3 11h18"/></svg>Projects</button>
+        <button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Skills</button>
+        <button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg>Contact</button>
+      </div>
+    </div>
+  </dialog>
+  <script src="library.js?v=3.1"></script>
+  <script src="assets/rove.js?v=3.1"></script>
 </body>
 </html>

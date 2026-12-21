@@ -1,299 +1,150 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Andrzej Dul — software engineering, AI systems and robotics portfolio." />
-    <meta name="theme-color" content="#171334" />
-    <title>Andrzej Dul — Portfolio</title>
-    <link rel="stylesheet" href="assets/styles.css?v=20261112-1" />
-    <script src="assets/app.js?v=portfolio-assistant-2" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="space-dust" aria-hidden="true"></div>
-
-    <header class="site-header" data-header>
-      <a class="brand" href="#home" aria-label="Andrzej Dul, home">
-        <span class="brand-orbit" aria-hidden="true"></span>
-        <span class="brand-name" aria-hidden="true">
-          <span class="brand-name-fallback">Andrzej</span>
-          <span class="brand-name-reels" data-name-reels></span>
-          <span class="brand-surname">Dul</span>
-        </span>
-      </a>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-        <span class="sr-only">Open navigation</span>
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-nav>
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="#blog">Blog</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <button class="theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="false" data-theme-toggle>
-        <span class="theme-icon" aria-hidden="true">☾</span>
-        <span class="theme-label">Dark</span>
-      </button>
-    </header>
-
-    <main id="main-content">
-      <section class="hero section" id="home" aria-labelledby="hero-title">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Building thoughtful software from Leicester, UK</p>
-          <h1 id="hero-title">Software engineering,<br /><em>AI &amp; robotics.</em></h1>
-          <p class="hero-intro">I’m Andrzej, a software engineer who enjoys building practical web, mobile and AI projects. I like taking a messy problem, understanding how it works, and turning it into something clear, useful and easy to use.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
-            <a class="button button-quiet" href="#contact">Say hello <span aria-hidden="true">✦</span></a>
-          </div>
-          <div class="skill-showcase" aria-label="Technologies used by Andrzej">
-            <div class="skill-group skill-group-primary"><p>Often used</p><ul><li>Python</li><li>Java</li></ul></div>
-            <div class="skill-group"><p>Languages &amp; markup</p><ul><li>Kotlin</li><li>C</li><li>C++</li><li>C#</li><li>Scala</li><li>SQL</li><li>PHP</li><li>JavaScript</li><li>TypeScript</li><li>HTML</li><li>CSS</li><li>XML</li></ul></div>
-            <div class="skill-group"><p>Frameworks, platforms &amp; data</p><ul><li>React</li><li>PyTorch</li><li>NumPy</li><li>OpenCV</li><li>Android</li><li>.NET Framework</li><li>ASP.NET Web Forms</li><li>Bootstrap 5</li><li>Material Components</li><li>Room</li><li>SQLite</li><li>MongoDB</li><li>Gradle</li><li>Godot</li></ul></div>
-            <div class="skill-group"><p>Development environments</p><ul><li>Visual Studio</li><li>IntelliJ IDEA</li><li>Eclipse</li><li>Arduino IDE</li><li>Google Colab</li><li>Jupyter Notebook</li><li>Android Studio</li></ul></div>
-            <div class="skill-group"><p>Ways of working</p><ul><li>Agile</li><li>DevOps</li></ul></div>
-          </div>
-        </div>
-
-        <div class="hero-visual reveal" aria-label="A friendly robot floating in space" role="img">
-          <div class="orbit orbit-one" aria-hidden="true"></div>
-          <div class="orbit orbit-two" aria-hidden="true"></div>
-          <div class="planet planet-lilac" aria-hidden="true"></div>
-          <div class="planet planet-peach" aria-hidden="true"></div>
-          <div class="robot-wrap">
-            <div class="robot-antenna"><span></span></div>
-            <div class="robot-head">
-              <span class="robot-ear ear-left"></span>
-              <span class="robot-ear ear-right"></span>
-              <div class="robot-face"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></div>
-            </div>
-            <div class="robot-neck"></div>
-            <div class="robot-body">
-              <span class="chest-light"></span>
-              <span class="robot-panel"></span>
-            </div>
-            <span class="robot-arm arm-left"></span><span class="robot-arm arm-right"></span>
-            <span class="robot-leg leg-left"></span><span class="robot-leg leg-right"></span>
-          </div>
-          <p class="visual-note"><span aria-hidden="true">✦</span> currently exploring the next useful thing</p>
-        </div>
-      </section>
-
-      <section class="section projects-section" id="projects" aria-labelledby="projects-title">
-        <div class="section-heading reveal">
-          <div>
-            <p class="section-kicker">Project constellation</p>
-            <h2 id="projects-title">A selection of software I’ve built.</h2>
-          </div>
-          <p>Each card opens a project page with a clear description of the work, technologies and current state.</p>
-        </div>
-
-        <section class="project-category" aria-labelledby="ai-projects-title">
-          <div class="project-category-heading">
-            <p class="section-kicker">AI &amp; robotics</p>
-            <h3 id="ai-projects-title">Intelligent systems</h3>
-            <p>Local AI, hardware integration and iterative engineering.</p>
-          </div>
-          <div class="project-carousel" data-project-carousel>
-          <div class="project-carousel-controls" aria-label="Project gallery controls">
-            <p class="project-carousel-status" data-carousel-status aria-live="polite"></p>
-            <div><button class="carousel-button" type="button" data-carousel-prev aria-label="Show previous projects">←</button><button class="carousel-button" type="button" data-carousel-next aria-label="Show next projects">→</button></div>
-          </div>
-          <div class="project-carousel-viewport" data-carousel-viewport>
-            <div class="project-carousel-track" data-project-track>
-              <div class="project-grid" data-project-grid>
-                <a class="project-card project-card-featured reveal" href="projects/nexa.html" data-tilt>
-            <div class="card-art art-nexa" aria-hidden="true"><span class="mini-orbit"></span><span class="mini-core">N</span><span class="mini-moon"></span></div>
-            <div class="card-topline"><span>02 / AI &amp; robotics</span><span class="card-arrow">↗</span></div>
-            <h3>NeXa</h3>
-            <p>One evolving AI and robotics ecosystem: local voice assistant, physical RoVe platform and next-generation architecture.</p>
-            <ul class="card-tags"><li>Python</li><li>Local AI</li><li>Raspberry Pi</li><li>Robotics</li></ul>
-                </a>
-              </div>
-            </div>
-          </div>
-          </div>
-        </section>
-
-        <section class="project-category" aria-labelledby="software-projects-title">
-          <div class="project-category-heading">
-            <p class="section-kicker">Software &amp; apps</p>
-            <h3 id="software-projects-title">Tools people can use</h3>
-            <p>Web, Android and database-backed applications with clear user workflows.</p>
-          </div>
-          <div class="project-carousel" data-project-carousel>
-            <div class="project-carousel-controls" aria-label="Software projects gallery controls">
-              <p class="project-carousel-status" data-carousel-status aria-live="polite"></p>
-              <div><button class="carousel-button" type="button" data-carousel-prev aria-label="Show previous software projects">←</button><button class="carousel-button" type="button" data-carousel-next aria-label="Show next software projects">→</button></div>
-            </div>
-            <div class="project-carousel-viewport" data-carousel-viewport>
-              <div class="project-carousel-track" data-project-track>
-                <div class="project-grid" data-project-grid>
-                <a class="project-card project-card-warehouse reveal" href="projects/warehouse-barcode-studio.html" data-tilt>
-            <div class="card-art art-warehouse" aria-hidden="true"><span class="barcode-sheet"><span class="barcode-lines"></span><span class="barcode-code">WB-128</span></span><span class="barcode-scan"></span></div>
-            <div class="card-topline"><span>01 / Web tool</span><span class="card-arrow">↗</span></div>
-            <h3>Warehouse Barcode Studio</h3>
-            <p>A privacy-first browser tool for creating, validating, exporting and printing warehouse barcode labels.</p>
-            <ul class="card-tags"><li>React</li><li>TypeScript</li><li>Local-first</li></ul>
-                </a>
-
-                <a class="project-card project-card-coffee reveal" href="projects/koffeecraft.html" data-tilt>
-            <div class="card-art art-coffee" aria-hidden="true"><span class="cup"></span><span class="steam steam-one"></span><span class="steam steam-two"></span></div>
-            <div class="card-topline"><span>03 / Android</span><span class="card-arrow">↗</span></div>
-            <h3>KoffeeCraft</h3>
-            <p>A role-based Android coffee shop application with customer and admin flows.</p>
-            <ul class="card-tags"><li>Kotlin</li><li>Room</li><li>Testing</li></ul>
-                </a>
-
-                <a class="project-card project-card-standard reveal" href="projects/beyond-earth.html" data-tilt>
-            <div class="card-art art-earth" aria-hidden="true"><span class="earth-globe"></span><span class="satellite"></span></div>
-            <div class="card-topline"><span>04 / Team engineering</span><span class="card-arrow">↗</span></div>
-            <h3>BeyondEarth</h3>
-            <p>An order-management component for a futuristic travel-booking team project.</p>
-            <ul class="card-tags"><li>C#</li><li>ASP.NET</li><li>SQL Server</li></ul>
-                </a>
-
-                <a class="project-card project-card-standard reveal" href="projects/taskify.html" data-tilt>
-            <div class="card-art art-taskify" aria-hidden="true"><span class="task-line done"></span><span class="task-line"></span><span class="task-line"></span><span class="task-dot"></span></div>
-            <div class="card-topline"><span>05 / Web interface</span><span class="card-arrow">↗</span></div>
-            <h3>Taskify</h3>
-            <p>A responsive React to-do list for categories, tasks, search and completion.</p>
-            <ul class="card-tags"><li>React</li><li>CSS</li><li>Responsive</li></ul>
-                </a>
-              </div>
-            </div>
-          </div>
-          </div>
-        </section>
-
-        <section class="project-category" aria-labelledby="games-projects-title">
-          <div class="project-category-heading">
-            <p class="section-kicker">Games</p>
-            <h3 id="games-projects-title">Time for a break</h3>
-            <p>Take a moment to play: colourful browser games built around feedback, progression and responsive play.</p>
-          </div>
-          <div class="project-carousel" data-project-carousel>
-            <div class="project-carousel-controls" aria-label="Games gallery controls">
-              <p class="project-carousel-status" data-carousel-status aria-live="polite"></p>
-              <div><button class="carousel-button" type="button" data-carousel-prev aria-label="Show previous games">←</button><button class="carousel-button" type="button" data-carousel-next aria-label="Show next games">→</button></div>
-            </div>
-            <div class="project-carousel-viewport" data-carousel-viewport>
-              <div class="project-carousel-track" data-project-track>
-                <div class="project-grid" data-project-grid>
-                <a class="project-card project-card-game reveal" href="projects/color-clash.html" data-tilt>
-            <div class="card-art art-color" aria-hidden="true"><span class="color-tile tile-one"></span><span class="color-tile tile-two"></span><span class="color-tile tile-three"></span><span class="color-tile tile-four"></span><span class="combo-ring"></span></div>
-            <div class="card-topline"><span>06 / Browser game</span><span class="card-arrow">↗</span></div>
-            <h3>Color Clash</h3>
-            <p>A colourful tile-matching game with combos, power-ups, experience and high scores.</p>
-            <ul class="card-tags"><li>JavaScript</li><li>CSS</li><li>Game logic</li></ul>
-                </a>
-
-                <a class="project-card project-card-game reveal" href="projects/save-the-man.html" data-tilt>
-            <div class="card-art art-save" aria-hidden="true"><span class="gallows"></span><span class="hanging-figure"></span><span class="word-dash dash-one"></span><span class="word-dash dash-two"></span><span class="word-dash dash-three"></span></div>
-            <div class="card-topline"><span>07 / Browser game</span><span class="card-arrow">↗</span></div>
-            <h3>Save The Man</h3>
-            <p>A responsive Hangman game with categories, scoring, sound effects and multiplayer turns.</p>
-            <ul class="card-tags"><li>JavaScript</li><li>HTML</li><li>Responsive</li></ul>
-                </a>
-
-                <a class="project-card project-card-game project-card-kernel reveal" href="projects/kernel.html" data-tilt>
-            <div class="card-art art-kernel" aria-hidden="true"><span class="kernel-grid"></span><span class="kernel-pix"><i></i><i></i></span><span class="kernel-scan"></span></div>
-            <div class="card-topline"><span>08 / Browser game</span><span class="card-arrow">↗</span></div>
-            <h3>KERNEL: Restore</h3>
-            <p>A story-driven isometric adventure game where Pix explores a neon digital world, solves puzzles and recovers a lost identity.</p>
-            <ul class="card-tags"><li>TypeScript</li><li>Phaser</li><li>Game systems</li></ul>
-                </a>
-              </div>
-            </div>
-          </div>
-          </div>
-        </section>
-      </section>
-
-      <section class="section about-section" id="about" aria-labelledby="about-title">
-        <div class="about-orb reveal" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="about-copy reveal">
-          <p class="section-kicker">About me</p>
-          <h2 id="about-title">I like understanding how things work — then making them work better.</h2>
-          <p>I’m a First Class Computer Software Engineering graduate and an MSc Artificial Intelligence student at De Montfort University. I build across web, Android, data and AI projects, and I enjoy the point where an idea becomes a working system.</p>
-          <p>My way of working is practical and curious. I break a problem into smaller parts, test the important details, and keep looking until I understand the real cause — not just a quick workaround. I learn best by building, checking the result and improving it step by step.</p>
-          <p>Outside code, I’m interested in nature, mathematics, physics, astronomy and robotics. I like asking how the world works, from patterns inside a system to the bigger questions above us. That curiosity is a big part of why I enjoy building technology.</p>
-          <div class="fact-grid" aria-label="Selected background">
-            <div><strong>First Class</strong><span>BSc (Hons) Software Engineering</span></div>
-            <div><strong>In progress</strong><span>MSc Artificial Intelligence</span></div>
-            <div><strong>Hands-on</strong><span>Software, testing, AI and hardware</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section blog-section" id="blog" aria-labelledby="blog-title">
-        <div class="section-heading reveal">
-          <div>
-            <p class="section-kicker">Build log</p>
-            <h2 id="blog-title">Notes from the workbench.</h2>
-          </div>
-          <p>This is a starting point for future writing about projects, debugging and design decisions.</p>
-        </div>
-        <div class="log-list">
-          <article class="log-item reveal"><span class="log-index">01</span><div><p class="log-label">Coming soon</p><h3>What a local-first AI system needs before it can grow</h3></div><span class="log-status">Idea</span></article>
-          <article class="log-item reveal"><span class="log-index">02</span><div><p class="log-label">Coming soon</p><h3>From a broken migration to a safer Android data change</h3></div><span class="log-status">Idea</span></article>
-          <article class="log-item reveal"><span class="log-index">03</span><div><p class="log-label">Coming soon</p><h3>Keeping project documentation useful, not just present</h3></div><span class="log-status">Idea</span></article>
-        </div>
-      </section>
-
-      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-        <div class="contact-intro reveal">
-          <p class="section-kicker">Contact</p>
-          <h2 id="contact-title">Have a project, role or idea in mind?</h2>
-          <p>Send a message below and it will be delivered to my inbox. You can also reach me directly at <a href="mailto:dulandrew.dev@gmail.com">dulandrew.dev@gmail.com</a>.</p>
-          <a class="button button-primary" href="mailto:dulandrew.dev@gmail.com?subject=Hello%20Andrzej">Email Andrzej <span aria-hidden="true">↗</span></a>
-        </div>
-        <form class="contact-form reveal" action="https://formsubmit.co/dulandrew.dev@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="New message from Andrzej Dul portfolio" />
-          <input type="hidden" name="_template" value="table" />
-          <input class="form-honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <div class="form-row"><label for="name">Your name</label><input id="name" name="name" required /></div>
-          <div class="form-row"><label for="email">Your email</label><input id="email" type="email" name="email" required /></div>
-          <div class="form-row"><label for="message">Message</label><textarea id="message" name="message" rows="4" required></textarea></div>
-          <button class="button button-quiet" type="submit">Send message <span aria-hidden="true">↗</span></button>
-          <p class="form-note">Messages are delivered through FormSubmit. On first use, I need to confirm a recipient activation email before delivery begins. FormSubmit will receive the information entered here to deliver it.</p>
-        </form>
-      </section>
-    </main>
-
-    <aside class="assistant-dock" data-assistant-dock aria-label="Portfolio assistant">
-      <button class="assistant-launcher" type="button" aria-expanded="false" aria-controls="portfolio-assistant" data-assistant-toggle>
-        <span class="dock-robot" aria-hidden="true"><span class="dock-antenna"></span><span class="dock-head"><span class="dock-eye dock-eye-left"></span><span class="dock-eye dock-eye-right"></span><span class="dock-smile"></span></span><span class="dock-arm dock-arm-left"></span><span class="dock-arm dock-arm-right"></span></span>
-        <span class="sr-only">Open portfolio assistant</span>
-      </button>
-      <section class="assistant-popover" id="portfolio-assistant" aria-label="Portfolio assistant chat">
-        <div class="chat-header"><span class="chat-orb" aria-hidden="true">✦</span><div><strong>Portfolio helper</strong><small><span class="status-dot"></span> Ask about projects and how I work</small></div><button class="assistant-close" type="button" aria-label="Close portfolio assistant" data-assistant-close>×</button></div>
-        <div class="chat-messages" data-chat-messages aria-live="polite"><p class="assistant-message">Hi, I’m Andrzej’s portfolio assistant. What would you like to know?</p></div>
-        <form class="chat-form" data-chat-form>
-          <label class="sr-only" for="assistant-question">Ask about a project</label>
-          <input id="assistant-question" name="question" placeholder="Ask about Andrzej or a project…" autocomplete="off" />
-          <button class="icon-button" type="submit" aria-label="Send question">↑</button>
-        </form>
-      </section>
-    </aside>
-
-    <footer class="site-footer">
-      <a class="brand" href="#home"><span class="brand-orbit" aria-hidden="true"></span><span>Andrzej Dul</span></a>
-      <div class="footer-links" aria-label="Andrzej's profiles">
-        <a class="social-link" href="https://www.linkedin.com/in/andrzej-dul-05b53b1b9/" target="_blank" rel="noreferrer" aria-label="Andrzej Dul on LinkedIn">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.03-1.85-3.03-1.85 0-2.13 1.45-2.13 2.94v5.66H9.35V8.98h3.42v1.57h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.29ZM5.34 7.41a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14Zm1.78 13.04H3.55V8.98h3.57v11.47Z"/></svg>
-          <span>LinkedIn</span>
-        </a>
-        <a class="social-link" href="https://github.com/AndrewDul" target="_blank" rel="noreferrer" aria-label="Andrzej Dul on GitHub">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.15-4.56-5.11 0-1.13.4-2.06 1.06-2.79-.11-.27-.46-1.32.1-2.75 0 0 .87-.29 2.75 1.07A9.36 9.36 0 0 1 12 4.78c.85 0 1.7.12 2.5.34 1.89-1.36 2.75-1.07 2.75-1.07.56 1.43.21 2.48.1 2.75.66.73 1.06 1.66 1.06 2.79 0 3.97-2.35 4.85-4.58 5.1.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" clip-rule="evenodd"/></svg>
-          <span>GitHub</span>
-        </a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NeXa RoVe · Andrzej Dul</title>
+  <link rel="stylesheet" href="style.css?v=3.1">
+  <link rel="stylesheet" href="journey.css?v=3.1">
+  <link rel="stylesheet" href="languages.css?v=3.1">
+  <link rel="stylesheet" href="worlds.css?v=3.1">
+  <link rel="stylesheet" href="glass.css?v=3.1">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <div id="land" aria-hidden="true"><div id="night"></div><div id="day"></div><div id="route"><canvas id="terrain"></canvas></div><div id="veil"></div></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header>
+    <a href="#home" id="brand"><i></i><span id="name" aria-label="Andrzej Dul"><span id="reel" aria-hidden="true">Andrzej</span> Dul</span></a>
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav>
+    <label id="topLocale" class="locale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg><span>EN</span><select aria-label="Language"></select></label>
+    <button id="theme" aria-label="Switch to Cosmic Dawn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    <button id="hamb" aria-label="Navigation" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </header>
+  <main>
+    <section id="home"><article>
+      <p class="eyebrow"><span class="spark">✧</span> Andrzej Dul</p>
+      <h1>Software engineering,<br><em>AI &amp; robotics.</em></h1>
+      <p>I’m Andrzej, a software engineer who enjoys building practical web, mobile and AI projects. I like taking a messy problem, understanding how it works, and turning it into something clear, useful and easy to use.</p>
+      <div class="actions"><a class="primary" href="#projects">Explore projects</a><button class="studio-open secondary"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Model studio</button></div>
+    </article></section>
+    <section id="projects"><article>
+      <p class="eyebrow">Selected projects <span id="count"></span></p>
+      <h2 id="title"></h2><p id="desc"></p><p id="tags"></p>
+      <div class="actions"><a id="visit" class="primary">View project</a><button id="auto" class="secondary">Pause</button></div>
+      <div class="pager"><button id="prev" aria-label="Previous project">‹</button><div id="dots"></div><button id="next" aria-label="Next project">›</button></div>
+    </article></section>
+    <section id="skills"><article>
+      <p class="eyebrow">Skills &amp; tools</p><h2>My <em>toolbox.</em></h2>
+      <div class="tools">
+        <details open><summary>Often used</summary><p>Python · Java</p></details>
+        <details><summary>Languages &amp; markup</summary><p>Kotlin · C · C++ · C# · Scala · SQL · PHP · JavaScript · TypeScript · HTML · CSS · XML</p></details>
+        <details><summary>Frameworks, platforms &amp; data</summary><p>React · PyTorch · NumPy · OpenCV · Android · .NET Framework · ASP.NET Web Forms · Bootstrap 5 · Material Components · Room · SQLite · MongoDB · Gradle · Godot</p></details>
+        <details><summary>Development environments</summary><p>Visual Studio · IntelliJ IDEA · Eclipse · Arduino IDE · Google Colab · Jupyter Notebook · Android Studio</p></details>
+        <details><summary>Ways of working</summary><p>Agile · DevOps</p></details>
       </div>
+    </article></section>
+    <section id="about"><article>
+      <p class="eyebrow">About me</p><h2>How does it <em>work?</em></h2>
+      <p>When something breaks, I like to follow the clues. I’ll isolate one small part, change one thing and watch what happens. Once I understand why it works, I can explain it to someone else.</p>
+      <p>That same curiosity keeps me looking at the night sky and exploring nature, maths and physics. Robotics lets me turn those questions into something I can put on a desk and test.</p>
+    </article></section>
+    <section id="blog"><article>
+      <p class="eyebrow">Blog · In the works</p><h2>Notes from the <em>workbench.</em></h2>
+      <p>I’m collecting notes on what it takes to build a local voice assistant, how to make Android data changes safer and how to keep project documentation useful.</p>
+      <a class="secondary" href="https://github.com/AndrewDul" target="_blank" rel="noopener">Browse GitHub</a>
+    </article></section>
+    <section id="contact"><article>
+      <p class="eyebrow">Contact</p><h2>Let’s <em>talk.</em></h2>
+      <p>Have a project in mind, a question about NeXa or an idea for a collaboration?</p>
+      <div class="actions"><button class="primary" id="write" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Send a message</button></div>
+      <a href="#home" class="back">Back to the top</a>
+    </article></section>
+    <footer id="social" aria-label="Find me online">
+      <a href="https://github.com/AndrewDul" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 22v-3c-4 1-4-2-6-2m12 5v-4c0-1-.2-1.7-.8-2.1 4-.5 6.8-2.4 6.8-7.1 0-1.3-.5-2.5-1.4-3.4.2-1 0-2.3-.4-3.3-1.4 0-2.8.6-4 1.4a14 14 0 0 0-6.4 0C7.6 2.7 6.2 2.1 4.8 2.1c-.4 1-.6 2.3-.4 3.3A4.9 4.9 0 0 0 3 8.8c0 4.7 2.8 6.6 6.8 7.1A3 3 0 0 0 9 18v1"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/andrzej-dul-05b53b1b9/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M11 17v-7m0 3c0-4 6-4 6 0v4"/><circle cx="7" cy="7" r=".6"/></svg>LinkedIn</a>
+      <a href="mailto:dulandrew.dev@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
     </footer>
-  </body>
+  </main>
+  <canvas id="world" hidden aria-hidden="true"></canvas>
+  <div id="expedition" role="main" hidden></div>
+  <div id="passage" aria-hidden="true"></div>
+  <dialog id="viewer" aria-label="Gallery"></dialog>
+  <dialog id="letterBox" aria-labelledby="letterTitle">
+    <button id="cancel" class="glass-close" aria-label="Close contact form"></button>
+    <p class="eyebrow">Contact Andrzej</p><h2 id="letterTitle">Let’s <em>talk.</em></h2>
+    <p class="blurb">Write in your own language. I read messages in English and Polish.</p>
+    <form id="sendForm" method="dialog">
+      <div id="channels" role="group" aria-label="Contact method">
+        <button type="button" id="viaEmail" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M3 6l9 7 9-7"/></svg>Email</button>
+        <button type="button" id="viaWa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 21l1.5-5A9.5 9.5 0 1 1 8 19.5Z"/><path d="M9 7c-2 1-2 4 1 7s6 3 7 1l-3-2-1 1-3-3 1-1Z" stroke-linejoin="round"/></svg>WhatsApp</button>
+      </div>
+      <fieldset>
+        <div class="pair">
+          <label>Your name<input name="name" required autofocus autocomplete="name" maxlength="80"></label>
+          <label id="mailField">Your email<input name="email" type="email" required autocomplete="email" maxlength="254"></label>
+          <label id="phoneField" hidden>Phone (optional)<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="28" disabled></label>
+        </div>
+        <label id="messageLanguage">Message language<select id="language" name="language"></select></label>
+        <small id="languageNote"></small>
+        <label>Your message<textarea name="body" rows="5" required dir="auto" maxlength="1800"></textarea></label>
+        <input hidden tabindex="-1" name="company_url" autocomplete="off">
+        <label id="notice" hidden><input id="consent" type="checkbox"><span>I agree to automatic translation. If local translation is unavailable, MyMemory will receive my message text. Please omit sensitive information.</span></label>
+      </fieldset>
+      <small id="privacy">FormSubmit handles your name, reply address and final message.</small>
+      <button id="deliver" class="primary" type="submit">Send message</button>
+      <output id="sendStatus" role="status" aria-live="polite"></output>
+    </form>
+  </dialog>
+  <div id="veilMenu"></div>
+  <div id="unit">
+    <div id="shadow"></div>
+    <div id="view"></div>
+    <canvas id="air" aria-hidden="true"></canvas>
+    <div id="holo" aria-hidden="true"></div>
+    <button id="touch" aria-label="Open NeXa RoVe menu" aria-expanded="false"></button>
+    <span id="hint"><i></i> NeXa RoVe <b>·</b> Tap to interact</span>
+    <div id="ring" hidden aria-label="NeXa RoVe menu">
+      <a href="#projects"><svg viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2zM2 11h20"/></svg>Projects</a>
+      <a href="#skills"><svg viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Skills</a>
+      <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-9 16-9 16 0"/></svg>About</a>
+      <button id="ringlinks"><svg viewBox="0 0 24 24"><path d="M10 7l3-3a5 5 0 017 7l-3 3M7 10l-3 3a5 5 0 007 7l3-3M8 16l8-8"/></svg>Links</button>
+      <button id="chat" aria-haspopup="dialog" aria-controls="panel"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 12h5"/></svg>Chat</button>
+      <a href="#contact"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg>Contact</a>
+      <label id="ringLocale" class="locale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg><span>EN</span><select aria-label="Language"></select></label>
+      <button id="projectChat" aria-haspopup="dialog" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 12h5"/></svg>Chat</button>
+    </div>
+  </div>
+  <div id="studio" hidden>
+    <button id="exit" class="secondary">Close studio</button>
+    <aside>
+      <p class="eyebrow">Model studio</p><h2>NeXa <em>RoVe</em></h2>
+      <label>Animation<select id="motions"></select></label>
+      <div class="actions"><button class="primary" id="play">Play</button><button class="secondary" id="reset">Reset view</button></div>
+      <label>Projection<select id="symbols"><option value="">Off</option></select></label>
+      <label>Rotation<input type="range" id="spin" min="-180" max="180" value="-37"></label>
+      <label>Elevation<input type="range" id="lift" min="-78" max="85" value="13"></label>
+      <p class="tip">Drag the rover to look around it.</p>
+    </aside>
+  </div>
+  <button id="dock" aria-label="Open model studio" class="studio-open"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg></button>
+  <dialog id="panel" aria-labelledby="chatHeading" aria-describedby="chatStatus">
+    <button id="close" class="glass-close" aria-label="Close"></button>
+    <div id="guide">
+      <div class="chat-heading">
+        <svg viewBox="0 0 48 48" class="rove-face" aria-hidden="true"><path d="M7 12Q24 8 41 12L45 18 39 34Q24 38 9 34L3 18Z"/><path d="M16 19v5M32 19v5M21 28q3 3 6 0"/></svg>
+        <h2 id="chatHeading">Chat with RoVe</h2>
+      </div>
+      <p id="chatStatus">Local prototype · preset answers only</p>
+      <div id="answer" aria-live="polite">What would you like to explore?</div>
+      <div class="actions">
+        <button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3zM3 11h18"/></svg>Projects</button>
+        <button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Skills</button>
+        <button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg>Contact</button>
+      </div>
+    </div>
+  </dialog>
+  <script src="library.js?v=3.1"></script>
+  <script src="assets/rove.js?v=3.1"></script>
+</body>
 </html>

@@ -1,0 +1,110 @@
+/* A small glass surface near the rover, with no full-screen backdrop. */
+#panel{
+ --rim:#ffece687;--tint:#190f2861;--hint:#ffece2;--spark:#91faee;--chip:#180f2a4d;
+ position:fixed;inset:auto;z-index:7;margin:0;
+ box-sizing:border-box;max-width:calc(100vw - 24px);overflow:auto;
+ border:1px solid var(--rim);border-radius:30px;padding:23px 24px 22px;
+ background:linear-gradient(133deg,#ffffff29,transparent 32%,#e4ccff06 57%,#ffffff20),var(--tint);
+ -webkit-backdrop-filter:blur(9px) saturate(150%) brightness(.83);
+ backdrop-filter:blur(9px) saturate(150%) brightness(.83);
+ box-shadow:inset 0 1px 1px #ffffff90,inset 1px 0 2px #f7e9ff56,inset -1px -1px 2px #c1ecff50,
+   inset 0 -8px 36px #c7aff813,0 18px 52px -9px #11072060,0 4px 14px -7px #10071d50;
+ color:#fff9f3;scrollbar-width:thin;scrollbar-color:var(--rim) transparent;container-type:inline-size;
+}
+#panel::backdrop{background:none;backdrop-filter:none}
+#panel[data-side=right]{transform-origin:0 60%}
+#panel[data-side=left]{transform-origin:100% 60%}
+#panel[data-side=top]{transform-origin:50% 100%}
+#panel[data-side=bottom]{transform-origin:50% 0}
+.dawn #panel{
+ --rim:#fffaeaaa;--tint:#ffe8d555;--chip:#fff8ef39;--hint:#402037;--spark:#235954;color:#2c1027;
+ -webkit-backdrop-filter:blur(10px) saturate(142%) brightness(1.12);
+ backdrop-filter:blur(10px) saturate(142%) brightness(1.12);
+ box-shadow:inset 0 1px 2px #fffefaed,inset 1px 0 2px #fffdf6ae,inset -1px -1px 2px #fff3f29c,
+  0 19px 48px -12px #36132450,0 4px 14px -6px #3a19273d
+}
+#guide .chat-heading{display:flex;gap:11px;align-items:center;padding-right:38px}
+#guide h2{font-size:clamp(21px,7.4cqw,29px);line-height:1.12;font-weight:660;letter-spacing:-.04em}
+.rove-face{width:39px;height:39px;flex:none;padding:3px;stroke:var(--spark);stroke-width:2;filter:drop-shadow(0 0 6px #79fff66b)}
+.rove-face path:first-child{fill:#04273022}
+.rove-face path+path{stroke-width:3.15}
+#guide #chatStatus{color:var(--hint);line-height:1.4;margin:6px 0 18px;font-size:13px;font-weight:500}
+#guide #answer{padding:13px 16px;border-radius:19px 19px 19px 6px;min-height:0;
+ line-height:1.43;font-size:16px;font-weight:520;width:fit-content;background:var(--chip);
+ border:1px solid #fff4f137;box-shadow:inset 0 1px #fff3ef1a}
+#answer a{display:flex;justify-content:flex-start;width:fit-content;font-weight:660;margin-top:6px;color:var(--spark);text-decoration:underline;text-underline-offset:3px}
+#guide .actions{gap:7px;margin-top:18px}
+#guide button{
+ min-height:42px;min-width:0;flex:1 1 auto;font-size:14px;line-height:1.18;padding:8px 12px;gap:6px;
+ border:1px solid #fff3ea59;background:linear-gradient(135deg,#fff2,transparent),var(--chip);
+ box-shadow:inset 0 1px 1px #fff3,0 3px 8px #130a2010;backdrop-filter:none
+}
+#guide button svg{width:17px;height:17px;flex:none}
+#guide button:is(:hover,[aria-pressed=true]){color:var(--spark);border-color:currentColor;background-color:#77fff91a}
+.dawn #guide button:is(:hover,[aria-pressed=true]){background-color:#ecfffb93;color:#123e38}
+#guide button:active{transform:scale(.955)}
+@container (max-width:342px){
+ #guide button svg{display:none}
+ #guide button{padding-inline:8px}
+}
+@media(max-width:600px),(max-height:515px){
+ #panel{padding:17px 18px;border-radius:24px}
+ #guide #chatStatus{margin:3px 0 12px}
+ #guide .actions{margin-top:12px}
+ #guide #answer{font-size:15px;padding:10px 13px}
+ .rove-face{width:33px;height:33px}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #panel{--tint:#22142ee8}
+ .dawn #panel{--tint:#ffe0c9ed}
+}
+/* Shared target size and drawn centre, independent of the system font. */
+dialog button.glass-close:is(#close,#cancel,.dismiss){
+ display:grid;place-items:center;position:absolute;z-index:2;top:12px;right:12px;
+ width:44px;height:44px;min-height:0;min-width:0;border:0;background:none;
+ box-shadow:none;transform:none;backdrop-filter:none;padding:0;color:white;border-radius:50%;
+}
+.glass-close:before,.glass-close:after{
+ content:"";grid-area:1/1;pointer-events:none;transition:transform .18s ease,filter .2s ease;
+}
+.glass-close:before{
+ width:29px;height:29px;border-radius:100%;box-sizing:border-box;
+ border:1px solid #ffedeb99;
+ background:radial-gradient(ellipse at 31% 15%,#ffffffa8 0%,#fff4ed39 21%,transparent 42%),
+  radial-gradient(ellipse at 57% 104%,#ffb391c7,transparent 48%),
+  linear-gradient(145deg,#ff756deb,#e72046eb 66%,#b81135df);
+ box-shadow:inset 0 1px 1px #fff8,inset 0 -2px 4px #a1092d70,0 2px 7px #680d3038,0 0 14px #ff384f26;
+ -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)
+}
+.glass-close:after{
+ width:14px;height:14px;
+ background:linear-gradient(white,white) center/100% 2px no-repeat,linear-gradient(white,white) center/2px 100% no-repeat;
+ transform:rotate(45deg);filter:drop-shadow(0 1px 1px #73061b66)
+}
+.glass-close:hover:before{filter:brightness(1.12);transform:scale(1.09)}
+.glass-close:active:before{transform:scale(.83);filter:brightness(.91);transition-duration:.07s}
+.glass-close:active:after{transform:rotate(45deg) scale(.82);transition-duration:.07s}
+dialog .glass-close:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+#viewer .glass-close.dismiss{top:13px;right:13px}
+@media(max-width:600px),(max-height:515px){
+ #panel #close.glass-close{top:10px;right:9px}
+}
+/* The eighth hologram occupies the space between the two upper controls. */
+#unit #ring>#projectChat{display:none;--a:50%;--b:1.7%;--j:7;--shine:#8dffdf}
+body.exploring #unit #ring>#projectChat{display:flex;min-width:60px;width:29%;max-width:95px;flex-direction:column;gap:1px;height:max(16%,50px);font-size:13px}
+#unit #ring>#projectChat svg{width:18px;height:18px}
+body.exploring #unit #ring>:is(button,a):nth-child(-n+2){--a:2%}
+body.exploring #unit #ring>#projectChat{--b:-4%}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ body.exploring #unit #ring>#projectChat{--b:-15%;height:25%}
+ body.exploring #unit #ring>:is(button,a):nth-child(-n+2){width:clamp(78px,42%,108px);min-width:0}
+}
+body.exploring #unit #ring>:is(button,a):nth-child(2){--a:98%}
+@media(max-height:570px) and (orientation:landscape){
+ body.exploring #unit #ring>#projectChat{--b:-5%;height:43px;min-height:40px}
+ body.exploring #unit #ring>:is(button,a):nth-child(1){--a:-24%}
+ body.exploring #unit #ring>:is(button,a):nth-child(2){--a:124%}
+}
+@media(prefers-reduced-motion:reduce){
+ .glass-close:before,.glass-close:after,#panel *{transition:none!important}
+}
