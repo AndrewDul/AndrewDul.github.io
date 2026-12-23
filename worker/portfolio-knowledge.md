@@ -41,7 +41,7 @@ A four-person CTEC2714 De Montfort University team project: a futuristic travel-
 
 ## Taskify
 
-A responsive React task-management interface. It supports category creation, rename and deletion; adding, completing and deleting tasks within categories; category search; carousel navigation; and responsive UI behaviour. The project encapsulates category/task logic in a custom `useCategories` hook. Its README flags persistent storage, collaboration and drag-and-drop ordering as future work rather than implemented features.
+I built Taskify to plan work and study around fixed appointments. Tasky, my silver bear, helps with daily and multi-day drafts, goals, reminders, spending and approved memories. I built the React and TypeScript interface, scheduling checks and Node.js service. Guests save in their browser. Account plans are encrypted in SQLite. Local commands work without a model. Ollama can run Qwen3 for drafts or Bielik for Polish. With consent, cloud chat uses GPT-OSS 120B through Cloudflare Workers AI. The app checks proposals and asks before saving. Dates and follow-up requests can still go wrong. Public release coming soon. See the gallery at /projects/taskify.html and https://github.com/AndrewDul/Taskify.
 
 ## Color Clash
 

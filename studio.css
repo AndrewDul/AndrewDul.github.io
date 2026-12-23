@@ -219,3 +219,33 @@ body.exploring:before{content:'';pointer-events:none;position:fixed;inset:0;back
  #holo .moonPath{transform-origin:50px 50px;animation:orbitStudy 12s linear infinite}
  @keyframes orbitStudy{to{transform:rotate(360deg)}}
 }
+
+/* Taskify's translated release notice and gallery captions. */
+#expedition[data-world="taskify"] .station:first-of-type .world-index{letter-spacing:.065em;line-height:1.45}
+#viewer .flip [data-number]{text-align:center;line-height:1.25}
+#viewer .flip .round{flex-shrink:0}
+@media(max-width:540px){
+ #viewer .flip{gap:10px;font-size:13px}
+ #viewer img{max-height:calc(94dvh - 108px)}
+}
+
+#expedition .dispatch .featureNote{font-size:clamp(15px,1.1vw,18px);line-height:1.45;margin-top:14px;max-width:46ch}
+#viewer .photoFrame{overflow:auto;max-width:90vw;max-height:calc(94dvh - 110px);overscroll-behavior:contain;border-radius:15px}
+#viewer .zoomPhoto{display:block;padding:0;background:none;border:0;cursor:zoom-in;margin:auto}
+#viewer .zoomPhoto[aria-pressed="true"]{cursor:zoom-out}
+#viewer .zoomPhoto[aria-pressed="true"] img{max-width:none;max-height:none}
+#viewer:has(.zoomPhoto) .dismiss{z-index:2}
+
+/* Each example keeps the problem, decision and result together. */
+#expedition .taskyExamples .options{gap:7px;margin-top:16px}
+#expedition .taskyExamples .options button{padding:8px 13px;font-size:14px;min-height:40px}
+#expedition .taskyExamples .explain{font-size:clamp(16px,1.14vw,20px);line-height:1.5;margin-top:16px;max-width:46ch}
+#expedition .caseLink{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:650;line-height:1.4;color:var(--gold);min-height:42px;margin-top:10px}
+#expedition .caseLink svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+#expedition .caseLink:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:540px),(max-height:640px){
+ #expedition .taskyExamples .options{gap:6px;margin-top:12px}
+ #expedition .taskyExamples .options button{font-size:13px;padding:6px 10px;min-height:38px}
+ #expedition .taskyExamples .explain{font-size:15px;margin-top:12px;padding-left:13px}
+ #expedition .caseLink{font-size:14px;margin-top:4px}
+}
