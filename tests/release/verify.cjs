@@ -10,6 +10,10 @@ for(const name of ['library.js','assets/rove.js'])assert(linked.some(x=>x.starts
 assert(entry.includes('<style>')&&entry.includes('RoveQuality'));
 const dependencies=new Set([...html,...linked,'sw.js','assets/motion.js','assets/drive.js','assets/terrain.js','assets/rover.glb','assets/lite/welcome.webp']);
 dependencies.add('performance.html');
+const reading=[...worker.matchAll(/"(assets\/reading\/[\w./-]+\?v=\w+)"/g)].map(m=>m[1]);
+assert.equal(reading.filter(n=>n.includes('.html?')).length,13);
+assert.equal(reading.filter(n=>n.includes('.svg?')).length,26);
+for(const name of reading)dependencies.add(name);
 for(const file of fs.readdirSync(path.join(root,'assets/performance')))dependencies.add('assets/performance/'+file);
 for(const f of [...html,...linked,'performance.html'])assert(worker.includes('"'+f+'"'),f);
 for(const f of html){

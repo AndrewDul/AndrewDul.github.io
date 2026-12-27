@@ -25,9 +25,19 @@ html.opening #reader,html.opening main section:not(#home),html.opening footer,ht
 #touch{touch-action:manipulation}
 
 #notes .speedPost{text-decoration:none;color:inherit}
-#notes .speedPost:after{content:"↗";font-size:21px}
 #notes .speedPost:is(:hover,:focus-visible){border-color:var(--gold)}
 html.opening.driving main:after{content:"";display:block;height:45svh}
 
 /* Reserve the top of the introduction while the still portrait is loading. */
 @media(max-width:800px){html[data-quality=lite] body main #home{justify-content:flex-start}}
+
+#notes .snapshot{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 16px;font-size:16px;font-variant-numeric:tabular-nums}
+#notes .snapshot small{display:block;margin-block:4px;font-size:14px}
+#notes .snapshot strong{color:var(--gold)}
+#notes [data-read]{display:inline-flex;min-height:44px;align-items:center;margin-bottom:12px}
+#reader img{max-width:100%;height:auto}
+#reader figure{margin:1.5em 0}
+#reader table{width:100%;overflow-wrap:anywhere}
+#reader th,#reader td{padding:6px;text-align:left;border-bottom:1px solid #ffffff40}
+#reader .chapter{margin:2em 0}
+body.readingStartup>:not(#reader){visibility:hidden!important}

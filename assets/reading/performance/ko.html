@@ -1,0 +1,43 @@
+<div class="chapter" data-chapter="book"><div class="byline">RoVe &nbsp; / &nbsp; 성능 · 약 5분</div><h1>애니메이션을 그대로 두고 3D 포트폴리오를 더 빠르게 만든 방법</h1><p class="lead">노트북에서 RoVe는 잠에서 깨어나 미소를 지었습니다. 느린 휴대폰에서는 자기소개를 거의 다 읽고 나서야 터치에 반응했죠. 그 몇 초가 어디에 쓰였는지 궁금했습니다.</p>
+<h2>언제 터치할 수 있을까?</h2>
+<p>WebGL을 끈 브라우저에는 이미 Lite 모드를 마련해 뒀습니다. 애니메이션이 켜져 있어도 RoVe가 1.4초 안에 반응했으면 했습니다. 첫 3D 프레임을 기다리고 로봇 중앙에 무엇이 있는지 확인한 뒤 그곳을 터치하는 테스트를 작성했습니다. 나머지 페이지가 준비된 뒤에도 메뉴가 열려 있는지 확인합니다. 저도 두 번 누르는 건 싫거든요. 첫 세 번의 중앙값은 6.62초였습니다.</p></div>
+<div class="chapter" data-chapter="trend"><h2>바퀴부터 살펴봤습니다</h2>
+<p>타이어마다 같은 모양의 돌기가 몇 번이나 반복되는지 보세요. 제가 너무 세세하게 만들었다고 생각했습니다. 그러다 다운로드 순서를 살펴봤습니다.</p>
+<div class="pair"><figure><a data-zoom href="assets/performance/rover-before.png" aria-label="이미지 확대 · 바퀴 여섯 개와 서스펜션 스프링, 주황색 본체가 있는 RoVe · 개선 전 · 105,458 삼각형"><img loading="lazy" decoding="async" src="assets/performance/rover-before.png"  alt="바퀴 여섯 개와 서스펜션 스프링, 주황색 본체가 있는 RoVe · 개선 전 · 105,458 삼각형"></a><figcaption>개선 전 · 105,458 삼각형</figcaption></figure><figure><a data-zoom href="assets/performance/rover-after.png" aria-label="이미지 확대 · 바퀴 여섯 개와 서스펜션 스프링, 주황색 본체가 있는 RoVe · 개선 후 · 142,732 삼각형"><img loading="lazy" decoding="async" src="assets/performance/rover-after.png"  alt="바퀴 여섯 개와 서스펜션 스프링, 주황색 본체가 있는 RoVe · 개선 후 · 142,732 삼각형"></a><figcaption>개선 후 · 142,732 삼각형</figcaption></figure></div>
+<blockquote>페이지 → 스크립트 → Three.js → 로봇 파일 → 첫 프레임</blockquote>
+<p>소개 글을 보여 주면서 그래픽 스레드를 시작하고 RoVe와 조작 코드를 받습니다. 갤러리와 다른 기능은 나중에 불러옵니다.</p>
+<h3>Chrome은 언제 다운로드를 시작했을까?</h3><figure><a data-zoom href="assets/reading/performance/network-ko.svg?v=3073f296ac46" aria-label="이미지 확대 · Chrome은 언제 다운로드를 시작했을까?"><img loading="lazy" decoding="async" src="assets/reading/performance/network-ko.svg?v=3073f296ac46" width="920" height="428" alt="Chrome은 언제 다운로드를 시작했을까?"></a><figcaption>캐시를 비운 로컬 Chrome 기록 두 개에서 요청을 추렸습니다. 순서를 보기 위해 네트워크 속도는 제한하지 않았습니다.</figcaption></figure></div>
+<div class="chapter" data-chapter="neural"><h2>제가 시도한 방법</h2>
+<p>처음에는 기존 엔진과 모델을 동시에 받았습니다. 코드도 나눠서 선택한 언어만 불러왔습니다. 파일을 다 받은 뒤에도 브라우저에는 할 일이 많았습니다.</p>
+<p>처음에 간단한 로봇을 보여 주는 세 단계의 세부 수준(LOD)을 고려했습니다. 반복되는 모양을 한 번씩만 저장해 보니 첫 프레임부터 정교한 모델을 쓸 수 있었습니다.</p>
+<p>Blender 부품 852개를 116가지 모양과 위치 정보로 저장했습니다. 관절 34개로 바퀴 여섯 개와 눈을 움직이고 머리를 기울이고 스프링을 압축합니다. Blender 애니메이션 14개와 JavaScript로 작성한 동작 두 개를 유지했습니다.</p>
+<p>그리기 코드를 포함한 압축 용량은 약 60 kB입니다. 작은 WebGL 셰이더를 작성했습니다. 두 사진을 보면 가장자리에 빛이 조금 다르게 닿습니다.</p></div>
+<div class="chapter" data-chapter="cube"><h2>작은 파일도 처리할 일이 많습니다</h2>
+<p>용량을 줄인 한 버전은 Lighthouse에서 74점을 받았습니다. 제가 스크롤하려는 순간에 브라우저가 얼마나 자주 그림을 그리느라 바빴는지 놓치고 있었습니다.</p>
+<h3>메인 스레드는 무엇을 하고 있었을까?</h3><figure><a data-zoom href="assets/reading/performance/tasks-ko.svg?v=0f839c4c07ed" aria-label="이미지 확대 · 메인 스레드는 무엇을 하고 있었을까?"><img loading="lazy" decoding="async" src="assets/reading/performance/tasks-ko.svg?v=0f839c4c07ed" width="920" height="227" alt="메인 스레드는 무엇을 하고 있었을까?"></a><figcaption>같은 기록에서 처음 3초 동안 1밀리초 이상 걸린 작업을 그렸습니다. 밝은 표시는 50밀리초가 넘는 작업입니다. 그래픽 스레드 작업은 제외했습니다.</figcaption></figure>
+<p>부품을 그리기 호출 한 번으로 묶고 OffscreenCanvas와 함께 Web Worker로 옮겼습니다. 워커가 바쁘면 가장 최근 자세만 남깁니다. 스크롤을 멈추면 RoVe가 이전 동작을 뒤늦게 따라 할 필요가 없습니다.</p>
+<p>프로젝트를 열기 직전에 배경을 미리 불러옵니다. 브라우저가 워커를 차단하면 메인 스레드에서 그릴 수 있습니다. 예비용 Three.js 버전도 남겨 뒀습니다.</p></div>
+<div class="chapter" data-chapter="bars"><h2>얼마나 기다렸을까?</h2>
+<p>Chromium에서 소프트웨어 렌더링으로 버전마다 세 번씩 실행했습니다. 화면은 390 × 844, CPU는 4배 느리게, 다운로드는 1.6 Mbps, 지연은 150밀리초로 설정했습니다. 캐시와 위치 조회, 서비스 워커를 껐습니다. 표에는 중앙값을 담았습니다.</p>
+<table><thead><tr><th scope="col">세 번의 중앙값</th><th scope="col">개선 전</th><th scope="col">개선 후</th></tr></thead><tbody><tr><th scope="row">첫 콘텐츠 표시</th><td>820 ms</td><td>524 ms</td></tr><tr><th scope="row">터치 가능 시점</th><td>6617 ms</td><td>902 ms</td></tr><tr><th scope="row">메뉴가 열릴 때까지</th><td>6753 ms</td><td>1021 ms</td></tr></tbody></table>
+<p>새 결과는 944, 811, 902밀리초였습니다. 로컬 서버는 텍스트를 gzip으로 압축하고 기존 GLB는 압축 없이 보냈습니다. 실제 서버에서는 모델도 압축했으니 차이가 더 작을 것으로 봅니다.</p>
+<p>같은 제한에서 노트북 그래픽 카드를 사용하니 새로 시작한 Chrome은 1.95초가 걸렸습니다. 패키지는 683밀리초에 받았지만 목표를 넘겼습니다. 캐시를 끈 채로 다시 방문했을 때는 895, 838밀리초였습니다.</p>
+<h2>Lighthouse에서 알게 된 점</h2>
+<p>전에 자동 모드는 58점이었습니다. 이전 버전을 다시 측정하니 57점이 나왔습니다. 마지막 세 번은 100, 99, 100점이었습니다. 다시 잰 기준값을 각 지표의 중앙값과 비교했습니다.</p>
+<p>Lighthouse 13.0.1의 모바일 시뮬레이션을 창 없는 Chrome에서 실행하고 GPU와 외부 요청을 차단했습니다. Lite는 84점에서 98점으로 올랐고 접근성은 두 모드 모두 100점이었습니다. 터치 테스트와는 시간 측정 방식이 다릅니다.</p>
+<div class="pair"><figure><a data-zoom href="assets/performance/before.png" aria-label="이미지 확대 · Lighthouse 모바일 보고서 · 개선 전 · 57/100"><img loading="lazy" decoding="async" src="assets/performance/before.png" width="1000" height="734" alt="Lighthouse 모바일 보고서 · 개선 전 · 57/100"></a><figcaption>개선 전 · 57/100</figcaption></figure><figure><a data-zoom href="assets/performance/after.png" aria-label="이미지 확대 · Lighthouse 모바일 보고서 · 개선 후 · 100/100"><img loading="lazy" decoding="async" src="assets/performance/after.png" width="1000" height="734" alt="Lighthouse 모바일 보고서 · 개선 후 · 100/100"></a><figcaption>개선 후 · 100/100</figcaption></figure></div>
+<table><thead><tr><th scope="col">모바일 · 자동</th><th scope="col">개선 전</th><th scope="col">개선 후</th></tr></thead><tbody><tr><th scope="row">성능</th><td>57/100</td><td>100/100</td></tr><tr><th scope="row">첫 콘텐츠 표시</th><td>2.38 s</td><td>1.03 s</td></tr><tr><th scope="row">가장 큰 요소 표시</th><td>3.66 s</td><td>1.70 s</td></tr><tr><th scope="row">총 차단 시간</th><td>3993 ms</td><td>63 ms</td></tr><tr><th scope="row">누적 레이아웃 이동</th><td>0</td><td>0</td></tr><tr><th scope="row">속도 지수</th><td>2.38 s</td><td>1.03 s</td></tr></tbody></table>
+<h2>숫자를 읽는 방법</h2>
+<p>FCP는 첫 글자나 이미지가 나타난 시점이고 LCP는 화면에서 측정 대상 중 가장 큰 요소가 나타난 시점입니다. 둘 다 RoVe가 터치에 반응하는지는 알려 주지 않습니다.</p>
+<p>TBT는 측정 중 긴 작업마다 50밀리초를 초과하는 부분을 더합니다. 120밀리초짜리 작업은 70밀리초를 더합니다. 스크롤이 끊기는 이유를 이해하는 데 도움이 됐습니다.</p>
+<p>CLS는 예상치 못한 위치 이동을 측정합니다. Lite에서 RoVe 사진이 나타날 때 글이 움직였습니다. 소개 글 위치를 고정하자 0이 됐습니다.</p></div>
+<div class="chapter" data-chapter="done"><h2>애니메이션은 그대로일까?</h2>
+<p>스튜디오에서 동작 16개를 모두 실행하고 메뉴를 열어 프로젝트까지 이동한 뒤 하나를 열었습니다. 3초 동안 스크롤하면서 워커가 그리기를 마친 횟수도 셌습니다.</p>
+<p>RTX 3050 Ti 노트북에서 균형 모드는 초당 약 30프레임, Ultra는 60프레임이었습니다. 자동 모드는 균형을 골랐고 첫 실행에서는 약 27프레임이었습니다. 워커의 응답을 센 값이라 화면에서 프레임이 빠질 수 있습니다.</p>
+<p>소프트웨어 렌더링을 강제하니 Ultra는 초당 약 10프레임으로 떨어지고 자동 모드는 Lite로 전환됐습니다. 보급형 휴대폰을 오래 써서 뜨거워졌을 때도 시험해 보고 싶습니다.</p>
+<h2>사용한 도구</h2>
+<p>Google Lighthouse로 로딩과 접근성을 확인하고 Playwright와 Node.js로 터치와 스크롤을 반복했습니다. Chrome DevTools Protocol로 CPU와 네트워크를 늦추고 캐시를 껐습니다.</p>
+<p>Chrome DevTools Performance Profiler와 Network Monitor의 기록과 요청을 분석했습니다. Performance API와 PerformanceObserver로 그리기 시간, 다운로드와 긴 작업을 기록했습니다. User Timing API로 첫 그리기, 다음 프레임, 제어권 이전 시점을 표시했습니다.</p>
+<p>Blender로 부품과 애니메이션을 만들고 Meshoptimizer로 기존 GLB를 처리했습니다. Three.js에서 삼각형과 그리기 호출 수를 확인하고 WebGL 2로 셰이더를 작성했습니다. 지원되는 환경에서는 Web Workers와 OffscreenCanvas가 그리기와 지형 처리를 맡습니다.</p>
+<blockquote>다음에는 터치 테스트부터 작성할 겁니다. Lighthouse가 100점을 줬을 때도 이 테스트가 Chrome의 느린 시작을 잡아냈습니다.</blockquote>
+<a class="rawData" href="https://github.com/AndrewDul/AndrewDul.github.io/tree/main/tests/performance">GitHub에서 테스트와 측정값 보기 ↗</a></div>

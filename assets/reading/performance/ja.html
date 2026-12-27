@@ -1,0 +1,43 @@
+<div class="chapter" data-chapter="book"><div class="byline">RoVe &nbsp; / &nbsp; パフォーマンス · 約5分</div><h1>アニメーションを残したまま3Dポートフォリオを高速化した話</h1><p class="lead">ノートPCでは、RoVeは目を覚ましてにっこり笑います。ところが古いスマホでは、タップに反応する頃には自己紹介をほとんど読み終えていました。この数秒が気になりました。</p>
+<h2>いつタップできるのか？</h2>
+<p>WebGLを切ったブラウザ向けには、すでにLiteを用意していました。アニメーションを動かしたままでも1.4秒以内に反応してほしい。そこで3Dの最初のフレームを待ち、ロボットの中央に何があるか確かめてタップし、ページの残りが動き出してもメニューが開いたままか確認するテストを書きました。二度押しは私も嫌です。最初の3回の中央値は6.62秒でした。</p></div>
+<div class="chapter" data-chapter="trend"><h2>まずはタイヤから</h2>
+<p>タイヤの同じ溝のパターンが何回繰り返されているか見てください。少し凝りすぎたかと思いました。それからダウンロードの順序を調べました。</p>
+<div class="pair"><figure><a data-zoom href="assets/performance/rover-before.png" aria-label="画像を拡大 · 6輪とばねとオレンジ色のボディを持つRoVe · 改善前 · 105,458 三角形"><img loading="lazy" decoding="async" src="assets/performance/rover-before.png"  alt="6輪とばねとオレンジ色のボディを持つRoVe · 改善前 · 105,458 三角形"></a><figcaption>改善前 · 105,458 三角形</figcaption></figure><figure><a data-zoom href="assets/performance/rover-after.png" aria-label="画像を拡大 · 6輪とばねとオレンジ色のボディを持つRoVe · 改善後 · 142,732 三角形"><img loading="lazy" decoding="async" src="assets/performance/rover-after.png"  alt="6輪とばねとオレンジ色のボディを持つRoVe · 改善後 · 142,732 三角形"></a><figcaption>改善後 · 142,732 三角形</figcaption></figure></div>
+<blockquote>ページ → スクリプト → Three.js → ロボットのファイル → 最初のフレーム</blockquote>
+<p>自己紹介を表示しながら描画用のスレッドを起動し、RoVeと操作用コードを読み込みます。ギャラリーや他の機能は後から加わります。</p>
+<h3>Chromeはいつダウンロードを始めたのか？</h3><figure><a data-zoom href="assets/reading/performance/network-ja.svg?v=2768b5f00afb" aria-label="画像を拡大 · Chromeはいつダウンロードを始めたのか？"><img loading="lazy" decoding="async" src="assets/reading/performance/network-ja.svg?v=2768b5f00afb" width="920" height="428" alt="Chromeはいつダウンロードを始めたのか？"></a><figcaption>キャッシュを空にしてローカルで記録した2回分のChromeのデータからリクエストを抜き出しました。順序を見るため、ここでは回線速度を制限していません。</figcaption></figure></div>
+<div class="chapter" data-chapter="neural"><h2>試したこと</h2>
+<p>まず従来のエンジンとモデルを同時にダウンロードしました。コードも分割して選んだ言語だけを読み込むようにしました。ファイルが届いた後もブラウザには多くの仕事が残りました。</p>
+<p>最初に簡単なロボットを出す3段階の詳細度（LOD）を考えました。試しに同じ形を一度だけ保存してみると、最初のフレームから細かいモデルを使えました。</p>
+<p>Blenderの852個の部品を116種類の形と配置情報にまとめました。34個の関節で6輪を回し、目を動かし、首を傾け、ばねを縮められます。Blenderの14個のアニメーションとJavaScriptで書いた2つの動きはそのままです。</p>
+<p>描画コードを含めて圧縮後は約60 kBです。小さなWebGLシェーダーを書きました。写真を見ると縁の光り方が少し違います。</p></div>
+<div class="chapter" data-chapter="cube"><h2>小さなファイルでも処理は重い</h2>
+<p>軽量化したある版はLighthouseで74点でした。スクロールしたい時にブラウザがどれだけ頻繁に描画に追われていたか、私は見落としていました。</p>
+<h3>メインスレッドは何をしていたのか？</h3><figure><a data-zoom href="assets/reading/performance/tasks-ja.svg?v=39e31d1570d9" aria-label="画像を拡大 · メインスレッドは何をしていたのか？"><img loading="lazy" decoding="async" src="assets/reading/performance/tasks-ja.svg?v=39e31d1570d9" width="920" height="227" alt="メインスレッドは何をしていたのか？"></a><figcaption>同じ記録の最初の3秒間で1ミリ秒以上かかったタスクを図にしました。明るい線は50ミリ秒を超えたものです。描画用スレッドの処理は含めていません。</figcaption></figure>
+<p>部品を1回の描画呼び出しにまとめ、OffscreenCanvasを使うWeb Workerに移しました。処理中は最新の姿勢だけを残します。スクロールを止めた時にRoVeが過去の動きを追いかけずに済みます。</p>
+<p>プロジェクトを開く直前に風景を先読みします。Workerが使えない場合はメインスレッドで描けます。予備としてThree.js版も残しました。</p></div>
+<div class="chapter" data-chapter="bars"><h2>どれくらい待ったのか？</h2>
+<p>Chromiumでソフトウェア描画を使い、各版を3回ずつ試しました。画面は390 × 844、CPUを4倍に減速し、下り1.6 Mbps、遅延150ミリ秒に設定しました。キャッシュ、位置情報、Service Workerは無効です。表は中央値です。</p>
+<table><thead><tr><th scope="col">3回の中央値</th><th scope="col">改善前</th><th scope="col">改善後</th></tr></thead><tbody><tr><th scope="row">最初のコンテンツ表示</th><td>820 ms</td><td>524 ms</td></tr><tr><th scope="row">タップ可能になるまで</th><td>6617 ms</td><td>902 ms</td></tr><tr><th scope="row">メニューが開くまで</th><td>6753 ms</td><td>1021 ms</td></tr></tbody></table>
+<p>新しい結果は944、811、902ミリ秒でした。ローカルサーバーはテキストをgzip圧縮し、旧GLBは非圧縮で送っていました。公開サーバーはモデルも圧縮していたので、差はもう少し小さくなるはずです。</p>
+<p>同じ制限でノートPCのGPUを使うと、新規起動のChromeは1.95秒でした。683ミリ秒でファイルが届いたのに目標を超えました。次の2回はキャッシュを切ったまま895、838ミリ秒でした。</p>
+<h2>Lighthouseで分かったこと</h2>
+<p>以前の自動モードは58点でした。旧版を再計測すると57点。最後の3回は100、99、100点でした。旧版の再計測値を各指標の中央値と比べました。</p>
+<p>Lighthouse 13.0.1のモバイルシミュレーションをヘッドレスChromeで実行し、GPUと外部リクエストを無効にしました。Liteは84から98に向上し、アクセシビリティは両方100点でした。タップテストとは時間の計り方が違います。</p>
+<div class="pair"><figure><a data-zoom href="assets/performance/before.png" aria-label="画像を拡大 · Lighthouseモバイルレポート · 改善前 · 57/100"><img loading="lazy" decoding="async" src="assets/performance/before.png" width="1000" height="734" alt="Lighthouseモバイルレポート · 改善前 · 57/100"></a><figcaption>改善前 · 57/100</figcaption></figure><figure><a data-zoom href="assets/performance/after.png" aria-label="画像を拡大 · Lighthouseモバイルレポート · 改善後 · 100/100"><img loading="lazy" decoding="async" src="assets/performance/after.png" width="1000" height="734" alt="Lighthouseモバイルレポート · 改善後 · 100/100"></a><figcaption>改善後 · 100/100</figcaption></figure></div>
+<table><thead><tr><th scope="col">モバイル · 自動</th><th scope="col">改善前</th><th scope="col">改善後</th></tr></thead><tbody><tr><th scope="row">パフォーマンス</th><td>57/100</td><td>100/100</td></tr><tr><th scope="row">最初のコンテンツ表示</th><td>2.38 s</td><td>1.03 s</td></tr><tr><th scope="row">最大要素の表示</th><td>3.66 s</td><td>1.70 s</td></tr><tr><th scope="row">合計ブロック時間</th><td>3993 ms</td><td>63 ms</td></tr><tr><th scope="row">レイアウトのずれ</th><td>0</td><td>0</td></tr><tr><th scope="row">速度指数</th><td>2.38 s</td><td>1.03 s</td></tr></tbody></table>
+<h2>数字の見方</h2>
+<p>FCPは最初の文字や画像が現れる時刻、LCPは画面内で測定対象となる最大の要素が現れる時刻です。どちらもタップにRoVeが反応するかは教えてくれません。</p>
+<p>TBTは測定中の長いタスクごとに50ミリ秒を超えた分を足します。120ミリ秒のタスクなら70ミリ秒です。スクロールが固まる理由が見えてきました。</p>
+<p>CLSは予期しない位置のずれを測ります。LiteではRoVeの写真が届くと文章が動きました。自己紹介の位置を安定させるとゼロになりました。</p></div>
+<div class="chapter" data-chapter="done"><h2>アニメーションは残ったのか？</h2>
+<p>スタジオで16種類の動きをすべて試し、メニューを開いてプロジェクトまで走り、1件開きました。3秒間のスクロールでWorkerが描き終えた回数も数えました。</p>
+<p>RTX 3050 Ti搭載のノートPCで、バランスは毎秒約30フレーム、Ultraは60でした。自動ではバランスが選ばれ、初回は約27でした。数えたのはWorkerの応答なので、画面ではフレームが抜けることもあります。</p>
+<p>ソフトウェア描画に固定するとUltraは毎秒約10フレームに落ち、自動ではLiteに切り替わりました。廉価なスマホで長く使って熱くなった時も試したいです。</p>
+<h2>使った道具</h2>
+<p>Google Lighthouseで読み込みとアクセシビリティを調べ、PlaywrightとNode.jsでタップとスクロールを繰り返しました。Chrome DevTools ProtocolでCPUと回線を遅くし、キャッシュを切りました。</p>
+<p>Chrome DevTools Performance ProfilerとNetwork Monitorの記録とリクエストを分析しました。Performance APIとPerformanceObserverで描画時間、ダウンロード、長いタスクを記録し、User Timing APIで初回描画、次のフレーム、制御の引き継ぎを示しました。</p>
+<p>Blenderで部品と動きを作り、Meshoptimizerで旧GLBを処理し、Three.jsで三角形と描画呼び出しの数を確認しました。シェーダーはWebGL 2で書き、対応ブラウザではWeb WorkersとOffscreenCanvasが描画と地形を担当します。</p>
+<blockquote>次は最初にタップテストを書きます。Lighthouseが100点でもChromeの起動が遅いことを見つけてくれたからです。</blockquote>
+<a class="rawData" href="https://github.com/AndrewDul/AndrewDul.github.io/tree/main/tests/performance">GitHubでテストと計測データを見る ↗</a></div>

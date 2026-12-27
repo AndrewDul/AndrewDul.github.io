@@ -1,0 +1,43 @@
+<div class="chapter" data-chapter="book"><div class="byline">RoVe &nbsp; / &nbsp; 性能 · 约 5 分钟</div><h1>我是如何保留动画并加快 3D 作品集加载速度的</h1><p class="lead">在我的笔记本电脑上，RoVe 会醒来，露出笑容。换到一部速度较慢的手机上，我几乎读完了自我介绍，点它才有反应。我想知道这几秒花在了哪里。</p>
+<h2>什么时候点它才会有反应？</h2>
+<p>我已经为关闭 WebGL 的浏览器做了 Lite 模式。我希望开着动画时，RoVe 也能在 1.4 秒内响应。我写了个测试，等到第一帧 3D 画面出现，检查机器人中心的位置，点一下，再看页面其余部分接管后菜单是否还开着。我自己就很讨厌要点两次。最初三次测试的中位数是 6.62 秒。</p></div>
+<div class="chapter" data-chapter="trend"><h2>我从轮子查起</h2>
+<p>看看每个轮胎上有多少块一模一样的胎纹。我以为自己把细节做得太多了。后来我看了下载顺序。</p>
+<div class="pair"><figure><a data-zoom href="assets/performance/rover-before.png" aria-label="放大图片 · RoVe 的六个轮子、悬挂弹簧和橙色外壳 · 优化前 · 105,458 个三角形"><img loading="lazy" decoding="async" src="assets/performance/rover-before.png"  alt="RoVe 的六个轮子、悬挂弹簧和橙色外壳 · 优化前 · 105,458 个三角形"></a><figcaption>优化前 · 105,458 个三角形</figcaption></figure><figure><a data-zoom href="assets/performance/rover-after.png" aria-label="放大图片 · RoVe 的六个轮子、悬挂弹簧和橙色外壳 · 优化后 · 142,732 个三角形"><img loading="lazy" decoding="async" src="assets/performance/rover-after.png"  alt="RoVe 的六个轮子、悬挂弹簧和橙色外壳 · 优化后 · 142,732 个三角形"></a><figcaption>优化后 · 142,732 个三角形</figcaption></figure></div>
+<blockquote>页面 → 脚本 → Three.js → 机器人文件 → 第一帧</blockquote>
+<p>我先显示自我介绍，同时启动图形线程，下载 RoVe 和控制代码。图库和其他工具稍后再加载。</p>
+<h3>Chrome 什么时候开始下载每个文件？</h3><figure><a data-zoom href="assets/reading/performance/network-zh.svg?v=1aa5de5353a4" aria-label="放大图片 · Chrome 什么时候开始下载每个文件？"><img loading="lazy" decoding="async" src="assets/reading/performance/network-zh.svg?v=1aa5de5353a4" width="920" height="428" alt="Chrome 什么时候开始下载每个文件？"></a><figcaption>我从两次清空缓存后的本地 Chrome 记录里选了几个请求。为了看清先后顺序，这里没有限制网速。</figcaption></figure></div>
+<div class="chapter" data-chapter="neural"><h2>我做过哪些尝试</h2>
+<p>最初我让浏览器同时下载旧引擎和模型，又拆分了代码，每次只加载选中的语言。文件下载完后，浏览器还是有不少工作要做。</p>
+<p>我考虑过三级细节层次（LOD），先显示简单的机器人。后来我试着把重复的形状只存一次。这样从第一帧就能用完整的细节模型了。</p>
+<p>我把 Blender 里的 852 个零件存成 116 种形状和对应的位置。通过 34 个关节，我可以转动六个轮子、移动眼睛、歪头和压缩弹簧。Blender 的 14 个动画和我用 JavaScript 写的两个动作都保留了。</p>
+<p>连同绘制代码，整个包压缩后约 60 kB。我写了一个小型 WebGL 着色器。从照片里可以看到边缘的反光略有变化。</p></div>
+<div class="chapter" data-chapter="cube"><h2>文件小也可能很费力</h2>
+<p>有个精简版在 Lighthouse 里拿了 74 分。我忽略了一点，我想滚动页面的时候，浏览器经常还在忙着绘图。</p>
+<h3>主线程在忙什么？</h3><figure><a data-zoom href="assets/reading/performance/tasks-zh.svg?v=82bf12f0e47d" aria-label="放大图片 · 主线程在忙什么？"><img loading="lazy" decoding="async" src="assets/reading/performance/tasks-zh.svg?v=82bf12f0e47d" width="920" height="227" alt="主线程在忙什么？"></a><figcaption>我画出了同一批记录中前三秒里耗时至少 1 毫秒的任务。亮色标记表示超过 50 毫秒。图里不包括图形线程的工作。</figcaption></figure>
+<p>我把所有零件合并成一次绘制调用，用 OffscreenCanvas 放到 Web Worker 里绘制。忙的时候只保留最新的姿势。这样我停止滚动后，RoVe 就不用补做之前的动作。</p>
+<p>我在打开项目前预加载景观。如果浏览器禁用 Worker，还可以在主线程绘制。我也保留了 Three.js 备用版本。</p></div>
+<div class="chapter" data-chapter="bars"><h2>我等了多久？</h2>
+<p>我在 Chromium 中用软件渲染，每个版本跑三次。屏幕为 390 × 844，处理器放慢四倍，下载限速 1.6 Mbps，延迟 150 毫秒。缓存、定位和 Service Worker 都已关闭。表中是中位数。</p>
+<table><thead><tr><th scope="col">三次测试的中位数</th><th scope="col">优化前</th><th scope="col">优化后</th></tr></thead><tbody><tr><th scope="row">首次内容绘制</th><td>820 ms</td><td>524 ms</td></tr><tr><th scope="row">可点击时间</th><td>6617 ms</td><td>902 ms</td></tr><tr><th scope="row">菜单打开</th><td>6753 ms</td><td>1021 ms</td></tr></tbody></table>
+<p>新版三次分别是 944、811 和 902 毫秒。本地服务器用 gzip 压缩文本，旧 GLB 文件没有压缩。线上服务器也会压缩模型，所以我预计线上差距会小一些。</p>
+<p>同样的限制下，启用笔记本显卡后，新启动的 Chrome 进程用了 1.95 秒。虽然 683 毫秒就收到了文件，还是没达到目标。接下来两次依然关闭缓存，分别用了 895 和 838 毫秒。</p>
+<h2>Lighthouse 告诉了我什么？</h2>
+<p>之前自动模式得了 58 分。我重新测试旧版，得到 57 分。最后三次新版成绩是 100、99、100。我用这次旧版的结果和新版各项指标的中位数比较。</p>
+<p>我用 Lighthouse 13.0.1 的移动模拟模式，在无界面的 Chrome 中关闭 GPU，屏蔽外部请求。Lite 从 84 提升到 98。两个模式的无障碍得分都是 100。模拟测试和我的点击测试计时方式不同。</p>
+<div class="pair"><figure><a data-zoom href="assets/performance/before.png" aria-label="放大图片 · Lighthouse 移动端报告 · 优化前 · 57/100"><img loading="lazy" decoding="async" src="assets/performance/before.png" width="1000" height="734" alt="Lighthouse 移动端报告 · 优化前 · 57/100"></a><figcaption>优化前 · 57/100</figcaption></figure><figure><a data-zoom href="assets/performance/after.png" aria-label="放大图片 · Lighthouse 移动端报告 · 优化后 · 100/100"><img loading="lazy" decoding="async" src="assets/performance/after.png" width="1000" height="734" alt="Lighthouse 移动端报告 · 优化后 · 100/100"></a><figcaption>优化后 · 100/100</figcaption></figure></div>
+<table><thead><tr><th scope="col">移动端 · 自动</th><th scope="col">优化前</th><th scope="col">优化后</th></tr></thead><tbody><tr><th scope="row">性能</th><td>57/100</td><td>100/100</td></tr><tr><th scope="row">首次内容绘制</th><td>2.38 s</td><td>1.03 s</td></tr><tr><th scope="row">最大内容绘制</th><td>3.66 s</td><td>1.70 s</td></tr><tr><th scope="row">总阻塞时间</th><td>3993 ms</td><td>63 ms</td></tr><tr><th scope="row">累积布局偏移</th><td>0</td><td>0</td></tr><tr><th scope="row">速度指数</th><td>2.38 s</td><td>1.03 s</td></tr></tbody></table>
+<h2>我是怎么看这些数字的</h2>
+<p>FCP 表示第一段文字或第一张图片出现的时间。LCP 表示屏幕内符合条件的最大元素出现的时间。这两个指标都不能告诉我 RoVe 能否响应点击。</p>
+<p>TBT 将测试期间每项长任务超过 50 毫秒的部分相加。一个 120 毫秒的任务会增加 70 毫秒。这让我明白了滚动为什么会卡。</p>
+<p>CLS 衡量意外的布局变化。Lite 模式下，RoVe 的图片加载后文字会跳一下。我稳住了介绍文字的位置，得分就降到了零。</p></div>
+<div class="chapter" data-chapter="done"><h2>动画都保留了吗？</h2>
+<p>我在工作室里试了全部 16 个动作，打开菜单，开到项目区，再打开一个项目。还统计了滚动三秒时 Worker 完成绘制的次数。</p>
+<p>在装有 RTX 3050 Ti 的笔记本上，均衡模式约每秒 30 帧，Ultra 约 60 帧。自动模式选了均衡，第一次约 27 帧。我统计的是 Worker 的回复次数，屏幕还是可能漏掉某一帧。</p>
+<p>强制软件渲染后，Ultra 降到约每秒 10 帧，自动模式切换到 Lite。我还想在低端手机上长时间试试，看看发热后的表现。</p>
+<h2>我用的工具</h2>
+<p>我用 Google Lighthouse 检查加载和无障碍，用 Playwright 和 Node.js 重复点击和滚动。通过 Chrome DevTools Protocol，我降低了处理器和网络速度，关闭了缓存。</p>
+<p>我分析了 Chrome DevTools Performance Profiler 和 Network Monitor 的记录与请求。Performance API 和 PerformanceObserver 记录绘制时间、下载和长任务。我用 User Timing API 标记首次绘制、下一帧和页面接管的时间。</p>
+<p>我用 Blender 制作零件和动画，用 Meshoptimizer 处理原始 GLB，在 Three.js 中检查三角形数量和绘制调用，用 WebGL 2 编写着色器。在支持的浏览器中，Web Workers 和 OffscreenCanvas 负责绘图和地形处理。</p>
+<blockquote>下次我会先写点击测试。即使 Lighthouse 给了 100 分，它还是发现了 Chrome 启动慢的问题。</blockquote>
+<a class="rawData" href="https://github.com/AndrewDul/AndrewDul.github.io/tree/main/tests/performance">在 GitHub 上查看我的测试和原始数据 ↗</a></div>
