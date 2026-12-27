@@ -77,3 +77,15 @@ html.ready:not([data-quality=lite]) body.dawn #day{background-image:url(assets/d
  html.ready:not([data-quality=lite]) body:not(.dawn) #night{background-image:url(assets/lite/night.webp);background-image:image-set(url(assets/compact/night.avif) type("image/avif"),url(assets/lite/night.webp) type("image/webp"))}
  html.ready:not([data-quality=lite]) body.dawn #day{background-image:url(assets/lite/dawn.webp);background-image:image-set(url(assets/compact/dawn.avif) type("image/avif"),url(assets/lite/dawn.webp) type("image/webp"))}
 }
+
+body #land,body #world,.portrait:has(img[data-missing]),.cardVisual:has(img[data-missing]){
+ background-color:#1e122b;background-image:radial-gradient(circle at 77% 25%,#f9b558 0 1px,transparent 2px),radial-gradient(circle at 65% 57%,#d9eeff9e 0 1px,transparent 1.5px),radial-gradient(ellipse at 70% 58%,#883c63,transparent 65%);background-size:117px 151px,83px 97px,cover}
+body.dawn #land,body.dawn #world,.dawn .cardVisual:has(img[data-missing]){background-color:#ffcda9}
+.portrait:has(img[data-missing]){border-radius:50%;aspect-ratio:1.45;box-shadow:inset 0 -22px 55px #100930a8;max-width:280px!important}
+.portrait:has(img[data-missing]) span{inset:25% auto auto 33%;width:34%;color:#b9faff}
+.portrait img[data-missing],.cardVisual img[data-missing]{visibility:hidden}
+.shot img[data-missing]{font-size:1rem;color:inherit;object-fit:contain}
+html:not(.ready) #reader{position:relative;pointer-events:auto}
+html:not(.ready) #reader *{visibility:visible}
+html:not(.ready) body{overflow:auto}
+html[data-quality=lite] body main section[id] .portrait span svg{width:100%;height:auto}
