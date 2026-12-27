@@ -41,6 +41,8 @@ I’ve written about the decisions I made on each project. For example, I explai
 
 <br clear="left">
 
+[Read my notes on making a 3D portfolio work on low-end devices](https://dulandrew.com/#blog)
+
 ## How I choose what to load
 
 I first noticed the problem on a slower phone. Scrolling felt heavy. In LibreWolf, some of the graphics were missing altogether. I wanted someone with WebGL switched off to be able to read about my work straight away.
