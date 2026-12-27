@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-browser-checks",
+  "private": true,
+  "scripts": {
+    "start": "node serve.cjs",
+    "measure": "node performance/measure.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.61.0"
+  }
+}
