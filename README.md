@@ -47,12 +47,12 @@ I’ve written about the decisions I made on each project. For example, I explai
 
 I first noticed the problem on a slower phone. Scrolling felt heavy. In LibreWolf, some of the graphics were missing altogether. I wanted someone with WebGL switched off to be able to read about my work straight away.
 
-I used progressive enhancement. I put the text, links and contact details in the HTML for all eight projects. I write each project description once and use it in the gallery and on the basic page. JavaScript adds the language picker, galleries, guide and forms. The animated views load a compact WebGL 2 renderer and the robot together. I keep the Three.js version for browsers that need a different way to load the model.
+I used progressive enhancement. I put the text, links and contact details in the HTML for all eight projects. I write each project description once and use it in the gallery and on the basic page. I also made a simple HTML version in all thirteen languages. You can choose one at the top of the page even with scripts switched off. JavaScript adds the galleries, guide and forms. The animated views load a compact WebGL 2 renderer and the robot together. I keep the Three.js version for browsers that need a different way to load the model.
 
 ```mermaid
 flowchart TD
  A[HTML and links] --> B{Scripts available?}
- B -->|No| C[Readable English pages]
+ B -->|No| C[Plain HTML in thirteen languages]
  B -->|Yes| D{Reduced motion, data saving or offline?}
  D -->|Yes| L[Lite]
  D -->|No| E{Manual choice or device hints}
@@ -73,6 +73,14 @@ flowchart TD
 I keep the current project and form in the same document when the quality changes. I remember display preferences in the browser. System settings for reduced motion and data saving take priority. If a file fails, I limit retries and keep the links usable.
 
 After a successful online visit and offline cache setup, I can reopen the main pages without a connection. My service worker caches the pages, my scripts and any language packs I use. I give changed scripts new URLs so an old version can’t silently replace them. Photos, external links, translation and sending messages can still need a connection. I skip the initial cache setup when data saving is on.
+
+## Reading my notes
+
+I kept the short notes on the [workbench](https://dulandrew.com/#blog). My longer write-up opens in a reading view. You can share [the article](https://dulandrew.com/performance.html) or use Back to pick up where you left off.
+
+I wanted to read the numbers on my phone without RoVe sitting on top of the table. He now parks below the text on small screens. On my laptop he sits to the right and changes his hologram as I scroll. I use the same robot throughout. Lite skips the animation.
+
+I translated the text, charts, captions and image descriptions into all thirteen languages. I kept the original Lighthouse screenshots so you can see what I saw. Tap any picture to take a closer look.
 
 ## What I measured
 
@@ -161,7 +169,7 @@ I open [the local preview](http://127.0.0.1:41739/) to try the three views. The 
 | [Fallback](tests/fallback) | Blocked images, missing scripts, model failure and lost WebGL |
 | [Offline](tests/offline) | Reopening the home page and direct links without a network |
 | [Release](tests/release) | Local files and an optional comparison with my live site |
-| [Blog](tests/blog) | The translated guide, my English performance article and the page without scripts |
+| [Blog](tests/blog) | All thirteen languages, reading progress, zoom, the back button and RoVe’s reactions |
 | [Layout](tests/layout) | Five screen sizes, thirteen languages, both themes and all eight projects |
 | [Performance](tests/performance) | First tap, menu response, transfer size, frame counts and Chrome traces |
 

@@ -2,7 +2,7 @@
   "name": "portfolio-browser-checks",
   "private": true,
   "scripts": {
-    "test": "node quality/policy.cjs && node fallback/content.cjs && node fallback/graphics.cjs && node quality/preferences.cjs && node quality/drive.cjs && node offline/return.cjs && node layout/pages.cjs && node blog/article.cjs && node release/verify.cjs",
+    "test": "node quality/policy.cjs && node fallback/content.cjs && node fallback/languages.cjs && node fallback/graphics.cjs && node quality/preferences.cjs && node quality/drive.cjs && node offline/return.cjs && node layout/pages.cjs && node blog/article.cjs && node blog/reading.cjs && node release/verify.cjs",
     "start": "node serve.cjs",
     "measure": "node performance/measure.cjs"
   },
