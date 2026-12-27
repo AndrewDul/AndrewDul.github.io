@@ -1,0 +1,1275 @@
+{
+  "reference": "8ab2c03",
+  "mobileLighthouse": {
+    "version": "13.0.1",
+    "configuration": "Mobile, simulated throttling, local gzip server, headless Chrome, GPU disabled, external HTTPS requests blocked. Times in ms.",
+    "beforeAuto": {
+      "performance": 57,
+      "accessibility": 100,
+      "first-contentful-paint": 2375.906,
+      "largest-contentful-paint": 3662.541,
+      "total-blocking-time": 3992.5,
+      "cumulative-layout-shift": 0,
+      "speed-index": 2375.906
+    },
+    "afterAuto": [
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "first-contentful-paint": 1031.116,
+        "largest-contentful-paint": 1711.232,
+        "total-blocking-time": 60.5,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1031.116
+      },
+      {
+        "performance": 99,
+        "accessibility": 100,
+        "first-contentful-paint": 1021.277,
+        "largest-contentful-paint": 1701.554,
+        "total-blocking-time": 79.5,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1021.277
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "first-contentful-paint": 1025.448,
+        "largest-contentful-paint": 1402.264,
+        "total-blocking-time": 62.5,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1025.448
+      }
+    ],
+    "beforeLite": {
+      "performance": 84,
+      "accessibility": 100,
+      "first-contentful-paint": 2643.642,
+      "largest-contentful-paint": 3281.642,
+      "total-blocking-time": 250,
+      "cumulative-layout-shift": 0,
+      "speed-index": 2643.642
+    },
+    "afterLite": {
+      "performance": 98,
+      "accessibility": 100,
+      "first-contentful-paint": 971.869,
+      "largest-contentful-paint": 2353.304,
+      "total-blocking-time": 57,
+      "cumulative-layout-shift": 0,
+      "speed-index": 971.869
+    },
+    "earlyBuild": {
+      "performance": 74,
+      "accessibility": 100,
+      "first-contentful-paint": 952.315,
+      "largest-contentful-paint": 2587.086,
+      "total-blocking-time": 1116.5,
+      "cumulative-layout-shift": 0,
+      "speed-index": 1309.235
+    }
+  },
+  "touch": {
+    "conditions": "Chromium, SwiftShader, mobile 390 x 844 at DPR 2, 4x CPU slowdown, 150 ms latency and 200000 bytes/s down. No cache, service worker or geolocation. Times in ms from navigation. Zero drive or firstDraw means that marker did not exist.",
+    "before": [
+      {
+        "fcp": 844,
+        "interactive": 6652,
+        "open": 6849,
+        "response": 7,
+        "drive": 0,
+        "menu": true,
+        "mode": "balanced",
+        "triangles": 105458,
+        "firstDraw": 0
+      },
+      {
+        "fcp": 796,
+        "interactive": 6610,
+        "open": 6721,
+        "response": 4,
+        "drive": 0,
+        "menu": true,
+        "mode": "balanced",
+        "triangles": 105458,
+        "firstDraw": 0
+      },
+      {
+        "fcp": 820,
+        "interactive": 6617,
+        "open": 6753,
+        "response": 4,
+        "drive": 0,
+        "menu": true,
+        "mode": "balanced",
+        "triangles": 105458,
+        "firstDraw": 0
+      }
+    ],
+    "after": [
+      {
+        "fcp": 608,
+        "interactive": 944,
+        "request": 6,
+        "open": 1112,
+        "response": 10,
+        "drive": 672,
+        "menu": true,
+        "mode": "balanced",
+        "engine": "worker",
+        "triangles": 142732,
+        "firstDraw": 880
+      },
+      {
+        "fcp": 512,
+        "interactive": 811,
+        "request": 2,
+        "open": 938,
+        "response": 6,
+        "drive": 661,
+        "menu": true,
+        "mode": "balanced",
+        "engine": "worker",
+        "triangles": 142732,
+        "firstDraw": 748
+      },
+      {
+        "fcp": 524,
+        "interactive": 902,
+        "request": 2,
+        "open": 1021,
+        "response": 6,
+        "drive": 660,
+        "menu": true,
+        "mode": "balanced",
+        "engine": "worker",
+        "triangles": 142732,
+        "firstDraw": 829
+      }
+    ],
+    "chromeWithHardwareAcceleration": [
+      {
+        "fcp": 1336,
+        "interactive": 1953,
+        "request": 3,
+        "open": 2189,
+        "response": 153,
+        "drive": 683,
+        "menu": true,
+        "mode": "balanced",
+        "engine": "worker",
+        "triangles": 142732,
+        "firstDraw": 1442
+      },
+      {
+        "fcp": 388,
+        "interactive": 895,
+        "request": 1,
+        "open": 1011,
+        "response": 152,
+        "drive": 688,
+        "menu": true,
+        "mode": "balanced",
+        "engine": "worker",
+        "triangles": 142732,
+        "firstDraw": 832
+      },
+      {
+        "fcp": 540,
+        "interactive": 838,
+        "request": 1,
+        "open": 960,
+        "response": 152,
+        "drive": 657,
+        "menu": true,
+        "mode": "balanced",
+        "engine": "worker",
+        "triangles": 142732,
+        "firstDraw": 784
+      }
+    ]
+  },
+  "scroll": {
+    "conditions": "Chrome, RTX 3050 Ti laptop, mobile viewport, no throttling. Frame counts are worker replies during the scroll.",
+    "hardware": [
+      {
+        "requested": "auto",
+        "mode": "balanced",
+        "paint": 1108,
+        "bytes": 173867,
+        "frames": 69,
+        "images": [
+          "night.avif"
+        ],
+        "heapMB": 3.8,
+        "drive": {
+          "callbacks": 154,
+          "seconds": 3,
+          "updates": 80,
+          "workerFrames": 80,
+          "engine": "worker",
+          "quality": "balanced"
+        }
+      },
+      {
+        "requested": "balanced",
+        "mode": "balanced",
+        "paint": 108,
+        "bytes": 173867,
+        "frames": 101,
+        "images": [
+          "night.avif"
+        ],
+        "heapMB": 3.4,
+        "drive": {
+          "callbacks": 182,
+          "seconds": 3.01,
+          "updates": 90,
+          "workerFrames": 90,
+          "engine": "worker",
+          "quality": "balanced"
+        }
+      },
+      {
+        "requested": "ultra",
+        "mode": "ultra",
+        "paint": 100,
+        "bytes": 173867,
+        "frames": 199,
+        "images": [
+          "night.avif"
+        ],
+        "heapMB": 3.4,
+        "drive": {
+          "callbacks": 182,
+          "seconds": 3.01,
+          "updates": 181,
+          "workerFrames": 180,
+          "engine": "worker",
+          "quality": "ultra"
+        }
+      }
+    ],
+    "swiftShader": [
+      {
+        "requested": "auto",
+        "mode": "balanced",
+        "paint": 232,
+        "bytes": 173867,
+        "frames": 92,
+        "images": [
+          "night.avif"
+        ],
+        "heapMB": 2.9,
+        "drive": {
+          "callbacks": 55,
+          "seconds": 3.51,
+          "updates": 36,
+          "workerFrames": 37,
+          "engine": "",
+          "quality": "lite"
+        }
+      },
+      {
+        "requested": "ultra",
+        "mode": "ultra",
+        "paint": 88,
+        "bytes": 173867,
+        "frames": 67,
+        "images": [
+          "night.avif"
+        ],
+        "heapMB": 3.3,
+        "drive": {
+          "callbacks": 47,
+          "seconds": 3.03,
+          "updates": 47,
+          "workerFrames": 30,
+          "engine": "worker",
+          "quality": "ultra"
+        }
+      },
+      {
+        "requested": "lite",
+        "mode": "lite",
+        "paint": 96,
+        "bytes": 153205,
+        "frames": 0,
+        "images": [
+          "night.webp",
+          "small-welcome.webp"
+        ],
+        "heapMB": 1.8,
+        "drive": {
+          "callbacks": 182,
+          "seconds": 3.01,
+          "updates": 0,
+          "workerFrames": 0,
+          "engine": "",
+          "quality": "lite"
+        }
+      }
+    ]
+  },
+  "profile": {
+    "conditions": "Headless Chrome with GPU disabled, no throttling. Times in ms. Each task is [start, duration]. Each resource is [path,start,duration,encoded bytes,status]. Comparison with my initial worker build before overlapping GPU start with the download.",
+    "before": {
+      "network": [
+        [
+          "/style.css",
+          11,
+          5,
+          4702,
+          200
+        ],
+        [
+          "/journey.css",
+          12,
+          10,
+          5193,
+          200
+        ],
+        [
+          "/languages.css",
+          12,
+          10,
+          2562,
+          200
+        ],
+        [
+          "/worlds.css",
+          12,
+          12,
+          2900,
+          200
+        ],
+        [
+          "/glass.css",
+          12,
+          13,
+          6171,
+          200
+        ],
+        [
+          "/studio.css",
+          12,
+          16,
+          5058,
+          200
+        ],
+        [
+          "/reader.css",
+          12,
+          17,
+          613,
+          200
+        ],
+        [
+          "/display.css",
+          12,
+          20,
+          3312,
+          200
+        ],
+        [
+          "/quality.js",
+          12,
+          19,
+          474,
+          200
+        ],
+        [
+          "/library.js",
+          12,
+          23,
+          3057,
+          200
+        ],
+        [
+          "/assets/rove.js",
+          12,
+          56,
+          157502,
+          200
+        ],
+        [
+          "/assets/motion.js",
+          149,
+          17,
+          154139,
+          200
+        ],
+        [
+          "/assets/compact/night.avif",
+          150,
+          16,
+          26218,
+          200
+        ],
+        [
+          "/assets/rover.glb",
+          291,
+          6,
+          624888,
+          200
+        ]
+      ],
+      "tasks": [
+        [
+          11,
+          11
+        ],
+        [
+          23,
+          4
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          37,
+          68
+        ],
+        [
+          108,
+          44
+        ],
+        [
+          152,
+          125
+        ],
+        [
+          281,
+          1
+        ],
+        [
+          282,
+          2
+        ],
+        [
+          285,
+          8
+        ],
+        [
+          294,
+          2
+        ],
+        [
+          297,
+          8
+        ],
+        [
+          305,
+          4
+        ],
+        [
+          310,
+          95
+        ],
+        [
+          404,
+          389
+        ],
+        [
+          794,
+          92
+        ],
+        [
+          886,
+          96
+        ],
+        [
+          983,
+          96
+        ],
+        [
+          1081,
+          94
+        ],
+        [
+          1176,
+          97
+        ],
+        [
+          1273,
+          93
+        ],
+        [
+          1367,
+          5
+        ],
+        [
+          1372,
+          95
+        ],
+        [
+          1468,
+          93
+        ],
+        [
+          1561,
+          89
+        ],
+        [
+          1650,
+          82
+        ],
+        [
+          1732,
+          84
+        ],
+        [
+          1817,
+          84
+        ],
+        [
+          1902,
+          85
+        ],
+        [
+          1987,
+          79
+        ],
+        [
+          2066,
+          82
+        ],
+        [
+          2148,
+          84
+        ],
+        [
+          2233,
+          77
+        ],
+        [
+          2310,
+          78
+        ],
+        [
+          2389,
+          83
+        ],
+        [
+          2472,
+          89
+        ],
+        [
+          2562,
+          80
+        ],
+        [
+          2642,
+          81
+        ],
+        [
+          2723,
+          80
+        ],
+        [
+          2804,
+          77
+        ],
+        [
+          2881,
+          82
+        ],
+        [
+          2963,
+          81
+        ],
+        [
+          3044,
+          79
+        ],
+        [
+          3123,
+          82
+        ],
+        [
+          3205,
+          81
+        ],
+        [
+          3287,
+          81
+        ],
+        [
+          3368,
+          80
+        ]
+      ]
+    },
+    "after": {
+      "network": [
+        [
+          "/library.js",
+          19,
+          3,
+          3051,
+          200
+        ],
+        [
+          "/assets/drive.js",
+          44,
+          7,
+          60102,
+          200
+        ],
+        [
+          "/assets/rove.js",
+          120,
+          9,
+          50398,
+          200
+        ],
+        [
+          "/assets/compact/night.avif",
+          374,
+          4,
+          26218,
+          200
+        ]
+      ],
+      "tasks": [
+        [
+          16,
+          16
+        ],
+        [
+          33,
+          1
+        ],
+        [
+          35,
+          19
+        ],
+        [
+          53,
+          2
+        ],
+        [
+          55,
+          3
+        ],
+        [
+          58,
+          51
+        ],
+        [
+          111,
+          3
+        ],
+        [
+          114,
+          9
+        ],
+        [
+          125,
+          1
+        ],
+        [
+          128,
+          5
+        ],
+        [
+          144,
+          6
+        ],
+        [
+          161,
+          5
+        ],
+        [
+          177,
+          5
+        ],
+        [
+          195,
+          5
+        ],
+        [
+          206,
+          4
+        ],
+        [
+          211,
+          4
+        ],
+        [
+          228,
+          15
+        ],
+        [
+          244,
+          6
+        ],
+        [
+          288,
+          6
+        ],
+        [
+          294,
+          6
+        ],
+        [
+          311,
+          7
+        ],
+        [
+          328,
+          6
+        ],
+        [
+          334,
+          41
+        ],
+        [
+          376,
+          60
+        ],
+        [
+          438,
+          9
+        ],
+        [
+          455,
+          9
+        ],
+        [
+          471,
+          7
+        ],
+        [
+          489,
+          10
+        ],
+        [
+          500,
+          7
+        ],
+        [
+          523,
+          6
+        ],
+        [
+          532,
+          7
+        ],
+        [
+          556,
+          6
+        ],
+        [
+          564,
+          7
+        ],
+        [
+          588,
+          5
+        ],
+        [
+          595,
+          7
+        ],
+        [
+          623,
+          10
+        ],
+        [
+          635,
+          7
+        ],
+        [
+          656,
+          9
+        ],
+        [
+          666,
+          7
+        ],
+        [
+          689,
+          8
+        ],
+        [
+          700,
+          7
+        ],
+        [
+          722,
+          8
+        ],
+        [
+          731,
+          7
+        ],
+        [
+          754,
+          6
+        ],
+        [
+          761,
+          8
+        ],
+        [
+          789,
+          9
+        ],
+        [
+          799,
+          7
+        ],
+        [
+          822,
+          9
+        ],
+        [
+          832,
+          9
+        ],
+        [
+          856,
+          9
+        ],
+        [
+          866,
+          8
+        ],
+        [
+          889,
+          9
+        ],
+        [
+          899,
+          7
+        ],
+        [
+          923,
+          10
+        ],
+        [
+          945,
+          7
+        ],
+        [
+          961,
+          9
+        ],
+        [
+          978,
+          7
+        ],
+        [
+          1002,
+          7
+        ],
+        [
+          1011,
+          7
+        ],
+        [
+          1039,
+          9
+        ],
+        [
+          1048,
+          8
+        ],
+        [
+          1072,
+          8
+        ],
+        [
+          1081,
+          7
+        ],
+        [
+          1105,
+          9
+        ],
+        [
+          1114,
+          2
+        ],
+        [
+          1117,
+          7
+        ],
+        [
+          1140,
+          10
+        ],
+        [
+          1151,
+          10
+        ],
+        [
+          1172,
+          12
+        ],
+        [
+          1184,
+          8
+        ],
+        [
+          1206,
+          10
+        ],
+        [
+          1216,
+          7
+        ],
+        [
+          1239,
+          8
+        ],
+        [
+          1247,
+          8
+        ],
+        [
+          1270,
+          8
+        ],
+        [
+          1279,
+          7
+        ],
+        [
+          1306,
+          9
+        ],
+        [
+          1315,
+          7
+        ],
+        [
+          1339,
+          3
+        ],
+        [
+          1347,
+          5
+        ],
+        [
+          1372,
+          4
+        ],
+        [
+          1381,
+          3
+        ],
+        [
+          1406,
+          3
+        ],
+        [
+          1415,
+          3
+        ],
+        [
+          1439,
+          2
+        ],
+        [
+          1447,
+          3
+        ],
+        [
+          1471,
+          2
+        ],
+        [
+          1480,
+          2
+        ],
+        [
+          1506,
+          2
+        ],
+        [
+          1516,
+          2
+        ],
+        [
+          1540,
+          2
+        ],
+        [
+          1548,
+          3
+        ],
+        [
+          1571,
+          2
+        ],
+        [
+          1580,
+          2
+        ],
+        [
+          1605,
+          1
+        ],
+        [
+          1615,
+          2
+        ],
+        [
+          1639,
+          1
+        ],
+        [
+          1651,
+          3
+        ],
+        [
+          1683,
+          2
+        ],
+        [
+          1706,
+          1
+        ],
+        [
+          1715,
+          2
+        ],
+        [
+          1739,
+          1
+        ],
+        [
+          1748,
+          2
+        ],
+        [
+          1780,
+          1
+        ],
+        [
+          1816,
+          1
+        ],
+        [
+          1848,
+          2
+        ],
+        [
+          1884,
+          1
+        ],
+        [
+          1906,
+          1
+        ],
+        [
+          1915,
+          1
+        ],
+        [
+          1939,
+          1
+        ],
+        [
+          1948,
+          2
+        ],
+        [
+          1972,
+          1
+        ],
+        [
+          1981,
+          1
+        ],
+        [
+          2005,
+          1
+        ],
+        [
+          2014,
+          2
+        ],
+        [
+          2039,
+          1
+        ],
+        [
+          2048,
+          2
+        ],
+        [
+          2072,
+          1
+        ],
+        [
+          2081,
+          1
+        ],
+        [
+          2105,
+          1
+        ],
+        [
+          2114,
+          1
+        ],
+        [
+          2139,
+          1
+        ],
+        [
+          2148,
+          2
+        ],
+        [
+          2172,
+          1
+        ],
+        [
+          2183,
+          1
+        ],
+        [
+          2206,
+          1
+        ],
+        [
+          2216,
+          1
+        ],
+        [
+          2239,
+          1
+        ],
+        [
+          2249,
+          3
+        ],
+        [
+          2272,
+          1
+        ],
+        [
+          2281,
+          1
+        ],
+        [
+          2305,
+          1
+        ],
+        [
+          2313,
+          1
+        ],
+        [
+          2340,
+          1
+        ],
+        [
+          2349,
+          2
+        ],
+        [
+          2372,
+          1
+        ],
+        [
+          2380,
+          1
+        ],
+        [
+          2444,
+          2
+        ],
+        [
+          2462,
+          1
+        ],
+        [
+          2511,
+          1
+        ],
+        [
+          2528,
+          1
+        ],
+        [
+          2578,
+          2
+        ],
+        [
+          2594,
+          1
+        ],
+        [
+          2644,
+          1
+        ],
+        [
+          2695,
+          1
+        ],
+        [
+          2711,
+          2
+        ],
+        [
+          2778,
+          1
+        ],
+        [
+          2845,
+          2
+        ],
+        [
+          2912,
+          1
+        ],
+        [
+          2978,
+          2
+        ],
+        [
+          3045,
+          1
+        ],
+        [
+          3112,
+          2
+        ],
+        [
+          3127,
+          1
+        ],
+        [
+          3178,
+          1
+        ],
+        [
+          3244,
+          2
+        ],
+        [
+          3327,
+          1
+        ],
+        [
+          3378,
+          2
+        ],
+        [
+          3445,
+          1
+        ],
+        [
+          3512,
+          2
+        ]
+      ]
+    }
+  }
+}

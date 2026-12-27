@@ -47,7 +47,7 @@ I’ve written about the decisions I made on each project. For example, I explai
 
 I first noticed the problem on a slower phone. Scrolling felt heavy. In LibreWolf, some of the graphics were missing altogether. I wanted someone with WebGL switched off to be able to read about my work straight away.
 
-I used progressive enhancement. I put the text, links and contact details in the HTML for all eight projects. I write each project description once and use it in the gallery and on the basic page. JavaScript adds the language picker, galleries, guide and forms. Only the animated views request Three.js and the robot.
+I used progressive enhancement. I put the text, links and contact details in the HTML for all eight projects. I write each project description once and use it in the gallery and on the basic page. JavaScript adds the language picker, galleries, guide and forms. The animated views load a compact WebGL 2 renderer and the robot together. I keep the Three.js version for browsers that need a different way to load the model.
 
 ```mermaid
 flowchart TD
@@ -72,24 +72,69 @@ flowchart TD
 
 I keep the current project and form in the same document when the quality changes. I remember display preferences in the browser. System settings for reduced motion and data saving take priority. If a file fails, I limit retries and keep the links usable.
 
-After a successful online visit and offline cache setup, I can reopen the main pages without a connection. My service worker only stores a list of local pages, scripts and styles. Photos, external links, translation and sending messages can still need a connection. I skip the initial cache setup when data saving is on.
+After a successful online visit and offline cache setup, I can reopen the main pages without a connection. My service worker caches the pages, my scripts and any language packs I use. I give changed scripts new URLs so an old version can’t silently replace them. Photos, external links, translation and sending messages can still need a connection. I skip the initial cache setup when data saving is on.
 
 ## What I measured
 
-I tested a cold page load at 390 × 844 in Chromium with a local gzip server. I counted encoded response bodies before the first scroll, with third-party requests and service workers blocked. I used the same test window for each row.
+I used to check how quickly the page appeared. Then I tried opening the menu on a slower phone. I could see my introduction, but I was still waiting for RoVe. So I wrote a test that taps the robot as soon as the browser has drawn him and checks that the menu stays open.
 
-| View | First load | JS heap snapshot |
+**[How I improved my 3D portfolio without losing the animations](https://dulandrew.com/performance.html)** · [Test results and trace data](tests/performance/results.json)
+
+| Mobile test | Before | After |
 | --- | ---: | ---: |
-| Previous version | 2.46 MB | 8.9 MiB |
-| Ultra | 0.99 MB | 8.1 MiB |
-| Balanced | 0.99 MB | 5.2 MiB |
-| Lite | 0.25 MB | 2.1 MiB |
+| Ready to tap RoVe | 6.617 s | **0.902 s** |
+| Menu open from the start of navigation | 6.753 s | **1.021 s** |
+| Lighthouse performance in Auto | 57 | **100** |
+| Lighthouse performance in Lite | 84 | **98** |
+| First Contentful Paint in Auto | 2.38 s | 1.03 s |
+| Largest Contentful Paint in Auto | 3.66 s | 1.70 s |
+| Total Blocking Time in Auto | 3,993 ms | **63 ms** |
+| Cumulative Layout Shift in Auto | 0 | 0 |
+| Speed Index in Auto | 2.38 s | 1.03 s |
 
-Ultra and Balanced download the same model. The difference is in how much I draw each frame. Lite cut the initial transfer by about **90%** in this test. The heap figures are single readings and exclude graphics memory.
+I ran the tap test three times on each version in Chromium with software rendering. I used a 390 × 844 viewport, a 4× CPU slowdown, a 1.6 Mbps download limit and 150 ms of latency. I disabled the page cache, service workers and location lookup. The table shows the median. My local server compressed text with gzip and served the old GLB uncompressed. The live server compressed that file too.
 
-In a separate mobile Lighthouse run, performance went from **51 to 58** in Auto. Lite scored **86**. Accessibility scored **100** in each run. Largest Contentful Paint was 3.5 s before, 3.6 s in Auto and 3.1 s in Lite. The smaller download helped most in Lite.
+My target was **1.4 seconds**. The new tap times were 944, 811 and 902 ms. I also tried Chrome with hardware acceleration. I missed the target on the first visit in a fresh browser process at 1.953 s. I got 895 and 838 ms on the next two visits, still with the cache off. I keep that first result in the test data because it’s the visit I care about most.
 
-I used software rendering on the test machine. I saw the robot slow down in both 3D views during a scripted scroll. With a slower CPU and network, Auto switched from Balanced to Lite during scrolling. I still need to check sustained frame rates and battery use on a physical low-end phone.
+I measured Lighthouse separately with its mobile simulation on a local server, in headless Chrome with the GPU disabled and external requests blocked. An earlier run scored 58 in Auto. I repeated the baseline on [the old build](https://github.com/AndrewDul/AndrewDul.github.io/tree/8ab2c03) and got 57. My final Auto scores were 100, 99 and 100. I used the median for each Auto metric and one run per Lite build. Both views scored 100 for accessibility.
+
+| Before | After, first run |
+| --- | --- |
+| [![Original Lighthouse report](assets/performance/before.png)](assets/performance/before.png) | [![First Lighthouse report after the changes](assets/performance/after.png)](assets/performance/after.png) |
+
+### What I changed
+
+I started with the model. Then I looked at the downloads and realised the browser waited for Three.js before it even asked for the robot. I also found almost four seconds of blocking time. One of my smaller builds still scored 74. I needed to look at what happened after the download.
+
+![Download order from local Chrome traces](assets/performance/network.svg)
+
+I split the code and load extra languages on demand. I start the graphics worker while RoVe is downloading and preload project backgrounds when someone is about to open a project. The first 3D frame and the rest of the site share the same canvas, animation clock and controls.
+
+I considered loading a few levels of detail (LOD). Then I found I could describe 852 parts using 116 shapes and 34 joints. The drawing code, model and animations fit in about 60 kB compressed. I could keep the detailed version from the first frame and skip the model swap. The lighting changed slightly with my new shader.
+
+| Three.js · 105,458 triangles | WebGL 2 · 142,732 triangles |
+| --- | --- |
+| ![Original RoVe](assets/performance/rover-before.png) | ![RoVe with the new shader](assets/performance/rover-after.png) |
+
+I grouped the parts into one draw call. I send the latest pose to a worker and drop old poses if it’s busy. These charts come from two local Chrome traces without throttling, before and during the worker changes.
+
+![Main thread tasks during the first three seconds](assets/performance/tasks.svg)
+
+I checked all 16 movements in the studio. During a three-second scroll on my RTX 3050 Ti laptop, the worker finished about 30 draws per second in Balanced and 60 in Ultra. Auto picked Balanced and averaged about 27. With software rendering forced on, Ultra managed about 10 and Auto switched to Lite. I still need to check sustained frame rates and battery use on a physical low-end phone.
+
+### Tools I used
+
+| Tool | How I used it |
+| --- | --- |
+| Google Lighthouse | I checked performance, accessibility, FCP, LCP, TBT, CLS and Speed Index. |
+| Playwright and Node.js | I repeated the same tap and scroll, checked the menu and saved the results. |
+| Chrome DevTools Protocol | I slowed down the CPU and network, disabled the cache and recorded traces. |
+| Chrome DevTools Performance Profiler and Network Monitor | I used their trace and network data through the protocol to see which tasks took longest and when each request started. |
+| Performance API and PerformanceObserver | I collected paint times, downloads, long tasks and my own timing marks. |
+| User Timing API | I marked the first draw, the next animation frame and the point where the rest of the page took over. |
+| Blender and Meshoptimizer | I exported the parts and animations from Blender. I used Meshoptimizer for the original GLB, which I still keep as a fallback. |
+| Three.js and WebGL 2 | I checked the original renderer’s triangle count and draw calls. I wrote a smaller shader for RoVe and grouped the parts into one draw call. |
+| Web Workers and OffscreenCanvas | I moved the 3D drawing and the work of preparing the ground off the main thread where the browser supports it. |
 
 ## Running my checks
 
@@ -101,8 +146,12 @@ cd tests
 npx playwright install chromium firefox
 npm test
 npm run measure
+node performance/touch.cjs
+node performance/profile.cjs
 npm start
 ```
+
+I use Chrome for the trace. To keep a trace for the Performance panel I run `node performance/profile.cjs http://127.0.0.1:41739/ trace.json` from the tests folder with the preview running. In PowerShell I can set `$env:BUDGET_MS=1400` for the tap and menu check or `$env:NATIVE=1` to repeat it in installed Chrome with the default graphics settings.
 
 I open [the local preview](http://127.0.0.1:41739/) to try the three views. The tests use their own temporary local port. They never send a contact message.
 
@@ -112,9 +161,9 @@ I open [the local preview](http://127.0.0.1:41739/) to try the three views. The 
 | [Fallback](tests/fallback) | Blocked images, missing scripts, model failure and lost WebGL |
 | [Offline](tests/offline) | Reopening the home page and direct links without a network |
 | [Release](tests/release) | Local files and an optional comparison with my live site |
-| [Blog](tests/blog) | The article in every language and the English page without scripts |
+| [Blog](tests/blog) | The translated guide, my English performance article and the page without scripts |
 | [Layout](tests/layout) | Five screen sizes, thirteen languages, both themes and all eight projects |
-| [Performance](tests/performance) | Transfer size, frame counts and the screenshots above |
+| [Performance](tests/performance) | First tap, menu response, transfer size, frame counts and Chrome traces |
 
 With Chrome and Edge installed, I run `node layout/pages.cjs chrome msedge firefox` from the tests folder. I also checked the Lite home page in a separate LibreWolf profile.
 

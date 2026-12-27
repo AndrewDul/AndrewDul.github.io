@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How I improved my 3D portfolio without losing the animations · Andrzej Dul</title>
+<meta name="description" content="I timed the first tap on my 3D robot, tracked down a four-second delay and rebuilt the way RoVe loads. My tests, screenshots and results.">
+<link rel="icon" href="data:,">
+<script>try{if(localStorage.getItem('rove.theme')==='day')document.documentElement.className='dawn'}catch{}</script>
+<style>
+*{box-sizing:border-box}
+html{--paper:#180e20;--ink:#fff4eb;--sub:#dbccdf;--key:#ffcf94;--panel:#301c37;--rule:#ffffff28;--btn:#331e3dda;--sky:url("assets/compact/night.avif");background:var(--paper);color:var(--ink);color-scheme:dark}
+html.dawn{--paper:#fce2d0;--ink:#30172a;--sub:#543844;--key:#882e32;--panel:#ffe9da;--rule:#41162a35;--btn:#ffe9dae0;--sky:url("assets/compact/dawn.avif");color-scheme:light}
+body{font:18px/1.65 system-ui,sans-serif;margin:0}
+nav,main,footer{margin:auto;width:min(100% - 36px,980px)}
+nav,footer{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:26px 0;font-size:15px;font-weight:600}
+a{color:var(--key);text-underline-offset:.23em}
+a:hover{color:var(--ink)}
+button,nav a{border:1px solid var(--rule);border-radius:40px;padding:10px 17px;cursor:pointer;background:var(--btn);color:var(--ink);font:inherit;text-decoration:none}
+button:hover,nav a:hover,a:focus-visible,button:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+header{padding:clamp(35px,7vw,76px) 0 44px}
+header:before{content:"";position:absolute;inset:0 0 auto;height:760px;z-index:-1;background:linear-gradient(180deg,transparent,var(--paper)),var(--sky) center/cover;opacity:.43}
+h1,h2{letter-spacing:-.05em;line-height:1.09;text-wrap:balance;margin:14px 0 24px}
+h1{font-size:clamp(2.36rem,6.6vw,4.9rem);max-width:22ch}
+i{font-family:Georgia,serif;font-weight:400;color:var(--key)}
+.by,.tag{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--key);font-weight:700}
+.lead{font-size:clamp(19px,2.4vw,24px);max-width:56ch;line-height:1.5;color:var(--ink);margin:0}
+section,aside{max-width:724px;margin:48px auto}
+h2{font-size:clamp(29px,4vw,42px)}
+p,dd{color:var(--sub)}
+strong,dt{color:var(--ink)}
+figure{margin:0;min-width:0}
+img{display:block;width:100%;height:auto;border-radius:20px;background:var(--panel);border:1px solid var(--rule)}
+figcaption{margin:10px 2px;font-size:15px;line-height:1.55;color:var(--sub)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pair a,.plot a{display:block;border-radius:20px}
+.rover img{aspect-ratio:1.092;object-fit:cover;object-position:top}
+.plot{margin:28px auto 45px}
+aside,.route{border:1px solid var(--rule);border-radius:22px;padding:clamp(18px,4vw,30px);background:var(--panel)}
+aside p:last-child,.route p{margin-bottom:0}
+.route p{margin-top:8px}
+.route+.route{margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:12px 5px;border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left}
+th,td:last-child{color:var(--key);font-weight:600}
+dd{margin:3px 0 18px}dt{font-weight:650}
+footer{border-top:1px solid var(--rule);flex-wrap:wrap}
+@media(max-width:650px){.pair:not(.rover){grid-template-columns:1fr}.rover{gap:8px}body{font-size:17px}table{font-size:14px}nav,footer{font-size:14px}.rover figcaption{font-size:13px}header{padding-bottom:26px}.plot img{border-radius:10px}section,aside{margin:34px auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Article"><a href="./#blog">← Back to notes</a><button type="button" hidden id="theme">Light theme</button></nav>
+<script>
+const root=document.documentElement,button=document.getElementById('theme');
+function label(){button.textContent=root.classList.contains('dawn')?'Dark theme':'Light theme'}
+button.hidden=false;label();
+button.onclick=()=>{const day=root.classList.toggle('dawn');label();try{localStorage.setItem('rove.theme',day?'day':'night')}catch{}};
+</script>
+<main>
+<header>
+<div class="by">Andrzej Dul &nbsp; / &nbsp; RoVe · WebGL</div>
+<h1>How I improved my 3D portfolio <i>without losing the animations</i></h1>
+<p class="lead">On my laptop, RoVe would wake up, look around and smile. On a slower phone I could read most of my introduction before I could tap him. I wanted to know where those seconds went.</p>
+</header>
+<div class="pair rover">
+<figure><a href="assets/performance/rover-before.png"><img src="assets/performance/rover-before.png" alt="RoVe in the original Three.js scene with six wheels and an orange shell"></a><figcaption>Before · 105,458 triangles</figcaption></figure>
+<figure><a href="assets/performance/rover-after.png"><img src="assets/performance/rover-after.png" alt="RoVe in the new renderer with tread, suspension springs, eyes and side lettering"></a><figcaption>After · 142,732 triangles</figcaption></figure>
+</div>
+<section>
+<h2>Could I actually tap him?</h2>
+<p>I’d already added a lighter version for people who have trouble loading 3D graphics. That helped in browsers with WebGL switched off. I still wanted to know why the animated version took so long.</p>
+<p>I gave myself 1.4 seconds from opening the page. I wrote a test that waits for a real 3D frame, checks what’s under the centre of the robot and taps it. I also check that the menu stays open when the rest of the page takes over. I’d be pretty annoyed if I tapped a button and had to tap it again.</p>
+<p>In my first three runs the middle result was <strong>6.62 seconds</strong>. That gave me something I could measure every time I changed the code.</p>
+<h2>I started with the wheels</h2>
+<p>My first thought was that I’d gone a bit overboard with the detail. Just look at how many times the same little block comes round on each tyre. Then I looked at the order of the downloads.</p>
+<div class="route"><div class="tag">Before</div><p>Page → site scripts → Three.js → robot file → first frame</p></div>
+<div class="route"><div class="tag">Now</div><p>The page shows my introduction. At the same time I start the graphics worker and download RoVe with his controls. The gallery, translations and other tools can join in later.</p></div>
+</section>
+<figure class="plot"><a href="assets/performance/network.svg"><img width="920" height="518" loading="lazy" src="assets/performance/network.svg" alt="Chrome request timings. The old model request began after motion.js finished. In my first worker build the robot package started before the main app."></a><figcaption>I plotted selected downloads from two local Chrome traces without network throttling. These show the order of the requests. I used a separate, slower connection for the tap test.</figcaption></figure>
+<section>
+<h2>What I tried along the way</h2>
+<p>I first let the page fetch the old engine and model together. I split the code so I could load one extra language at a time. That helped, but the browser still had quite a lot to do once the files arrived.</p>
+<p>I considered progressive 3D loading with three levels of detail (LOD). The idea was to start with a simpler robot and swap in more detail later. Before building three models I tried storing each repeated shape once. It worked well enough to keep one detailed model from the first frame.</p>
+<p>I took 852 parts from Blender and stored them as 116 shapes with instructions for where each part belongs. All six wheels still turn. I can move the eyes, tilt the head and compress the springs using 34 joints. I kept the 14 Blender animations and the two movements I wrote in JavaScript.</p>
+<p>The new package came to about <strong>60 kB</strong> compressed, including the drawing code. I wrote a small WebGL shader for RoVe. The light catches the edges a little differently, which you can see in the two screenshots above.</p>
+<h2>A small file can still take a lot of work</h2>
+<p>One of my early builds scored 74 in Lighthouse. By then I’d cut the download quite a bit. The part I’d missed was how often the browser was busy drawing while I was trying to scroll.</p>
+</section>
+<figure class="plot"><a href="assets/performance/tasks.svg"><img width="920" height="317" loading="lazy" src="assets/performance/tasks.svg" alt="Main thread activity in Chrome. Repeated long tasks fill the original timeline. Most tasks in the worker version are short."></a><figcaption>I plotted the main thread from the same two Chrome traces. Brighter marks are tasks over 50 ms. I left work on the graphics worker out of this chart.</figcaption></figure>
+<section>
+<p>I combined the parts into one draw call and moved the drawing to a Web Worker with OffscreenCanvas. If the worker is still busy when a new pose arrives, I keep the latest pose. That way, when I stop scrolling, RoVe doesn’t have a queue of old movements to catch up on.</p>
+<p>I also use resource preloading for the landscapes. The project background can start loading while you’re still on the gallery. If the browser blocks workers I can draw on the main thread. I kept the Three.js version as a fallback too.</p>
+<h2>How long did I have to wait?</h2>
+<p>I ran the same test three times on each build. I used Chromium with software rendering, a 390 × 844 mobile screen, a fourfold CPU slowdown, 1.6 Mbps download speed and 150 ms of latency. I started each visit with an empty page cache. I blocked the location lookup and service worker so they couldn’t change the results.</p>
+<table><thead><tr><th>Median of three</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>First content</td><td>820 ms</td><td>524 ms</td></tr>
+<tr><td>Ready to tap</td><td>6,617 ms</td><td>902 ms</td></tr>
+<tr><td>Menu opened</td><td>6,753 ms</td><td>1,021 ms</td></tr>
+</tbody></table>
+<p>My three new tap times were 944, 811 and 902 ms. I used a local server with gzip for text. It served the original GLB uncompressed. The live site compressed that file, so I’d expect a smaller difference there.</p>
+<p>I tried the same limits in Chrome with the laptop’s graphics card. The first visit in a new browser process took <strong>1.95 seconds</strong>. I missed my target even though the robot package arrived in 683 ms. The next two visits took 895 and 838 ms with the page cache still switched off. Starting the browser and graphics system can change the result quite a bit.</p>
+<h2>What Lighthouse told me</h2>
+<p>An earlier Auto test scored 58. I checked out the old version again and got 57. My last three Auto runs scored 100, 99 and 100. I’ve compared that fresh baseline with the middle result for each measurement below.</p>
+<table><thead><tr><th>Mobile · Auto</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>Performance</td><td>57</td><td>100</td></tr>
+<tr><td>First paint (FCP)</td><td>2.38 s</td><td>1.03 s</td></tr>
+<tr><td>Largest paint (LCP)</td><td>3.66 s</td><td>1.70 s</td></tr>
+<tr><td>Blocking time (TBT)</td><td>3,993 ms</td><td>63 ms</td></tr>
+<tr><td>Layout shift (CLS)</td><td>0</td><td>0</td></tr>
+<tr><td>Speed Index</td><td>2.38 s</td><td>1.03 s</td></tr>
+</tbody></table>
+<p>I ran Lighthouse 13.0.1 with its mobile simulation in headless Chrome, with the GPU disabled and outside requests blocked. Lite went from 84 to 98. Both views scored 100 for accessibility in these checks. Lighthouse runs its own simulation, so its times differ from my tap test.</p>
+</section>
+<div class="pair">
+<figure><a href="assets/performance/before.png"><img width="1000" height="734" loading="lazy" src="assets/performance/before.png" alt="Original mobile Lighthouse report with a performance score of 57"></a><figcaption>Before · Auto</figcaption></figure>
+<figure><a href="assets/performance/after.png"><img width="1000" height="734" loading="lazy" src="assets/performance/after.png" alt="First new Auto Lighthouse report with a performance score of 100"></a><figcaption>After · Auto, first run</figcaption></figure>
+</div>
+<aside>
+<div class="tag">How I read the numbers</div>
+<p><strong>First Contentful Paint (FCP)</strong> tells me when the first text or image appears. <strong>Largest Contentful Paint (LCP)</strong> tells me when the largest eligible piece of content in view appears. Neither tells me whether RoVe can respond to a tap.</p>
+<p><strong>Total Blocking Time (TBT)</strong> adds up the part of each long task beyond 50 ms during the test window. A 120 ms task adds 70 ms. That gave me a clue about why the page could feel stuck.</p>
+<p><strong>Cumulative Layout Shift (CLS)</strong> measures unexpected movement on the page. I spotted a small jump in Lite when RoVe’s picture arrived. Keeping the introduction in place brought that score down to zero.</p>
+</aside>
+<section>
+<h2>Did I keep the animations?</h2>
+<p>I ran all 16 movements in the studio. I tested the menu, drove down to the projects and opened a project page. I also counted how many times the graphics worker finished a draw during a three-second scroll.</p>
+<p>On my laptop’s RTX 3050 Ti I saw about 30 frames a second in Balanced and 60 in Ultra. Auto chose Balanced and managed about 27 on its first run. These are replies from the drawing worker. A screen can still skip a frame.</p>
+<p>When I forced the laptop to draw everything in software, Ultra fell to about 10 frames a second. Auto stepped down to Lite while I scrolled. I still want to try a long session on a low-end phone and see how it holds up as the phone warms up.</p>
+<h2>What I used</h2>
+<dl><dt>Google Lighthouse</dt><dd>I checked performance, accessibility, FCP, LCP, TBT, CLS and Speed Index.</dd>
+<dt>Playwright and Node.js</dt><dd>I repeated the same tap and scroll, checked the menu and saved the results.</dd>
+<dt>Chrome DevTools Protocol</dt><dd>I slowed down the CPU and network, disabled the cache and recorded traces.</dd>
+<dt>Chrome DevTools Performance Profiler and Network Monitor</dt><dd>I used their trace and network data through the protocol to see which tasks took longest and when each request started.</dd>
+<dt>Performance API and PerformanceObserver</dt><dd>I collected paint times, downloads, long tasks and my own timing marks.</dd>
+<dt>User Timing API</dt><dd>I marked the first draw, the next animation frame and the point where the rest of the page took over.</dd>
+<dt>Blender and Meshoptimizer</dt><dd>I exported the parts and animations from Blender. I used Meshoptimizer for the original GLB, which I still keep as a fallback.</dd>
+<dt>Three.js and WebGL 2</dt><dd>I checked the original renderer’s triangle count and draw calls. I wrote a smaller shader for RoVe and grouped the parts into one draw call.</dd>
+<dt>Web Workers and OffscreenCanvas</dt><dd>I moved the 3D drawing and the work of preparing the ground off the main thread where the browser supports it.</dd></dl>
+<p>Next time I build something like this I’ll write the tap test first. It caught a slow start in Chrome even when Lighthouse gave me 100.</p>
+<p><a href="https://github.com/AndrewDul/AndrewDul.github.io/tree/main/tests/performance">See my tests and raw timings on GitHub ↗</a></p>
+</section>
+</main>
+<footer><a href="./#blog">← More notes</a><a href="./">Try RoVe on my portfolio →</a></footer>
+</body>
+</html>

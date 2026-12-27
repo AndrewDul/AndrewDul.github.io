@@ -11,7 +11,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),serv
   for(const code of codes){
    await p.selectOption('#topLocale select',code);
      await p.waitForFunction(id=>document.documentElement.lang===id,code==='zh'?'zh-Hans':code);
-   const post=p.locator('#notes .reveal').first();
+   const post=p.locator('#notes button.reveal').first();
    titles.add(await post.textContent());
    await post.evaluate(b=>b.click());
    const copy=p.locator('#fold-code');
@@ -19,8 +19,20 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),serv
    assert(await copy.locator('p').count()>=4);
   }
   assert.equal(titles.size,13);
+  await p.locator('#notes .speedPost').evaluate(a=>a.click());
+  await p.waitForURL('**/performance.html');
+  assert((await p.title()).includes('3D portfolio'));
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.equal(await p.locator('img').count(),6);
+  await p.locator('img').evaluateAll(images=>{for(const i of images)i.loading='eager'});
+  await p.waitForFunction(()=>Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0),null,{timeout:8000});
+  await p.locator('#theme').click();
+  assert(await p.locator('html').evaluate(el=>el.classList.contains('dawn')));
+  await p.getByText('Back to notes',{exact:false}).first().click();
+  await p.waitForURL('**/#blog');
   const plain=await b.newPage({javaScriptEnabled:false});
   await plain.goto(s.url);assert((await plain.locator('#read-blog').textContent()).includes('low-end devices'));
+  assert.equal(await plain.locator('#read-blog [href="performance.html"]').count(),1);
   console.log('All article languages and basic HTML passed');
  }finally{await b.close();s.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

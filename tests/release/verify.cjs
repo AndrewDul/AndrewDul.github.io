@@ -9,7 +9,9 @@ const linked=[...entry.matchAll(/(?:href|src)="([\w./-]+\.(?:css|js)\?v=\w+)"/g)
 for(const name of ['library.js','assets/rove.js'])assert(linked.some(x=>x.startsWith(name+'?v=')));
 assert(entry.includes('<style>')&&entry.includes('RoveQuality'));
 const dependencies=new Set([...html,...linked,'sw.js','assets/motion.js','assets/drive.js','assets/terrain.js','assets/rover.glb','assets/lite/welcome.webp']);
-for(const f of [...html,...linked])assert(worker.includes('"'+f+'"'),f);
+dependencies.add('performance.html');
+for(const file of fs.readdirSync(path.join(root,'assets/performance')))dependencies.add('assets/performance/'+file);
+for(const f of [...html,...linked,'performance.html'])assert(worker.includes('"'+f+'"'),f);
 for(const f of html){
  const doc=read(f).toString();
  for(const name of linked)assert(doc.includes(name),f+' '+name);
@@ -29,7 +31,7 @@ async function check(name){
  const data=Buffer.from(await response.arrayBuffer());
  if(!local.equals(data)){
   const clean=x=>x.toString().replaceAll('\r','').trimEnd();
-  assert(/\.(html|css|js|json)$/.test(url.pathname)&&clean(data)===clean(local),'Different content for '+name);
+  assert(/\.(html|css|js|json|svg)$/.test(name.split("?")[0])&&clean(data)===clean(local),'Different content for '+name);
  }
 }
 (async()=>{

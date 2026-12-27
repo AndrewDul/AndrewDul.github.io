@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),serve=require('../serve.cjs');
 (async()=>{
  const local=process.argv[2]?null:await serve(),url=local?.url||process.argv[2];
- const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+ const browser=await chromium.launch(process.env.NATIVE?{channel:'chrome'}:{args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
  try{
   const results=[];
   for(let i=0;i<Number(process.argv[3]||3);i++){
@@ -38,7 +38,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),serv
    }));
    await p.touchscreen.tap(first.x,first.y);
    await p.waitForFunction(()=>window.openedAt&&window.Rove?.state.frames>1,null,{timeout:9000});
-   const check=await p.evaluate(()=>({open:Math.round(window.openedAt),menu:window.Rove.state.menu,mode:window.Rove.state.mode,engine:window.Rove.state.engine,triangles:window.Rove.state.triangles,firstDraw:Math.round(performance.getEntriesByName('rove-drawn')[0]?.startTime||0)}));
+   const check=await p.evaluate(()=>({request:Math.round(performance.getEntriesByType('navigation')[0].requestStart),open:Math.round(window.openedAt),response:Math.round(performance.getEntriesByType('navigation')[0].responseStart),drive:Math.round(performance.getEntriesByType('resource').find(r=>r.name.includes('drive.js'))?.responseEnd||0),menu:window.Rove.state.menu,mode:window.Rove.state.mode,engine:window.Rove.state.engine,triangles:window.Rove.state.triangles,firstDraw:Math.round(performance.getEntriesByName('rove-drawn')[0]?.startTime||0)}));
    assert.equal(check.menu,true);assert.notEqual(check.mode,'lite');
    const row={fcp:first.fcp,interactive:first.interactive,...check};
    results.push(row);console.log(JSON.stringify(row));
