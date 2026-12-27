@@ -7,15 +7,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Save The Man · Andrzej Dul</title>
   <meta name="description" content="Choose a category and guess the word one letter at a time. Play on your own or take turns with a friend.">
-  <link rel="stylesheet" href="style.css?v=4.0">
-  <link rel="stylesheet" href="journey.css?v=4.0">
-  <link rel="stylesheet" href="languages.css?v=4.0">
-  <link rel="stylesheet" href="worlds.css?v=4.0">
-  <link rel="stylesheet" href="glass.css?v=4.0">
-  <link rel="stylesheet" href="studio.css?v=4.2">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="journey.css?v=5">
+  <link rel="stylesheet" href="languages.css?v=5">
+  <link rel="stylesheet" href="worlds.css?v=5">
+  <link rel="stylesheet" href="glass.css?v=5">
+  <link rel="stylesheet" href="studio.css?v=5">
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="reader.css?v=5">
 </head>
 <body class="exploring">
+  <div id="reader" role="main"><div class="toc"><a href="./">Andrzej Dul</a><a href="./#read-projects">Projects</a><a href="./#read-about">About</a><a href="./#read-contact">Contact</a></div><h1>Save The Man</h1><p>Choose a category and guess the word one letter at a time. Play on your own or take turns with a friend.</p><a href="https://github.com/AndrewDul/Save-the-Man-Game">GitHub ↗</a> <a href="https://andrewdul.github.io/Save-the-Man-Game/">Play now ↗</a><div class="reading" id="read-gallery"><h2>Gallery</h2><a href="assets/gallery/save-the-man-level.webp">Save The Man · 1</a> <a href="assets/gallery/save-the-man-home.webp">Save The Man · 2</a> </div><div class="reading" id="read-tech"><h2>How it works</h2><details><summary>HTML</summary><p>Lays out the word and keyboard.</p></details><details><summary>CSS</summary><p>Keeps the letters readable on mobile.</p></details><details><summary>JavaScript</summary><p>Chooses words, tracks turns and updates scores.</p></details></div><div class="reading" id="read-approach"><h2>Challenges &amp; solutions</h2><p>Two players need to see whose turn it is and which letters have already been guessed.</p><p>I keep the current word, guesses, turn and score together and avoid reusing words in a round.</p></div><div class="reading" id="read-progress"><h2>Testing &amp; progress</h2><p>In a two-player game I check for repeated letters and whether the turn changes after a miss.</p></div><a href="./#read-projects">← All projects</a><div class="reading" id="read-contact"><h2>Contact</h2><p>Have a question about a project? Looking for someone to join your team? Or maybe you just want to talk about robots. Feel free to get in touch.</p><a href="mailto:dulandrew.dev@gmail.com">dulandrew.dev@gmail.com</a> · <a href="https://github.com/AndrewDul">GitHub</a> · <a href="https://www.linkedin.com/in/andrzej-dul-05b53b1b9/">LinkedIn</a></div></div>
   <div id="land" aria-hidden="true"><div id="night"></div><div id="day"></div><div id="route"><canvas id="terrain"></canvas></div><div id="veil"></div></div>
   <canvas id="sky" aria-hidden="true"></canvas>
   <header>
@@ -173,7 +175,7 @@
       </div>
     </div>
   </dialog>
-  <script src="library.js?v=4.1"></script>
-  <script src="assets/rove.js?v=4.2"></script>
+  <script src="library.js?v=5"></script>
+  <script src="assets/rove.js?v=5"></script>
 </body>
 </html>

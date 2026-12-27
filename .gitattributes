@@ -1,0 +1,4 @@
+# Three.js includes multiline shader strings in the generated renderer.
+assets/motion.js -whitespace linguist-generated=true
+assets/rove.js linguist-generated=true
+projects/*.html linguist-generated=true

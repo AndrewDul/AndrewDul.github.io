@@ -7,15 +7,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>BeyondEarth · Andrzej Dul</title>
   <meta name="description" content="Four of us built a booking site for trips into space at university. I worked on the part that lets the team check and update orders.">
-  <link rel="stylesheet" href="style.css?v=4.0">
-  <link rel="stylesheet" href="journey.css?v=4.0">
-  <link rel="stylesheet" href="languages.css?v=4.0">
-  <link rel="stylesheet" href="worlds.css?v=4.0">
-  <link rel="stylesheet" href="glass.css?v=4.0">
-  <link rel="stylesheet" href="studio.css?v=4.2">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="journey.css?v=5">
+  <link rel="stylesheet" href="languages.css?v=5">
+  <link rel="stylesheet" href="worlds.css?v=5">
+  <link rel="stylesheet" href="glass.css?v=5">
+  <link rel="stylesheet" href="studio.css?v=5">
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="reader.css?v=5">
 </head>
 <body class="exploring">
+  <div id="reader" role="main"><div class="toc"><a href="./">Andrzej Dul</a><a href="./#read-projects">Projects</a><a href="./#read-about">About</a><a href="./#read-contact">Contact</a></div><h1>BeyondEarth</h1><p>Four of us built a booking site for trips into space at university. I worked on the part that lets the team check and update orders.</p><a href="https://github.com/AndrewDul/BeyondEarth-TeamProject">GitHub ↗</a> <div class="reading" id="read-gallery"><h2>Gallery</h2><a href="assets/gallery/beyond-earth-order-entry.webp">BeyondEarth · 1</a> <a href="assets/gallery/beyond-earth-order-list.webp">BeyondEarth · 2</a> <a href="assets/gallery/beyond-earth-statistics.webp">BeyondEarth · 3</a> <a href="assets/gallery/beyond-earth-delete-confirmation.webp">BeyondEarth · 4</a> <a href="assets/gallery/beyond-earth-main-menu.webp">BeyondEarth · 5</a> </div><div class="reading" id="read-tech"><h2>How it works</h2><details><summary>C#</summary><p>Checks the order rules.</p></details><details><summary>ASP.NET Web Forms</summary><p>Displays entry forms and filters.</p></details><details><summary>SQL Server</summary><p>Stores orders and groups them by status.</p></details></div><div class="reading" id="read-approach"><h2>Challenges &amp; solutions</h2><p>My part of our four-person project had to keep booking records consistent as orders changed.</p><p>I separated the forms, validation rules and database operations so I could test each boundary.</p></div><div class="reading" id="read-progress"><h2>Testing &amp; progress</h2><p>I separated the booking forms, validation and SQL operations to make it easier to track down errors in an order.</p></div><a href="./#read-projects">← All projects</a><div class="reading" id="read-contact"><h2>Contact</h2><p>Have a question about a project? Looking for someone to join your team? Or maybe you just want to talk about robots. Feel free to get in touch.</p><a href="mailto:dulandrew.dev@gmail.com">dulandrew.dev@gmail.com</a> · <a href="https://github.com/AndrewDul">GitHub</a> · <a href="https://www.linkedin.com/in/andrzej-dul-05b53b1b9/">LinkedIn</a></div></div>
   <div id="land" aria-hidden="true"><div id="night"></div><div id="day"></div><div id="route"><canvas id="terrain"></canvas></div><div id="veil"></div></div>
   <canvas id="sky" aria-hidden="true"></canvas>
   <header>
@@ -173,7 +175,7 @@
       </div>
     </div>
   </dialog>
-  <script src="library.js?v=4.1"></script>
-  <script src="assets/rove.js?v=4.2"></script>
+  <script src="library.js?v=5"></script>
+  <script src="assets/rove.js?v=5"></script>
 </body>
 </html>

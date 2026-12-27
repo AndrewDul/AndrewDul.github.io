@@ -1,0 +1,15 @@
+html:not(.ready) body>:not(#reader):not(script){display:none!important}
+#reader{font:1.05rem/1.6 system-ui,sans-serif;max-width:950px;padding:4vh 6vw;margin:auto;overflow-wrap:anywhere}
+html:not(.ready) body{min-height:100svh;background:radial-gradient(ellipse at 95% 12%,#602b4f,transparent 55%) fixed,#170d21;color:#fff2e9}
+#reader h1{font-size:clamp(32px,6vw,63px);margin:10vh 0 25px;line-height:1.12}
+#reader h2{font-size:clamp(26px,4vw,38px);margin:0 0 16px}
+#reader a,#reader summary{cursor:pointer;font-weight:580;color:#ffd1a6;min-height:42px}
+#reader .reading{padding:2em 0;border-top:1px solid #fff3;margin-top:1.5em}
+#reader .toc{display:flex;flex-wrap:wrap;position:static;gap:1em;max-height:none;width:auto;background:none;transform:none;opacity:1;pointer-events:auto;visibility:visible;padding:0}
+#reader .toc a:first-child{margin-right:auto;color:inherit}
+#reader .reading>div{padding:20px;border:1px solid #ffffff21;background:#ffffff06;border-radius:20px;margin-block:12px}
+#reader p{margin:8px 0 16px}
+#reader summary{display:list-item}
+#reader small{color:#9ae6ed}
+#reader a:hover{text-decoration:underline}
+#reader a{display:inline-block;margin-right:8px}
