@@ -1,6 +1,6 @@
-html:not(.ready) body>:not(#reader):not(script){display:none!important}
+html:not(.ready):not(.opening) body>:not(#reader):not(script){display:none!important}
 #reader{font:1.05rem/1.6 system-ui,sans-serif;max-width:950px;padding:4vh 6vw;margin:auto;overflow-wrap:anywhere}
-html:not(.ready) body{min-height:100svh;background:radial-gradient(ellipse at 95% 12%,#602b4f,transparent 55%) fixed,#170d21;color:#fff2e9}
+html:not(.ready):not(.opening) body{min-height:100svh;background:radial-gradient(ellipse at 95% 12%,#602b4f,transparent 55%) fixed,#170d21;color:#fff2e9}
 #reader h1{font-size:clamp(32px,6vw,63px);margin:10vh 0 25px;line-height:1.12}
 #reader h2{font-size:clamp(26px,4vw,38px);margin:0 0 16px}
 #reader a,#reader summary{cursor:pointer;font-weight:580;color:#ffd1a6;min-height:42px}
@@ -13,3 +13,5 @@ html:not(.ready) body{min-height:100svh;background:radial-gradient(ellipse at 95
 #reader small{color:#9ae6ed}
 #reader a:hover{text-decoration:underline}
 #reader a{display:inline-block;margin-right:8px}
+
+html.opening #reader,html.opening main section:not(#home),html.opening footer,html.opening #unit,html.opening #dock{display:none!important}

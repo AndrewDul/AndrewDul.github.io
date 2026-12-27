@@ -6,7 +6,8 @@ const read=f=>fs.readFileSync(path.join(root,f));
 const html=['index.html',...fs.readdirSync(path.join(root,'projects')).filter(f=>f.endsWith('.html')).map(x=>'projects/'+x)];
 const entry=read('index.html').toString(),worker=read('sw.js').toString();
 const linked=[...entry.matchAll(/(?:href|src)="([\w./-]+\.(?:css|js)\?v=\w+)"/g)].map(m=>m[1]);
-assert(linked.length>=11);
+for(const name of ['library.js','assets/rove.js'])assert(linked.some(x=>x.startsWith(name+'?v=')));
+assert(entry.includes('<style>')&&entry.includes('RoveQuality'));
 const dependencies=new Set([...html,...linked,'sw.js','assets/motion.js','assets/rover.glb','assets/lite/welcome.webp']);
 for(const f of [...html,...linked])assert(worker.includes('"'+f+'"'),f);
 for(const f of html){
