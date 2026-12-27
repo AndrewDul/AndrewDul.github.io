@@ -111,6 +111,7 @@ I open [the local preview](http://127.0.0.1:41739/) to try the three views. The 
 | [Quality](tests/quality) | Mode selection, scrolling, rover controls and unsent drafts |
 | [Fallback](tests/fallback) | Blocked images, missing scripts, model failure and lost WebGL |
 | [Offline](tests/offline) | Reopening the home page and direct links without a network |
+| [Release](tests/release) | Local files and an optional comparison with my live site |
 | [Blog](tests/blog) | The article in every language and the English page without scripts |
 | [Layout](tests/layout) | Five screen sizes, thirteen languages, both themes and all eight projects |
 | [Performance](tests/performance) | Transfer size, frame counts and the screenshots above |
