@@ -5,6 +5,19 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),serv
   const p=await b.newPage({viewport:{width:1024,height:720},serviceWorkers:'block'});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route('https://**/*',r=>r.abort());
   await p.goto(s.url+'?mode=balanced');await p.waitForFunction(()=>window.Rove?.state.frames>=2);
+  assert.equal(await p.evaluate(()=>Rove.state.calls),1);
+  const clips=await p.locator('#motions option').evaluateAll(items=>items.map(i=>i.value));
+  assert.equal(new Set(clips).size,16);
+  await p.evaluate(()=>Rove.studio());
+  for(const name of clips){
+   const sample=await p.evaluate(id=>{
+    const ok=Rove.play(id);
+    return {ok,clip:Rove.state.clip,frame:Rove.state.frames};
+   },name);
+   assert(sample.ok);assert.equal(sample.clip,name);
+   await p.waitForFunction(frame=>Rove.state.frames>frame,sample.frame);
+  }
+  await p.keyboard.press('Escape');
   await p.locator('#touch').evaluate(el=>el.click());assert.equal(await p.locator('#touch').getAttribute('aria-expanded'),'true');
   await p.keyboard.press('Escape');
   await p.evaluate(()=>window.scrollTo(0,document.querySelector('#projects').offsetTop));

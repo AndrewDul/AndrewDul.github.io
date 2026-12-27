@@ -23,3 +23,11 @@ html.opening #reader,html.opening main section:not(#home),html.opening footer,ht
   .fold:not([inert])>div,.shelf:not([inert])>div{content-visibility:visible;transition:none}
 }
 #touch{touch-action:manipulation}
+
+#notes .speedPost{text-decoration:none;color:inherit}
+#notes .speedPost:after{content:"↗";font-size:21px}
+#notes .speedPost:is(:hover,:focus-visible){border-color:var(--gold)}
+html.opening.driving main:after{content:"";display:block;height:45svh}
+
+/* Reserve the top of the introduction while the still portrait is loading. */
+@media(max-width:800px){html[data-quality=lite] body main #home{justify-content:flex-start}}

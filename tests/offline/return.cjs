@@ -13,6 +13,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),serv
    assert(await page.locator('h1:visible').count());
    assert.equal(await page.locator('#view canvas').count(),0);
   }
+  await page.goto(s.url+'performance.html');assert((await page.title()).includes('3D portfolio'));
   console.log('Offline return to home and direct links passed');
  }finally{await b.close();s.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
