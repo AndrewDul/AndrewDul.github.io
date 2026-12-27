@@ -14,4 +14,12 @@ html:not(.ready):not(.opening) body{min-height:100svh;background:radial-gradient
 #reader a:hover{text-decoration:underline}
 #reader a{display:inline-block;margin-right:8px}
 
-html.opening #reader,html.opening main section:not(#home),html.opening footer,html.opening #unit,html.opening #dock{display:none!important}
+html.opening #reader,html.opening main section:not(#home),html.opening footer,html.opening:not(.driving) #unit,html.opening #dock{display:none!important}
+
+/* Keep offscreen article bodies out of the first layout, including closed accordions. */
+@supports (content-visibility:auto){
+  html.ready body:not(.exploring) main section:not(#home):not(#projects){content-visibility:auto;contain-intrinsic-block-size:auto 78svh}
+  .fold[inert]>div,.shelf[inert]>div{content-visibility:hidden;transition:content-visibility 0s .76s allow-discrete}
+  .fold:not([inert])>div,.shelf:not([inert])>div{content-visibility:visible;transition:none}
+}
+#touch{touch-action:manipulation}
