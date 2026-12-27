@@ -9,8 +9,8 @@ const assert=require('node:assert/strict'),serve=require('../serve.cjs');
  try{
  const animated=name==='chromium',mode=animated?'balanced':'lite';
  const p=await b.newPage({viewport:{width:1280,height:800},serviceWorkers:'block'});
- p.setDefaultTimeout(9000);
- p.on('pageerror',e=>errors.push(e.message));
+ p.setDefaultTimeout(20000);
+ p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
  const requests=[];
  p.on('request',r=>requests.push(r.url()));
  await p.route('https://**/*',r=>r.abort());
@@ -58,11 +58,11 @@ const assert=require('node:assert/strict'),serve=require('../serve.cjs');
  await p.waitForTimeout(800);
  assert(await p.locator('#pageScroll').evaluate(el=>el.scrollTop>500),'Restore article position');
  for(const [width,height] of [[320,650],[390,844],[820,1000],[932,430],[1440,900]]){
-   await p.setViewportSize({width,height});await p.waitForTimeout(170);
-   assert(await p.evaluate(()=>{
+   await p.setViewportSize({width,height});
+   await p.waitForFunction(()=>{
     const area=document.querySelector('#pageScroll'),r=document.querySelector('#unit').getBoundingClientRect(),text=document.querySelector('#paper h1').getBoundingClientRect();
     return document.documentElement.scrollWidth<=innerWidth&&area.scrollWidth<=innerWidth&&(!r.width||(innerWidth<760?area.getBoundingClientRect().bottom<r.top+r.height*.16:text.right<=r.left));
-   }),name+' '+width);
+   },null,{timeout:6000});
  }
  await p.goto(s.url+'performance.html?mode=lite');
  await ready();

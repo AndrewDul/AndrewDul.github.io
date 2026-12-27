@@ -36,8 +36,10 @@ export function create({t, language, homeTitle, reduce, holograms, actor, unit, 
   const photo = $('#zoomPhoto'), photoImage = $('#zoomPhoto img');
   const main = $('main'), meta = $('meta[name=description]');
   let active = false, icon = 'book', offset = 0, showing = false, request;
+  let parked = false;
   let frame = 0, start = 0, from = 0, ticket = 0, previous, article, currentLang, saveTimer;
   const motion = target => {
+    parked = false;
     from = offset;
     start = performance.now();
     showing = Boolean(target);
@@ -48,6 +50,7 @@ export function create({t, language, homeTitle, reduce, holograms, actor, unit, 
     const progress = reduce.matches ? 1 : clamp((performance.now() - start) / (showing ? 720 : 530));
     const p = progress * progress * (3 - 2 * progress);
     offset = from + ((showing ? 1 : 0) - from) * p;
+    parked = showing && progress === 1;
     const narrow = w < 760;
     const size = narrow ? Math.min(h * .16, 122, w * .32) : Math.min(w * .204, h * .38, 290);
     const targetX = w - size * (narrow ? .62 : .58) - (narrow ? 6 : 22);
@@ -114,6 +117,7 @@ export function create({t, language, homeTitle, reduce, holograms, actor, unit, 
     request?.abort();
     const controller = request = new AbortController();
     const lang = language();
+    const timeout = setTimeout(()=>controller.abort(),15000);
     labels();
     const heading = document.createElement('h1');
     heading.textContent = t('speedTitle');
@@ -147,11 +151,14 @@ export function create({t, language, homeTitle, reduce, holograms, actor, unit, 
       msg.textContent=t('loadingError');
       retry.className='endNote';
       retry.textContent=t('retry');
-      retry.onclick=()=>load(pos);
+      const original=pos || (currentLang && position());
+      retry.onclick=()=>load(original);
       paper.replaceChildren(heading,msg,retry);
       paper.lang=document.documentElement.lang;
       currentLang=null;
+      $('#pageMarker').textContent='';
     }finally{
+      clearTimeout(timeout);
       if(controller===request){
         request=null;
         paper.removeAttribute('aria-busy');
@@ -166,7 +173,7 @@ export function create({t, language, homeTitle, reduce, holograms, actor, unit, 
     if (link){
       const notes=new URL(location.href);
       notes.hash='blog';
-      previous={y:scrollY,top:link.getBoundingClientRect().top};
+      previous={top:link.getBoundingClientRect().top};
       history.replaceState({...history.state,notesAt:previous},'',notes);
       const url=address(article);
       if(notes.searchParams.has('mode'))url.searchParams.set('mode',notes.searchParams.get('mode'));
@@ -187,7 +194,10 @@ export function create({t, language, homeTitle, reduce, holograms, actor, unit, 
   }
   function leave(){
     if(!showing)return;
-    if(history.state?.fromNotes)history.back();
+    if(history.state?.fromNotes){
+      if(!request && currentLang)history.replaceState({...history.state,readingAt:position()},'');
+      history.back();
+    }
     else{
       const target=new URL('./#blog',document.baseURI);
       target.search=location.search;
@@ -209,10 +219,9 @@ export function create({t, language, homeTitle, reduce, holograms, actor, unit, 
     document.title=homeTitle();
     meta.content=t('intro');
     const target=$('#notes [data-read]');
-    const openingWidth=innerWidth;
     const restoreNotes=()=>{
       if(id!==ticket)return;
-      if(previous && target && openingWidth===innerWidth)scrollBy({top:target.getBoundingClientRect().top-previous.top,behavior:'instant'});
+      if(previous && target)scrollBy({top:target.getBoundingClientRect().top-Math.min(Math.max(previous.top,78),innerHeight-60),behavior:'instant'});
       else $('#blog').scrollIntoView({behavior:'instant'});
     };
     restoreNotes();
@@ -259,5 +268,5 @@ export function create({t, language, homeTitle, reduce, holograms, actor, unit, 
     if(e.target===photoImage)photo.classList.toggle('actual');
     else photo.close();
   };
-  return {open,close,park,get active(){return active},get icon(){return icon},get offset(){return offset}};
+  return {open,close,park,get parked(){return parked},get active(){return active},get icon(){return icon},get offset(){return offset}};
 }

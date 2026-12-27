@@ -72,3 +72,19 @@ html[data-quality=lite] #pageMarker{display:none}
 @keyframes openProjection{from{opacity:.12;transform:scaleX(.18)}}
 
 html[data-quality=lite] .inBook :is(#pageScroll,#readingMode){animation:none}
+
+.inBook #pageScroll:focus-visible{outline:1px solid var(--edge);outline-offset:-1px}
+.inBook #pageScroll:focus:not(:focus-visible){outline:none}
+.inBook main{pointer-events:none}
+.inBook #paper:lang(ja){font-family:"Yu Gothic UI","Hiragino Sans",sans-serif}
+.inBook #paper:lang(ko){font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+.inBook #paper:lang(zh){font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.inBook #paper:is(:lang(ja),:lang(ko),:lang(zh)) :is(h1,h2){letter-spacing:0;line-height:1.35;text-wrap:wrap}
+.inBook #paper:is(:lang(ja),:lang(ko),:lang(zh)) blockquote{font-family:inherit}
+@media(min-width:760px) and (max-width:1000px){
+ body.inBook{--rail:32vw}
+ #paper{padding-left:4vw}
+}
+@media(max-height:500px) and (min-width:760px){
+ #pageMarker{font-size:13px;top:4vh;max-height:32vh;overflow:hidden}
+}

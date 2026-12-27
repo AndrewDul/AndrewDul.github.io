@@ -24,7 +24,7 @@
 <body data-post="performance">
 <script>(()=>{const o=document.documentElement;if(!document.body.dataset.post&&!document.body.classList.contains("exploring")&&(!location.hash||location.hash==="#home")){try{document.body.classList.toggle("dawn",localStorage.getItem("rove.theme")==="day")}catch{}o.classList.add("opening");const t=()=>{!o.classList.contains("ready")&&!window.openRove?.pending&&o.classList.remove("opening")};addEventListener("DOMContentLoaded",()=>{window.loadingPortfolio||t()},{once:!0}),setTimeout(t,6500)}})();
 </script>
-  <div id="reader"><a href="./#blog">← Back to notes</a><div class="chapter" data-chapter="book"><div class="byline">RoVe &nbsp; / &nbsp; Performance · 5 min read</div><h1>How I improved my 3D portfolio without losing the animations</h1><p class="lead">On my laptop RoVe woke up and smiled. On a slower phone I could read most of my introduction before I could tap him. I wanted to know where those seconds went.</p>
+  <div id="reader" role="main" lang="en"><details><summary>Language</summary><a lang="en" hreflang="en" href="assets/reading/plain/en.html#performance">English</a> <a lang="pl" hreflang="pl" href="assets/reading/plain/pl.html#performance">Polski</a> <a lang="fr" hreflang="fr" href="assets/reading/plain/fr.html#performance">Français</a> <a lang="es" hreflang="es" href="assets/reading/plain/es.html#performance">Español</a> <a lang="ro" hreflang="ro" href="assets/reading/plain/ro.html#performance">Română</a> <a lang="uk" hreflang="uk" href="assets/reading/plain/uk.html#performance">Українська</a> <a lang="ru" hreflang="ru" href="assets/reading/plain/ru.html#performance">Русский</a> <a lang="lt" hreflang="lt" href="assets/reading/plain/lt.html#performance">Lietuvių</a> <a lang="lv" hreflang="lv" href="assets/reading/plain/lv.html#performance">Latviešu</a> <a lang="bg" hreflang="bg" href="assets/reading/plain/bg.html#performance">Български</a> <a lang="zh-Hans" hreflang="zh-Hans" href="assets/reading/plain/zh.html#performance">简体中文</a> <a lang="ja" hreflang="ja" href="assets/reading/plain/ja.html#performance">日本語</a> <a lang="ko" hreflang="ko" href="assets/reading/plain/ko.html#performance">한국어</a></details><a href="./#read-blog">← Back to notes</a><div class="chapter" data-chapter="book"><div class="byline">RoVe &nbsp; / &nbsp; Performance · 5 min read</div><h1>How I improved my 3D portfolio without losing the animations</h1><p class="lead">On my laptop RoVe woke up and smiled. On a slower phone I could read most of my introduction before I could tap him. I wanted to know where those seconds went.</p>
 <h2>Could I actually tap him?</h2>
 <p>I’d already added Lite for browsers with WebGL switched off. I wanted the animated version to respond within 1.4 seconds too. I wrote a test that waits for a 3D frame, checks what’s under the centre of the robot and taps it. Then it checks that the menu stays open when the rest of the site takes over. I’d be pretty annoyed if I had to tap twice. My first three runs gave me a median of 6.62 seconds.</p></div>
 <div class="chapter" data-chapter="trend"><h2>I started with the wheels</h2>
@@ -238,7 +238,7 @@
  window.loadingPortfolio=true;
  const boot=window.openRove;
  const script=document.createElement('script');
- script.src="assets/rove.js?v=344b93574c79";
+ script.src="assets/rove.js?v=0546a39a2763";
  const load=()=>document.head.append(script);
  script.onerror=()=>{
    document.documentElement.classList.remove('opening','driving');

@@ -20,6 +20,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),serv
    assert.equal(await page.locator('#view canvas').count(),0);
   }
   await page.goto(s.url+'performance.html');
+  assert.equal(await page.locator('body').getAttribute('data-post'),'performance');
   await page.locator('#paper .chapter').first().waitFor({timeout:5000});
   await page.locator('#paper[lang=pl] .chapter').first().waitFor({timeout:6000});
   assert((await page.title()).includes('Jak przyspieszyłem'));
