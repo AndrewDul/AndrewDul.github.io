@@ -20,7 +20,7 @@ I kept the project links in the page itself. If you’re here to find my work qu
 ## A few stops along the way
 
 **Balanced · Cosmic Dawn**
-I use the same model with a smaller drawing buffer and fewer particles. Here RoVe is introducing my robotics project.
+I draw the same robot at a lower resolution and cut down on dust and stars. Here RoVe is introducing my robotics project.
 
 ![The project carousel in the dawn theme with a neural hologram](docs/screens/projects.jpg)
 
@@ -47,7 +47,7 @@ I’ve written about the decisions I made on each project. For example, I explai
 
 I first noticed the problem on a slower phone. Scrolling felt heavy. In LibreWolf, some of the graphics were missing altogether. I wanted someone with WebGL switched off to be able to read about my work straight away.
 
-I used progressive enhancement. I put the text, links and contact details in the HTML for all eight projects. JavaScript adds the language picker, galleries, guide and forms. Only the animated views request Three.js and the robot.
+I used progressive enhancement. I put the text, links and contact details in the HTML for all eight projects. I write each project description once and use it in the gallery and on the basic page. JavaScript adds the language picker, galleries, guide and forms. Only the animated views request Three.js and the robot.
 
 ```mermaid
 flowchart TD
@@ -89,7 +89,7 @@ Ultra and Balanced download the same model. The difference is in how much I draw
 
 In a separate mobile Lighthouse run, performance went from **51 to 58** in Auto. Lite scored **86**. Accessibility scored **100** in each run. Largest Contentful Paint was 3.5 s before, 3.6 s in Auto and 3.1 s in Lite. The smaller download helped most in Lite.
 
-I used software rendering on the test machine. With a slower CPU and network, Auto switched from Balanced to Lite during scrolling. I still need to check sustained frame rates and battery use on a physical low-end phone.
+I used software rendering on the test machine. I saw the robot slow down in both 3D views during a scripted scroll. With a slower CPU and network, Auto switched from Balanced to Lite during scrolling. I still need to check sustained frame rates and battery use on a physical low-end phone.
 
 ## Running my checks
 
@@ -111,6 +111,7 @@ I open [the local preview](http://127.0.0.1:41739/) to try the three views. The 
 | [Quality](tests/quality) | Mode selection, scrolling, rover controls and unsent drafts |
 | [Fallback](tests/fallback) | Blocked images, missing scripts, model failure and lost WebGL |
 | [Offline](tests/offline) | Reopening the home page and direct links without a network |
+| [Blog](tests/blog) | The article in every language and the English page without scripts |
 | [Layout](tests/layout) | Five screen sizes, thirteen languages, both themes and all eight projects |
 | [Performance](tests/performance) | Transfer size, frame counts and the screenshots above |
 
