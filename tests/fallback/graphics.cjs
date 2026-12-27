@@ -13,7 +13,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),serv
   });
   if(test==='gl')await page.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null});
   await page.goto(s.url+'?mode='+(test==='images'?'lite':'balanced'));
-  if(test==='bundle'){assert.equal(await page.locator('#read-projects a').count(),8);await page.close();continue}
+  if(test==='bundle'){await page.locator('#reader').waitFor();assert.equal(await page.locator('#read-projects a').count(),8);await page.close();continue}
   if(test==='lost'){
     await page.waitForFunction(()=>window.Rove?.state.frames>0);
     await page.evaluate(()=>document.querySelector('#view canvas').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());
