@@ -1,7 +1,8 @@
 // Only files belonging to this portfolio can be served offline.
-const prefix='rove-pages-',cacheName=prefix+'38e84bb32dcb';
+const prefix='rove-pages-',cacheName=prefix+'4707a18a8c19';
 const scope=new URL(self.registration.scope);
-const resources=["index.html","projects/nexa.html","projects/taskify.html","projects/warehouse-barcode-studio.html","projects/kernel.html","projects/koffeecraft.html","projects/beyond-earth.html","projects/color-clash.html","projects/save-the-man.html","library.js?v=58d45a82d64f","assets/rove.js?v=3bf168eadf22"];
+const resources=["index.html","projects/nexa.html","projects/taskify.html","projects/warehouse-barcode-studio.html","projects/kernel.html","projects/koffeecraft.html","projects/beyond-earth.html","projects/color-clash.html","projects/save-the-man.html","library.js?v=58d45a82d64f","assets/rove.js?v=f1dcb9e09b2b"];
+const optional=["assets/i18n/pl.json?v=8550cabb9ee3","assets/i18n/fr.json?v=d31bf609d7ce","assets/i18n/es.json?v=8a1dbeb612d9","assets/i18n/ro.json?v=8c3b9af82587","assets/i18n/uk.json?v=22892d3b8e57","assets/i18n/ru.json?v=192555195601","assets/i18n/lt.json?v=621ad1913ba9","assets/i18n/lv.json?v=769e095b54aa","assets/i18n/bg.json?v=35594fcbf578","assets/i18n/zh.json?v=9c4cbec27fdd","assets/i18n/ja.json?v=5dd52c1adb07","assets/i18n/ko.json?v=f3b29f5bbcdf"];
 const key=path=>new URL(path,scope).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
@@ -16,6 +17,18 @@ self.addEventListener('fetch',event=>{
  const {request}=event;
  if(request.method!=='GET'||!request.url.startsWith(scope.href))return;
  const url=new URL(request.url),path=url.pathname.slice(scope.pathname.length)||'index.html';
+ const extra=optional.find(file=>key(file)===url.href);
+ if(extra){
+  event.respondWith((async()=>{
+   const cache=await caches.open(cacheName);
+   const saved=await cache.match(request);
+   if(saved)return saved;
+   const result=await fetch(request);
+   if(result.ok&&result.type==='basic')await cache.put(request,result.clone()).catch(()=>{});
+   return result;
+  })());
+  return;
+ }
  const file=resources.find(r=>r.split('?')[0]===path);
  if(!file)return;
  if(!path.endsWith('.html')&&url.href!==key(file))return;

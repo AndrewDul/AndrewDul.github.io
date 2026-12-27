@@ -28,6 +28,7 @@ const {chromium,firefox}=require('playwright'),assert=require('node:assert/stric
     await p.setViewportSize({width,height});
     for(const code of codes){
      await p.selectOption('#topLocale select',code);
+     await p.waitForFunction(id=>document.documentElement.lang===id,code==='zh'?'zh-Hans':code);
      assert.equal(await p.locator('html').getAttribute('lang'),code==='zh'?'zh-Hans':code);
      await inspect(width+code);
     }

@@ -7,7 +7,7 @@ function serve(port=0) {
   const ext=path.extname(name).slice(1),file=path.join(root,name);
   if(!types[ext]||name.includes('..')||!(/^(index\.html|[\w-]+\.(css|js)|projects\/[\w-]+\.html|(?:assets|model)\/[\w./-]+)$/.test(name))||!fs.statSync(file,{throwIfNoEntry:false})?.isFile()){res.writeHead(404).end();return}
   let data=fs.readFileSync(file);
-  if(/^(js|css|html|svg)$/.test(ext)&&req.headers['accept-encoding']?.includes('gzip')){data=z.gzipSync(data,{level:6});res.setHeader('Content-Encoding','gzip')}
+  if(/^(js|css|html|json|svg)$/.test(ext)&&req.headers['accept-encoding']?.includes('gzip')){data=z.gzipSync(data,{level:6});res.setHeader('Content-Encoding','gzip')}
   res.writeHead(200,{'Content-Type':types[ext],'Content-Length':data.length,'Cache-Control':'no-cache'}).end(data);
  });
  return new Promise((ok,fail)=>s.once('error',fail).listen(port,'127.0.0.1',()=>ok({url:'http://127.0.0.1:'+s.address().port+'/',close:()=>s.close()})));

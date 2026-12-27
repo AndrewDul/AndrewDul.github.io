@@ -8,7 +8,7 @@ const entry=read('index.html').toString(),worker=read('sw.js').toString();
 const linked=[...entry.matchAll(/(?:href|src)="([\w./-]+\.(?:css|js)\?v=\w+)"/g)].map(m=>m[1]);
 for(const name of ['library.js','assets/rove.js'])assert(linked.some(x=>x.startsWith(name+'?v=')));
 assert(entry.includes('<style>')&&entry.includes('RoveQuality'));
-const dependencies=new Set([...html,...linked,'sw.js','assets/motion.js','assets/rover.glb','assets/lite/welcome.webp']);
+const dependencies=new Set([...html,...linked,'sw.js','assets/motion.js','assets/terrain.js','assets/rover.glb','assets/lite/welcome.webp']);
 for(const f of [...html,...linked])assert(worker.includes('"'+f+'"'),f);
 for(const f of html){
  const doc=read(f).toString();
@@ -16,6 +16,9 @@ for(const f of html){
  assert(doc.includes('id="reader"')&&doc.includes('id="settings"'));
  for(const x of doc.matchAll(/href="(assets\/gallery\/[\w.-]+)"/g))assert(read(x[1]).length>0);
 }
+const packs=[...worker.matchAll(/"(assets\/i18n\/[a-z]{2}\.json\?v=\w+)"/g)].map(m=>m[1]);
+assert.equal(packs.length,12);
+for(const name of packs)dependencies.add(name);
 async function check(name){
  const local=read(name.split('?')[0]);
  if(!base)return;
@@ -26,7 +29,7 @@ async function check(name){
  const data=Buffer.from(await response.arrayBuffer());
  if(!local.equals(data)){
   const clean=x=>x.toString().replaceAll('\r','').trimEnd();
-  assert(/\.(html|css|js)$/.test(url.pathname)&&clean(data)===clean(local),'Different content for '+name);
+  assert(/\.(html|css|js|json)$/.test(url.pathname)&&clean(data)===clean(local),'Different content for '+name);
  }
 }
 (async()=>{
