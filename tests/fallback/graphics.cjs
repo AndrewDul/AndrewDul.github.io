@@ -2,18 +2,19 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),serv
 (async()=>{
  const s=await serve(),b=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
  try{
- for(const test of ['images','engine','model','gl','lost','bundle']){
+ for(const test of ['images','classic','engine','model','gl','lost','bundle']){
   const page=await b.newPage({serviceWorkers:'block',viewport:{width:385,height:785}});
   let models=0;
   await page.route('**/*',r=>{
    const url=r.request().url();
    if(url.includes('rover.glb'))models++;
-   if(url.startsWith('https:')||test==='images'&&r.request().resourceType()==='image'||test==='engine'&&url.includes('motion.js')||test==='model'&&url.includes('rover.glb')||test==='bundle'&&url.includes('rove.js'))return r.abort();
+   if(url.startsWith('https:')||test==='images'&&r.request().resourceType()==='image'||['engine','model','classic'].includes(test)&&url.includes('drive.js')||test==='engine'&&url.includes('motion.js')||test==='model'&&url.includes('rover.glb')||test==='bundle'&&url.includes('rove.js'))return r.abort();
    return r.continue();
   });
   if(test==='gl')await page.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null});
   await page.goto(s.url+'?mode='+(test==='images'?'lite':'balanced'));
-  if(test==='bundle'){await page.locator('#reader').waitFor();assert.equal(await page.locator('#read-projects a').count(),8);await page.close();continue}
+  if(test==='bundle'){await page.waitForFunction(()=>!document.documentElement.matches('.opening,.ready'));await page.locator('#reader').waitFor();assert.equal(await page.locator('#read-projects a').count(),8);await page.close();continue}
+  if(test==='classic'){await page.waitForFunction(()=>window.Rove?.state.frames>0);assert.equal(await page.evaluate(()=>Rove.state.engine),'three');await page.close();continue}
   if(test==='lost'){
     await page.waitForFunction(()=>window.Rove?.state.frames>0);
     await page.evaluate(()=>document.querySelector('#view canvas').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());

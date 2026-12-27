@@ -1,7 +1,7 @@
 // Only files belonging to this portfolio can be served offline.
-const prefix='rove-pages-',cacheName=prefix+'4707a18a8c19';
+const prefix='rove-pages-',cacheName=prefix+'8b4b27ee9964';
 const scope=new URL(self.registration.scope);
-const resources=["index.html","projects/nexa.html","projects/taskify.html","projects/warehouse-barcode-studio.html","projects/kernel.html","projects/koffeecraft.html","projects/beyond-earth.html","projects/color-clash.html","projects/save-the-man.html","library.js?v=58d45a82d64f","assets/rove.js?v=f1dcb9e09b2b"];
+const resources=["index.html","projects/nexa.html","projects/taskify.html","projects/warehouse-barcode-studio.html","projects/kernel.html","projects/koffeecraft.html","projects/beyond-earth.html","projects/color-clash.html","projects/save-the-man.html","library.js?v=58d45a82d64f","assets/rove.js?v=648b70fd2737"];
 const optional=["assets/i18n/pl.json?v=8550cabb9ee3","assets/i18n/fr.json?v=d31bf609d7ce","assets/i18n/es.json?v=8a1dbeb612d9","assets/i18n/ro.json?v=8c3b9af82587","assets/i18n/uk.json?v=22892d3b8e57","assets/i18n/ru.json?v=192555195601","assets/i18n/lt.json?v=621ad1913ba9","assets/i18n/lv.json?v=769e095b54aa","assets/i18n/bg.json?v=35594fcbf578","assets/i18n/zh.json?v=9c4cbec27fdd","assets/i18n/ja.json?v=5dd52c1adb07","assets/i18n/ko.json?v=f3b29f5bbcdf"];
 const key=path=>new URL(path,scope).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{

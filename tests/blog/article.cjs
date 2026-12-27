@@ -5,6 +5,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),serv
   const p=await b.newPage({serviceWorkers:'block',viewport:{width:360,height:740}});
   await p.route('https://**/*',r=>r.abort());
   await p.goto(s.url+'?mode=lite#blog');
+  await p.waitForFunction(()=>window.Rove);
   const codes=await p.locator('#topLocale select option').evaluateAll(items=>items.map(i=>i.value).filter(v=>v.length===2));
   const titles=new Set();
   for(const code of codes){
