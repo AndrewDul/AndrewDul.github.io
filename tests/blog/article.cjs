@@ -11,6 +11,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),serv
   for(const code of codes){
    await p.selectOption('#topLocale select',code);
      await p.waitForFunction(id=>document.documentElement.lang===id,code==='zh'?'zh-Hans':code);
+   const top=p.locator('.speedPost');
+   assert(!/· English/.test(await top.textContent()));
+   if(code!=='en')assert(!(await top.textContent()).includes('How I improved'));
+   assert.equal(await p.locator('#timeline .moduleBody li').count(),9);
+   if(code!=='en')assert(!(await p.locator('#timeline').textContent()).includes('Neural Systems'));
    const post=p.locator('#notes button.reveal').first();
    titles.add(await post.textContent());
    await post.evaluate(b=>b.click());

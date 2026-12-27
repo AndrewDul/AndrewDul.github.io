@@ -1,8 +1,8 @@
 // Only files belonging to this portfolio can be served offline.
-const prefix='rove-pages-',cacheName=prefix+'e96dc885e977';
+const prefix='rove-pages-',cacheName=prefix+'2a8e015c4e08';
 const scope=new URL(self.registration.scope);
-const resources=["index.html","performance.html","projects/nexa.html","projects/taskify.html","projects/warehouse-barcode-studio.html","projects/kernel.html","projects/koffeecraft.html","projects/beyond-earth.html","projects/color-clash.html","projects/save-the-man.html","library.js?v=58d45a82d64f","assets/rove.js?v=ecc627925601"];
-const optional=["assets/i18n/pl.json?v=8550cabb9ee3","assets/i18n/fr.json?v=d31bf609d7ce","assets/i18n/es.json?v=8a1dbeb612d9","assets/i18n/ro.json?v=8c3b9af82587","assets/i18n/uk.json?v=22892d3b8e57","assets/i18n/ru.json?v=192555195601","assets/i18n/lt.json?v=621ad1913ba9","assets/i18n/lv.json?v=769e095b54aa","assets/i18n/bg.json?v=35594fcbf578","assets/i18n/zh.json?v=9c4cbec27fdd","assets/i18n/ja.json?v=5dd52c1adb07","assets/i18n/ko.json?v=f3b29f5bbcdf","assets/drive.js?v=93e99c3d2f1e","assets/terrain.js?v=4c7d01cee0ec"];
+const resources=["index.html","performance.html","projects/nexa.html","projects/taskify.html","projects/warehouse-barcode-studio.html","projects/kernel.html","projects/koffeecraft.html","projects/beyond-earth.html","projects/color-clash.html","projects/save-the-man.html","library.js?v=58d45a82d64f","assets/rove.js?v=2c274058524e"];
+const optional=["assets/i18n/pl.json?v=456989f0a97b","assets/i18n/fr.json?v=a71cbec1b8c5","assets/i18n/es.json?v=8bbd83bdbbe1","assets/i18n/ro.json?v=07c56aeb4f1d","assets/i18n/uk.json?v=5b0d359e1c5d","assets/i18n/ru.json?v=fb2b680f5f69","assets/i18n/lt.json?v=b0645894a0db","assets/i18n/lv.json?v=9cd863a16ede","assets/i18n/bg.json?v=42e1a8da8333","assets/i18n/zh.json?v=11a9628733b6","assets/i18n/ja.json?v=c66c3885f0bb","assets/i18n/ko.json?v=450a0a123d73","assets/drive.js?v=93e99c3d2f1e","assets/terrain.js?v=4c7d01cee0ec"];
 const key=path=>new URL(path,scope).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
