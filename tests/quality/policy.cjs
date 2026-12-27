@@ -1,0 +1,12 @@
+const {decide,monitor}=require('../../quality.js'),assert=require('node:assert/strict');
+assert.equal(decide({}),'ultra');
+for(const test of [{compact:true},{cores:4},{ram:4}])assert.equal(decide(test),'balanced');
+for(const test of [{slow:true},{cores:2},{ram:2},{save:true,mode:'ultra'},{reduce:true}])assert.equal(decide(test),'lite');
+const sample=monitor();
+assert(!sample(0,'ultra',false));
+for(let ms=100;ms<2200;ms+=100)assert(!sample(ms,'ultra',true));
+assert.equal(sample(2200,'ultra',true),'balanced');
+assert(!sample(9000,'balanced',true));
+for(let ms=9100;ms<11200;ms+=100)assert(!sample(ms,'balanced',true));
+assert.equal(sample(11200,'balanced',true),'lite');
+console.log('Quality selection and sustained slow scrolling passed');

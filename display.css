@@ -1,0 +1,18 @@
+html[data-quality=lite] :is(#unit,#dock,#land,#sky,#world,#passage,#parking,#auto,.studio-open,.waypoints){display:none!important}
+html[data-quality=lite] *,html[data-quality=lite] *::before,html[data-quality=lite] *::after{animation:none!important;transition:none!important}
+html[data-quality=lite] body{background:var(--paper,#19102a);overflow-x:clip}
+html[data-quality=lite] body.dawn{background:#f8dbc8}
+html[data-quality=lite] body main section[id],html[data-quality=lite] #expedition .station{
+ position:relative;display:block;min-height:0;height:auto;padding:clamp(85px,9vw,150px) max(6vw,(100vw - 1080px)/2);margin:0;opacity:1;visibility:visible;pointer-events:auto}
+html[data-quality=lite] body main section[id] article,html[data-quality=lite] #expedition .station .dispatch{
+ margin:0 auto;position:relative;inset:auto;width:100%;max-width:750px;min-width:0;opacity:1!important;transform:none!important;visibility:visible;pointer-events:auto;overflow-wrap:anywhere}
+html[data-quality=lite] main footer#social{position:relative;opacity:1;pointer-events:auto;transform:none;visibility:visible;inset:auto}
+html[data-quality=lite] #expedition{pointer-events:auto}
+html[data-quality=lite] #expedition .return{position:relative;display:inline-flex;top:auto;left:auto;margin:90px 0 0 6vw}
+html[data-quality=lite] #expedition .station{padding-block:48px}
+html[data-quality=lite] #experience article *{opacity:1;transform:none}
+html[data-quality=lite] #projects.expanded-view #cards{max-height:none;overflow:visible}
+html[data-quality=lite] #experience article [inert]{opacity:0}
+html[data-quality=lite] #projects.expanded-view #slides,html[data-quality=lite] #projects:not(.expanded-view) #collection{display:none}
+html[data-quality=lite] .fold:not([inert]){grid-template-rows:1fr}
+html[data-quality=lite] #home{padding-top:125px}
