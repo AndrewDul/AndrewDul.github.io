@@ -70,3 +70,10 @@ html[data-quality=lite] :is(main,#expedition) :is(p,button,a,small){overflow-wra
  html[data-quality=lite] #cards .cardCaption{padding:12px}
  html[data-quality=lite] #projects .switcher{max-width:100%;flex-wrap:wrap}
 }
+
+html.ready:not([data-quality=lite]) body:not(.dawn) #night{background-image:url(assets/night.webp);background-image:image-set(url(assets/night.avif) type("image/avif"),url(assets/night.webp) type("image/webp"))}
+html.ready:not([data-quality=lite]) body.dawn #day{background-image:url(assets/dawn.webp);background-image:image-set(url(assets/dawn.avif) type("image/avif"),url(assets/dawn.webp) type("image/webp"))}
+@media(max-width:900px){
+ html.ready:not([data-quality=lite]) body:not(.dawn) #night{background-image:url(assets/lite/night.webp);background-image:image-set(url(assets/compact/night.avif) type("image/avif"),url(assets/lite/night.webp) type("image/webp"))}
+ html.ready:not([data-quality=lite]) body.dawn #day{background-image:url(assets/lite/dawn.webp);background-image:image-set(url(assets/compact/dawn.avif) type("image/avif"),url(assets/lite/dawn.webp) type("image/webp"))}
+}

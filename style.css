@@ -14,8 +14,8 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 #land,#land>div,#route>div,#sky,#air,#veilMenu{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #land{z-index:-5}#sky{z-index:-3}
 #night,#day,#road,#sunroad{background-size:cover;background-position:center;transition:opacity 1.5s}
-#night{background-image:url(assets/night.webp)}
-#day{background-image:url(assets/dawn.webp);opacity:var(--sun)}
+
+#day{opacity:var(--sun)}
 #route{opacity:var(--path);overflow:hidden}
 #route>div{position:absolute;background-size:100% 100%;height:max(100%,142vw);top:calc(var(--track,0) * (100vh - max(100vh,142vw)))}
 #road{background-image:url(assets/road.webp)}

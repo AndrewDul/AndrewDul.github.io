@@ -6,15 +6,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Taskify · Andrzej Dul</title>
   <meta name="description" content="I wanted to fit study around work without rewriting my calendar every time a meeting moved. I built Taskify so I could talk it through with Tasky, my AI assistant, and check the plan before saving.">
-  <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="journey.css?v=5">
-  <link rel="stylesheet" href="languages.css?v=5">
-  <link rel="stylesheet" href="worlds.css?v=5">
-  <link rel="stylesheet" href="glass.css?v=5">
-  <link rel="stylesheet" href="studio.css?v=5">
+  <link rel="stylesheet" href="style.css?v=ee4230249616">
+  <link rel="stylesheet" href="journey.css?v=84ab6114a202">
+  <link rel="stylesheet" href="languages.css?v=f4560be81156">
+  <link rel="stylesheet" href="worlds.css?v=689bc6bfd3fe">
+  <link rel="stylesheet" href="glass.css?v=44163fe3d45c">
+  <link rel="stylesheet" href="studio.css?v=5828d3e9a8a8">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="display.css?v=5">
-  <link rel="stylesheet" href="reader.css?v=5">
+  <link rel="stylesheet" href="display.css?v=c3d4000318cd">
+  <link rel="stylesheet" href="reader.css?v=10945d4e2490">
 </head>
 <body class="exploring">
   <div id="reader" role="main"><div class="toc"><a href="./">Andrzej Dul</a><a href="./#read-projects">Projects</a><a href="./#read-about">About</a><a href="./#read-contact">Contact</a></div><h1>Taskify</h1><p>I wanted to fit study around work without rewriting my calendar every time a meeting moved. I built Taskify so I could talk it through with Tasky, my AI assistant, and check the plan before saving.</p><a href="https://github.com/AndrewDul/Taskify">GitHub ↗</a> <div class="reading" id="read-gallery"><h2>Gallery</h2><a href="assets/gallery/taskify-change.webp">Taskify · 1</a> <a href="assets/gallery/taskify-welcome.webp">Taskify · 2</a> <a href="assets/gallery/taskify-today.webp">Taskify · 3</a> <a href="assets/gallery/taskify-draft.webp">Taskify · 4</a> <a href="assets/gallery/taskify-side.webp">Taskify · 5</a> <a href="assets/gallery/taskify-multi.webp">Taskify · 6</a> <a href="assets/gallery/taskify-week.webp">Taskify · 7</a> <a href="assets/gallery/taskify-tasks.webp">Taskify · 8</a> <a href="assets/gallery/taskify-linked.webp">Taskify · 9</a> <a href="assets/gallery/taskify-finance.webp">Taskify · 10</a> <a href="assets/gallery/taskify-memory.webp">Taskify · 11</a> <a href="assets/gallery/taskify-play.webp">Taskify · 12</a> <a href="assets/gallery/taskify-phone.webp">Taskify · 13</a> <a href="assets/gallery/taskify-mobile-day.webp">Taskify · 14</a> </div><div class="reading" id="read-tech"><h2>How it works</h2><details><summary>React</summary><p>I built the chat and calendar in React. Shared TypeScript rules check what fits, from a short task to a project spread over several days. Local commands work without a model.</p></details><details><summary>Node.js</summary><p>My Node.js server checks the session and revision before writing an encrypted plan to SQLite. A guest’s notes and calendar stay in that browser, unencrypted.</p></details><details><summary>AI</summary><p>With consent, Cloudflare Workers AI sends each chat request to GPT-OSS 120B. I check its proposals. Locally I can use Qwen3 for drafts and Bielik for Polish chat through Ollama.</p></details><details><summary>Memory</summary><p>I keep approved notes separate from the chat. MiniSearch helps with spelling. For an account, optional local MiniLM can find related notes. You can edit or forget them.</p></details></div><div class="reading" id="read-approach"><h2>Challenges &amp; solutions</h2><details><summary>A busy day</summary><p>I described my whole day and got one study session. I changed the local planner to keep each activity while I answered questions. In Chromium I changed the day, saved ten entries and checked all ten after a reload.</p></details><details><summary>Calendar</summary><p>I could open the calendar and then get stuck in it. One letter separates the Polish commands for on and off. I check exact verbs before correcting spelling. I tested six ways back to chat and watched the panel close each time.</p></details><details><summary>Two commands</summary><p>Closing the calendar and changing the theme worked separately. I tested both orders in my cloud decoder. It accepts several tasks but only one screen action. One order fails and the other drops the return to chat. I still need to fix this.</p></details><details><summary>Deadlines</summary><p>A date in a long project brief once turned into a price. I separated spending from dates and kept each deadline with its subject. I tested a change to one exam and checked that the other stayed put.</p></details><details><summary>Budget</summary><p>I asked for a budget and got a task. I split monthly income from savings goals. I cancelled an edit, saved £850 in Finance and checked that a separate £690 target appeared in Goals after a reload.</p></details></div><div class="reading" id="read-progress"><h2>Testing &amp; progress</h2><p>282 automated tests passed locally. In a separate cloud trial, 294 of 500 dialogues passed both turns when I rechecked saved replies. Dates and follow-ups still trip Tasky up.</p><p>I’m checking account security, privacy and recovery after a failed save. I’m testing longer conversations and combined requests. I still need to check reminders on real phones.</p></div><a href="./#read-projects">← All projects</a><div class="reading" id="read-contact"><h2>Contact</h2><p>Have a question about a project? Looking for someone to join your team? Or maybe you just want to talk about robots. Feel free to get in touch.</p><a href="mailto:dulandrew.dev@gmail.com">dulandrew.dev@gmail.com</a> · <a href="https://github.com/AndrewDul">GitHub</a> · <a href="https://www.linkedin.com/in/andrzej-dul-05b53b1b9/">LinkedIn</a></div></div>
@@ -176,8 +176,8 @@
       </div>
     </div>
   </dialog>
-  <script src="quality.js?v=5"></script>
-  <script src="library.js?v=5"></script>
-  <script src="assets/rove.js?v=5"></script>
+  <script src="quality.js?v=cb68aaef73fe"></script>
+  <script src="library.js?v=58d45a82d64f"></script>
+  <script src="assets/rove.js?v=1da489e4b8e7"></script>
 </body>
 </html>
