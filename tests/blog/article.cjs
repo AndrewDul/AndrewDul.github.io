@@ -9,6 +9,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),serv
   const titles=new Set();
   for(const code of codes){
    await p.selectOption('#topLocale select',code);
+     await p.waitForFunction(id=>document.documentElement.lang===id,code==='zh'?'zh-Hans':code);
    const post=p.locator('#notes .reveal').first();
    titles.add(await post.textContent());
    await post.evaluate(b=>b.click());
