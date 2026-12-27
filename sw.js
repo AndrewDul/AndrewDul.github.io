@@ -1,7 +1,7 @@
 // Only files belonging to this portfolio can be served offline.
-const prefix='rove-pages-',cacheName=prefix+'6528a9ff13cd';
+const prefix='rove-pages-',cacheName=prefix+'51adfbdc7752';
 const scope=new URL(self.registration.scope);
-const resources=["index.html","projects/nexa.html","projects/taskify.html","projects/warehouse-barcode-studio.html","projects/kernel.html","projects/koffeecraft.html","projects/beyond-earth.html","projects/color-clash.html","projects/save-the-man.html","style.css?v=ee4230249616","journey.css?v=84ab6114a202","languages.css?v=f4560be81156","worlds.css?v=689bc6bfd3fe","glass.css?v=44163fe3d45c","studio.css?v=5828d3e9a8a8","display.css?v=c75c29e8bf20","reader.css?v=10945d4e2490","quality.js?v=cb68aaef73fe","library.js?v=58d45a82d64f","assets/rove.js?v=3358055d1a11"];
+const resources=["index.html","projects/nexa.html","projects/taskify.html","projects/warehouse-barcode-studio.html","projects/kernel.html","projects/koffeecraft.html","projects/beyond-earth.html","projects/color-clash.html","projects/save-the-man.html","style.css?v=ee4230249616","journey.css?v=84ab6114a202","languages.css?v=f4560be81156","worlds.css?v=689bc6bfd3fe","glass.css?v=44163fe3d45c","studio.css?v=5828d3e9a8a8","display.css?v=c75c29e8bf20","reader.css?v=10945d4e2490","quality.js?v=cb68aaef73fe","library.js?v=58d45a82d64f","assets/rove.js?v=67fb7af2cf31"];
 const key=path=>new URL(path,scope).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
